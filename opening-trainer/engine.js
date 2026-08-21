@@ -193,6 +193,76 @@ export function buildRepertoireTree(pgnTexts) {
   return root;
 }
 
+// ---------------------------------------------------------------------------
+// looksLikeOverviewChapter — a Chessable-style repertoire export can bundle in book-level
+// "Introduction"/"Overview"/"Quickstarter Guide" chapters alongside its real repertoire
+// chapters: one game, sharing the export's `[Event]`, that uses real RAV variations to survey
+// many different replies for the reader rather than recommend one line. Because
+// mergeGamesIntoTree has no notion of which game a move came from, such a survey game's
+// illustrative asides can land as siblings under an unrelated real chapter's actual line and
+// corrupt it (wayfinder ticket 0008). This is a heuristic, non-blocking signal only — the game
+// is still merged normally; a flagged game just gets a heads-up in the upload notice so the
+// user can go double-check that chapter.
+// ---------------------------------------------------------------------------
+
+/** How many plies deep "early" branching is judged over — the first three full moves. A real
+ * repertoire chapter has typically settled into its one recommended plan well before this, even
+ * one that also carries a couple of legitimate deep side-variations noted along the way. */
+const OVERVIEW_PLY_WINDOW = 6;
+
+/** Below this many "extra" sibling branches (siblings beyond the first at a node) opened within
+ * OVERVIEW_PLY_WINDOW, a game isn't unusual enough to flag — a chapter noting one or two early
+ * tries for the opponent is normal, not survey content. */
+const OVERVIEW_MIN_EARLY_BRANCHES = 4;
+
+/** A game is flagged once its count of early extra branches reaches its own deepest line's
+ * length, in plies — i.e. it opens at least as many alternative replies before move 3 as the
+ * number of plies its single deepest line actually reaches. A real chapter's few early asides
+ * are dwarfed by how far its main line (and its own deep side-lines) keep going; a book's
+ * survey chapter typically does the opposite: many early replies, none pursued deeply. */
+const OVERVIEW_BRANCHINESS_RATIO = 1;
+
+/** Counts "extra" sibling branches (a node's child count minus one, when it has any children at
+ * all) opened at any node reached within `plyLimit` plies of the root — a plain count of how
+ * many alternative replies this game bothers to illustrate early on, on top of whichever one it
+ * continues with. */
+function countExtraBranchesBeforePly(node, plyLimit, depth = 0) {
+  if (depth >= plyLimit) return 0;
+  const kids = Object.values(node.children);
+  let count = kids.length > 1 ? kids.length - 1 : 0;
+  for (const kid of kids) count += countExtraBranchesBeforePly(kid, plyLimit, depth + 1);
+  return count;
+}
+
+/** The length, in plies, of this game's single deepest line — mainline or variation alike. */
+function deepestLineLength(node, depth = 0) {
+  const kids = Object.values(node.children);
+  if (!kids.length) return depth;
+  return Math.max(...kids.map((kid) => deepestLineLength(kid, depth + 1)));
+}
+
+/**
+ * Heuristic: does this game look like an index/overview chapter — a book-level survey
+ * illustrating many different replies shallowly — rather than a real recommended repertoire
+ * line? Signal: how early and how often it branches, relative to how deep its lines actually go
+ * (see the OVERVIEW_* constants above). Reuses this file's own movetext parsing
+ * (mergeMovetextIntoTree) on this one game's movetext in isolation, rather than reparsing
+ * anything or inventing a second parser. `game` is one entry as produced by splitPgnGames
+ * (`{headers, movetext}`).
+ */
+export function looksLikeOverviewChapter(game) {
+  const root = emptyNode();
+  mergeMovetextIntoTree(root, game.movetext);
+
+  const earlyBranches = countExtraBranchesBeforePly(root, OVERVIEW_PLY_WINDOW);
+  if (earlyBranches < OVERVIEW_MIN_EARLY_BRANCHES) return false;
+
+  const deepestLine = deepestLineLength(root);
+  if (deepestLine === 0) return false;
+
+  return earlyBranches / deepestLine >= OVERVIEW_BRANCHINESS_RATIO;
+}
+
 /** The moves tracked out of `node`, in first-encountered order (typically: mainline first). */
 export function childrenOf(node) {
   return Object.entries(node.children).map(([san, child]) => ({ san, node: child }));

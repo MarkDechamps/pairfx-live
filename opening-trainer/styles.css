@@ -654,6 +654,13 @@ button {
   font-weight: bold;
 }
 
+/* Kept in the layout (not removed) on turns with no variation switch, so the board below never
+   jumps — only its visibility toggles, same idea as .training-feedback's min-height reservation
+   above. */
+.training-new-variation--hidden {
+  visibility: hidden;
+}
+
 .training-feedback {
   text-align: center;
   margin-bottom: var(--spacing-sm);

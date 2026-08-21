@@ -121,6 +121,21 @@ a branch/repertoire/all-of-color with a ChessTempo-§17.15-style training-settin
   well-known-move auto-play (always a deeper step on the same line) as a pure function of the two
   paths, surfaced via a new `.training-new-variation` banner reusing the app's existing
   informational-banner look.
+- [Non-blocking warning for book-level overview/index chapters](./tickets/0008-overview-chapter-warning.md):
+  `looksLikeOverviewChapter` (`engine.js`, TDD, 4 new tests, 72/72 overall) flags a game whose
+  early branching (extra sibling variations opened in the first three full moves) is large
+  relative to how deep its own deepest line actually goes — the shape of a book's survey chapter,
+  not a real recommended line. Wired into the upload flow's existing `state.notice` banner
+  alongside the skipped-FEN-chapters sentence, purely informational — flagged games still merge
+  normally. Verified against the real book that originally surfaced the contamination bug: the
+  book-overview-style chapters were flagged by name, a real deep chapter was not, and the
+  ~2.5MB/430-game upload completed with zero console errors.
+- **Training's "new variation" banner (ticket 0007) was causing a small board jump**: it was
+  appended/removed from the DOM entirely rather than kept-and-hidden, unlike `.training-feedback`
+  right next to it (which already reserves its own space for this exact reason). Fixed the same
+  way — always rendered, `visibility: hidden` toggled instead of presence — and re-verified with
+  Playwright that the training board's bounding box doesn't move across a turn that triggers a
+  real variation switch.
 
 ## Not yet specified
 

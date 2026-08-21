@@ -20,6 +20,7 @@ import {
   summarizeMastery,
   mergeGamesIntoTree,
   isVariationSwitch,
+  looksLikeOverviewChapter,
 } from "./engine.js";
 
 // ---------------------------------------------------------------------------
@@ -231,6 +232,59 @@ test("buildRepertoireTree also skips FEN-based games rather than corrupting the 
   const text = pgnWithHeaders(['[Event "x"]', '[SetUp "1"]', '[FEN "8/8/8/8/8/8/8/8 w - - 0 1"]'], "5. Be3 *");
   const root = buildRepertoireTree([text]);
   assert.deepEqual(Object.keys(root.children), []);
+});
+
+// ---------------------------------------------------------------------------
+// looksLikeOverviewChapter — a Chessable-style repertoire export can include book-level
+// "Introduction"/"Overview" chapters that use real RAV variations to survey many different
+// replies shallowly, rather than a real recommended line. Merged in with mergeGamesIntoTree like
+// any other game, such a chapter's illustrative asides can land as siblings under a real
+// chapter's actual line and corrupt it. This heuristic doesn't stop the merge (see wayfinder
+// ticket 0008) — it just flags the game so the upload flow can warn about it.
+// ---------------------------------------------------------------------------
+
+test("looksLikeOverviewChapter does not flag a normal single-line game", () => {
+  const game = { headers: '[White "Main Line"]', movetext: "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 *" };
+  assert.equal(looksLikeOverviewChapter(game), false);
+});
+
+test("looksLikeOverviewChapter does not flag a normal game with a couple of real deep variations", () => {
+  const game = {
+    headers: '[White "Ruy Lopez"]',
+    movetext: [
+      "1. e4 e5 2. Nf3 Nc6 3. Bb5",
+      "(3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. O-O O-O 7. Re1 a6 8. Bb3 Ba7 9. h3 h6 *)",
+      "(3. d4 exd4 4. Nxd4 Nf6 5. Nc3 Bb4 6. Nxc6 bxc6 7. Bd3 d5 8. exd5 cxd5 *)",
+      "a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O 9. h3 Na5 10. Bc2 c5 *",
+    ].join(" "),
+  };
+  assert.equal(looksLikeOverviewChapter(game), false);
+});
+
+test("looksLikeOverviewChapter flags a synthetic wide-shallow-branching survey game", () => {
+  // Modeled on the real bug: an "Introduction"/"Overview" chapter that opens many alternative
+  // replies in the first couple of moves, none of them pursued more than a move or two deep.
+  const game = {
+    headers: '[White "Overview"]',
+    movetext: [
+      "1. e4",
+      "(1. d4 d5 2. c4 e6)",
+      "(1. c4 c5)",
+      "(1. Nf3 Nf6)",
+      "(1. g3 g6)",
+      "e5 2. Nf3",
+      "(2. Nc3 Nf6)",
+      "(2. Bc4 Nf6)",
+      "(2. f4 exf4)",
+      "Nc6 *",
+    ].join(" "),
+  };
+  assert.equal(looksLikeOverviewChapter(game), true);
+});
+
+test("looksLikeOverviewChapter does not flag a game with no moves at all", () => {
+  const game = { headers: '[White "Empty"]', movetext: "*" };
+  assert.equal(looksLikeOverviewChapter(game), false);
 });
 
 // ---------------------------------------------------------------------------

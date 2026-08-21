@@ -12,6 +12,9 @@ import {
 } from "./db.js";
 import {
   mergeGamesIntoTree,
+  splitPgnGames,
+  parseHeaders,
+  looksLikeOverviewChapter,
   childrenOf,
   nodeAtPath,
   resolveSquareClick,
@@ -236,12 +239,27 @@ async function handleUpload(event) {
 
   const texts = await Promise.all(files.map((file) => file.text()));
   const skippedGames = texts.flatMap((text) => mergeGamesIntoTree(repertoire.tree, text));
+  // Overview/index chapters (see engine.js's looksLikeOverviewChapter) are still merged normally
+  // — this is a heads-up, not an exclusion — so it's computed separately from the merge above,
+  // over the same already-split games (splitPgnGames/parseHeaders, reused as-is, not reparsed).
+  const overviewChapters = texts.flatMap((text) =>
+    splitPgnGames(text)
+      .filter(looksLikeOverviewChapter)
+      .map((game) => parseHeaders(game.headers)),
+  );
   await saveRepertoireTree(state.store, repertoire.id, repertoire.tree);
 
   state.uploadTargetId = "";
   state.uploadNewName = "";
-  state.notice = skippedGames.length ? skippedGamesNotice(skippedGames) : null;
+  state.notice = uploadNotice(skippedGames, overviewChapters);
   await refreshRepertoires();
+}
+
+function uploadNotice(skippedGames, overviewChapters) {
+  const parts = [];
+  if (skippedGames.length) parts.push(skippedGamesNotice(skippedGames));
+  if (overviewChapters.length) parts.push(overviewChaptersNotice(overviewChapters));
+  return parts.length ? parts.join(" ") : null;
 }
 
 // A game documenting a transposition via [SetUp "1"]/[FEN "..."] has no leadup moves for this
@@ -251,6 +269,16 @@ function skippedGamesNotice(skippedGames) {
   const names = skippedGames.map((headers) => headers.White || headers.Event || "an unnamed chapter");
   const plural = skippedGames.length !== 1;
   return `Uploaded, but skipped ${skippedGames.length} chapter${plural ? "s" : ""} that start${plural ? "" : "s"} from a custom position via a FEN, rather than replaying moves from the start — this app can't place ${plural ? "those" : "it"} in the tree without knowing the moves that lead there: ${names.join(", ")}.`;
+}
+
+// A book-level "Introduction"/"Overview" chapter can share the same uploaded export as its real
+// repertoire chapters and use real RAV variations to survey many replies shallowly rather than
+// recommend one line (engine.js's looksLikeOverviewChapter) — non-blocking, since there's no way
+// to place a survey game "correctly" either, only a heads-up to go double-check it.
+function overviewChaptersNotice(overviewChapters) {
+  const names = overviewChapters.map((headers) => headers.White || headers.Event || "an unnamed chapter");
+  const plural = overviewChapters.length !== 1;
+  return `Also flagged ${overviewChapters.length} chapter${plural ? "s" : ""} that look${plural ? "" : "s"} like ${plural ? "book overviews" : "a book overview"} rather than real repertoire lines — ${plural ? "they branch" : "it branches"} into many replies very early without following any of them deep, so it's worth double-checking ${plural ? "them" : "it"} in the tree (nothing was excluded, just flagged): ${names.join(", ")}.`;
 }
 
 function renderCreateForm() {
@@ -917,11 +945,17 @@ function renderTrainingSession() {
     ]),
   );
 
-  if (session.newVariation) {
-    section.appendChild(
-      el("p", { class: "training-new-variation", text: "New line — this is a different variation than the one you just finished." }),
-    );
-  }
+  // Always rendered, never conditionally appended/removed — same reasoning as
+  // .training-feedback's own min-height reservation just below: toggling this element's
+  // *presence* (rather than just its visibility) would reflow the board sitting underneath it
+  // on every turn the banner turns on or off, a visible "jump" with nothing actually moving on
+  // the board.
+  section.appendChild(
+    el("p", {
+      class: `training-new-variation${session.newVariation ? "" : " training-new-variation--hidden"}`,
+      text: "New line — this is a different variation than the one you just finished.",
+    }),
+  );
 
   if (session.wrongThisTurn) {
     const message =
