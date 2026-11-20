@@ -11,14 +11,19 @@ export function colorKeyFromClassName(className) {
 }
 
 // `board` is what cm-chessboard's getAnnotations() returns. Arrows whose type
-// is in `excludedArrowTypes` (the teacher-only engine arrows) are dropped so
-// they never reach the synced annotations.
-export function annotationsFromBoard({ arrows, markers }, excludedArrowTypes = []) {
+// is in `excludedArrowTypes` (the teacher-only engine arrows) and markers whose
+// type is in `excludedMarkerTypes` (the last-move highlight) are dropped so they
+// never reach the synced annotations. getAnnotations() returns *every* marker,
+// and an unknown class maps to "success", so without this the last-move squares
+// were sent to the projector as green circles as soon as the teacher drew.
+export function annotationsFromBoard({ arrows, markers }, excludedArrowTypes = [], excludedMarkerTypes = []) {
   return {
     arrows: arrows
       .filter((a) => !excludedArrowTypes.includes(a.type))
       .map((a) => ({ color: colorKeyFromClassName(a.type.class), from: a.from, to: a.to })),
-    markers: markers.map((m) => ({ color: colorKeyFromClassName(m.type.class), square: m.square })),
+    markers: markers
+      .filter((m) => !excludedMarkerTypes.includes(m.type))
+      .map((m) => ({ color: colorKeyFromClassName(m.type.class), square: m.square })),
   };
 }
 

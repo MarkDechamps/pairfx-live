@@ -31,6 +31,23 @@ test("annotationsFromBoard converts arrows/markers and drops excluded (engine) a
   });
 });
 
+test("annotationsFromBoard drops excluded (last-move) marker types", () => {
+  const lastMoveType = { class: "marker-last-move" };
+  const result = annotationsFromBoard(
+    {
+      arrows: [],
+      markers: [
+        { type: lastMoveType, square: "c7" },
+        { type: lastMoveType, square: "c6" },
+        { type: MARKER.warning, square: "f5" },
+      ],
+    },
+    [],
+    [lastMoveType]
+  );
+  assert.deepEqual(result.markers, [{ color: "warning", square: "f5" }]);
+});
+
 test("annotationsFromBoard works with no exclusions", () => {
   const result = annotationsFromBoard({ arrows: [{ type: ARROW.success, from: "a1", to: "a2" }], markers: [] });
   assert.equal(result.arrows.length, 1);

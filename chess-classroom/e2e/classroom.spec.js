@@ -103,6 +103,23 @@ test("the last-move overlay toggles the projector's and preview's last-move squa
   await expect(page.locator("#overlayLastMove")).not.toBeChecked();
 });
 
+test("drawing a circle does not send the last-move squares to the projector as circles", async ({ page, context }) => {
+  await openWithGame(page);
+  const projector = await context.newPage();
+  await projector.goto("/projector.html");
+  await page.bringToFront();
+  await page.locator("#varTree .var-line", { hasText: "e4" }).first().click();
+
+  const f5 = await squareCentre(page, "f5");
+  await page.mouse.move(f5.x, f5.y);
+  await page.mouse.down({ button: "right" });
+  await page.mouse.up({ button: "right" });
+
+  await expect(projector.locator(".markers .marker.marker-last-move")).toHaveCount(2);
+  const circles = projector.locator(".markers .marker:not(.marker-last-move)");
+  await expect(circles).toHaveCount(1);
+});
+
 test("Lock PGN rejects a deviating move; unlocked adds it as a sideline", async ({ page }) => {
   await openWithGame(page);
   await page.locator("#varTree .var-line", { hasText: "e4" }).first().click();
