@@ -62,9 +62,10 @@ const ARROW_TYPE_BY_COLOR = ARROW_TYPE;
 const MARKER_TYPE_BY_COLOR = MARKER_TYPE;
 
 function serializeBoardAnnotations(board) {
-  // getAnnotations() returns every arrow on the board, including the
-  // teacher-only engine ones - those must not reach state.annotations.
-  return BoardAnnotations.annotationsFromBoard(board.getAnnotations(), ENGINE_ARROW_TYPES);
+  // getAnnotations() returns every arrow and marker on the board, including the
+  // teacher-only engine arrows and the last-move highlight - neither is a
+  // drawn annotation, so neither may reach state.annotations.
+  return BoardAnnotations.annotationsFromBoard(board.getAnnotations(), ENGINE_ARROW_TYPES, [LAST_MOVE_MARKER_TYPE]);
 }
 
 function applyAnnotationsToBoard(board, annotations) {
