@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { overlayView, annotationsToDraw, isBlack } from "./projectorView.js";
+import { overlayView, annotationsToDraw, lastMoveToDraw, isBlack } from "./projectorView.js";
 
-const ALL_ON = { moveNumber: true, gameTitle: true, arrows: true };
+const ALL_ON = { moveNumber: true, gameTitle: true, arrows: true, lastMove: true };
 
 test("overlayView shows a label only when its overlay is on and there is text", () => {
   const pointer = { moveLabel: "5.Nf3", gameTitle: "A vs B" };
@@ -49,4 +49,11 @@ test("isBlack", () => {
   assert.equal(isBlack("black"), true);
   assert.equal(isBlack("white"), false);
   assert.equal(isBlack(undefined), false);
+});
+
+test("lastMoveToDraw returns the last move only while the lastMove overlay is on", () => {
+  const lastMove = { from: "e2", to: "e4" };
+  assert.deepEqual(lastMoveToDraw({ lastMove }, ALL_ON), lastMove);
+  assert.equal(lastMoveToDraw({ lastMove }, { ...ALL_ON, lastMove: false }), null);
+  assert.equal(lastMoveToDraw({ lastMove: null }, ALL_ON), null);
 });

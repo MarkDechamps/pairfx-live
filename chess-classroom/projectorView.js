@@ -26,6 +26,11 @@ export function annotationsToDraw(pointer, overlays, knownArrowColors, knownMark
   };
 }
 
+// The from/to squares to highlight, or null when the lastMove overlay is off.
+export function lastMoveToDraw(pointer, overlays) {
+  return overlays.lastMove ? pointer.lastMove || null : null;
+}
+
 export function isBlack(orientation) {
   return orientation === "black";
 }

@@ -26,6 +26,7 @@
   "showMoveNumber": "Show move number",
   "showGameTitle": "Show game title",
   "showArrows": "Show arrows",
+  "showLastMove": "Show last move",
   "keyPositions": "Key positions",
   "positionAfter": "Position after {move}",
   "startPosition": "Start position",

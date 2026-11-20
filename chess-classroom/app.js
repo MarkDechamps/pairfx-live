@@ -149,6 +149,7 @@ const el = {
   overlayMoveNumber: document.getElementById("overlayMoveNumber"),
   overlayGameTitle: document.getElementById("overlayGameTitle"),
   overlayArrows: document.getElementById("overlayArrows"),
+  overlayLastMove: document.getElementById("overlayLastMove"),
   gameListCard: document.getElementById("gameListCard"),
   gameList: document.getElementById("gameList"),
 };
@@ -408,7 +409,8 @@ function renderNavButtons() {
 function renderPreview(fen, lastMove) {
   applyOrientation(miniBoard, state.orientation);
   miniBoard.setPosition(fen, true);
-  paintLastMove(miniBoard, lastMove);
+  // The preview mirrors the projector, so it honors the lastMove overlay too.
+  paintLastMove(miniBoard, state.overlays.lastMove ? lastMove : null);
   el.previewCaption.textContent = state.syncOn ? state.t("previewCaptionOn") : state.t("previewCaptionOff");
 }
 
@@ -852,6 +854,7 @@ function publishOverlays() {
   [el.overlayMoveNumber, "moveNumber"],
   [el.overlayGameTitle, "gameTitle"],
   [el.overlayArrows, "arrows"],
+  [el.overlayLastMove, "lastMove"],
 ].forEach(([input, key]) => {
   input.addEventListener("change", () => {
     state.overlays[key] = input.checked;
@@ -963,6 +966,7 @@ async function boot() {
   el.overlayMoveNumber.checked = state.overlays.moveNumber;
   el.overlayGameTitle.checked = state.overlays.gameTitle;
   el.overlayArrows.checked = state.overlays.arrows;
+  el.overlayLastMove.checked = state.overlays.lastMove;
   // Default ON (preserves the pre-existing "board must match the loaded
   // PGN" behavior for anyone who never touches the checkbox) — but a
   // teacher's explicit choice is remembered across reloads, same as the
