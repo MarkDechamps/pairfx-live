@@ -26,6 +26,7 @@
   "showMoveNumber": "Toon zetnummer",
   "showGameTitle": "Toon partijtitel",
   "showArrows": "Toon pijlen",
+  "showLastMove": "Toon laatst gespeelde zet",
   "keyPositions": "Sleutelposities",
   "positionAfter": "Stelling na {move}",
   "startPosition": "Beginstelling",

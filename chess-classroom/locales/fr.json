@@ -26,6 +26,7 @@
   "showMoveNumber": "Afficher le numéro de coup",
   "showGameTitle": "Afficher le titre de la partie",
   "showArrows": "Afficher les flèches",
+  "showLastMove": "Afficher le dernier coup",
   "keyPositions": "Positions clés",
   "positionAfter": "Position après {move}",
   "startPosition": "Position initiale",

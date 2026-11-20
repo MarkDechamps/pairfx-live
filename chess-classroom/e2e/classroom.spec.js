@@ -83,6 +83,26 @@ test("projector tab follows the teacher tab while Sync is on", async ({ page, co
   await expect(projector.locator("#ovMoveNumber")).toContainText("1.e4");
 });
 
+test("the last-move overlay toggles the projector's and preview's last-move squares", async ({ page, context }) => {
+  await openWithGame(page);
+  const projector = await context.newPage();
+  await projector.goto("/projector.html");
+  await page.locator("#varTree .var-line", { hasText: "e4" }).first().click();
+
+  const projectorSquares = projector.locator(".marker-last-move");
+  const previewSquares = page.locator("#miniBoard .marker-last-move");
+  await expect(projectorSquares).toHaveCount(2);
+  await expect(previewSquares).toHaveCount(2);
+
+  await page.locator(".projector-overlays-card summary").click();
+  await page.locator("#overlayLastMove").uncheck();
+  await expect(projectorSquares).toHaveCount(0);
+  await expect(previewSquares).toHaveCount(0);
+
+  await page.reload();
+  await expect(page.locator("#overlayLastMove")).not.toBeChecked();
+});
+
 test("Lock PGN rejects a deviating move; unlocked adds it as a sideline", async ({ page }) => {
   await openWithGame(page);
   await page.locator("#varTree .var-line", { hasText: "e4" }).first().click();

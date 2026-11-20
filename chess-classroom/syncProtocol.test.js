@@ -68,17 +68,16 @@ test("defaultPointer starts at the start position with no annotations", () => {
 
 // The projector used to also show a "last move: e2-e4" text overlay, but it
 // was redundant with the highlighted from/to squares already drawn on the
-// board itself (that highlighting comes from the pointer's own `lastMove`
-// field below, not from an overlay preference - it's not toggleable and
-// never was). Removed per direct product feedback; only moveNumber/arrows
-// remain as checkboxes.
+// board itself. Removed per direct product feedback. Those highlighted
+// squares later got their own `lastMove` overlay toggle ("Toon laatst
+// gespeelde zet"), per product feedback.
 //
 // gameTitle (the PGN's own "White vs Black - Event" label, same text shown
 // next to the move badge on the teacher tab) was added as a third overlay
 // per direct product feedback, so the room can see which game is being
 // demonstrated.
-test("defaultOverlayPrefs starts with all three overlays on", () => {
-  assert.deepEqual(defaultOverlayPrefs(), { moveNumber: true, gameTitle: true, arrows: true });
+test("defaultOverlayPrefs starts with all four overlays on", () => {
+  assert.deepEqual(defaultOverlayPrefs(), { moveNumber: true, gameTitle: true, arrows: true, lastMove: true });
 });
 
 test("buildPointer is render-ready: a FEN plus display text, not a move path (projector needs no tree)", () => {
@@ -114,7 +113,8 @@ test("readInitialState reads whatever was last written, synchronously, before an
 
   const state = readInitialState(storage);
   assert.deepEqual(state.pointer, pointer);
-  assert.deepEqual(state.overlays, { moveNumber: false, arrows: false });
+  // Prefs missing from an older stored record fall back to their defaults.
+  assert.deepEqual(state.overlays, { moveNumber: false, gameTitle: true, arrows: false, lastMove: true });
 });
 
 test("readInitialState tolerates corrupted JSON by falling back to defaults", () => {
@@ -196,7 +196,8 @@ test("createProjectorSync dispatches live position/overlay messages to the right
   teacher.publishOverlays({ moveNumber: true, arrows: false });
 
   assert.deepEqual(positions, [pointer]);
-  assert.deepEqual(overlays, [{ moveNumber: true, arrows: false }]);
+  // Prefs the message omits (e.g. from an older teacher tab) fall back to defaults.
+  assert.deepEqual(overlays, [{ ...defaultOverlayPrefs(), moveNumber: true, arrows: false }]);
 });
 
 test("ignores malformed messages without a type instead of throwing", () => {

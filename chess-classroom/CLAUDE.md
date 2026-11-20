@@ -95,7 +95,7 @@ of one `engine.js`, because there are several genuinely independent concerns:
 | `moveTree.js` | `moveTree.test.js` | Glues `@mliebelt/pgn-parser`'s output to `chess.js`: walks the parsed variation tree, replays each move to attach a FEN/from/to to every node, builds addressable paths (`pathKey`, e.g. `"5.v0.2.v0.0"` for a variation nested inside a variation) and a cursor (`createCursor`: `jumpTo`/`stepForward`/`stepBackward`) that is the one shared "current move" pointer driving the board, notes, and variations panel together. Also `continuationsFrom`/`findContinuationBySan` (matching a board move against the loaded tree), `isCollapsedByDefault`/`formatMoveLabel`, `splitPgnGames`/`parseGames` (splitting/parsing a raw multi-game file), `replaceGameInPgnText` (writing one game's text back into its own slot within a multi-game file without touching the others), and (for "Lock PGN" off) `addMove` (grows the tree with a move that deviated from it) plus `serializeGameTree` (turns a — possibly grown — tree back into PGN text for persistence). |
 | `engineAnalysis.js` | `engineAnalysis.test.js` | The UCI conversation with the Stockfish worker: parsing `info ... pv ...` lines, White-perspective score formatting (`+0.35`, `#3`, `-#2`), UCI-PV-to-numbered-SAN (`pvToSan`), and the session state machine (`createEngineSession`) that restarts the search when the position changes. `send` is injected, so it's tested with a fake engine. |
 | `boardAnnotations.js` | `boardAnnotations.test.js` | Translating cm-chessboard's reference-typed arrows/markers to and from the plain `{color, from, to}` shape the sync protocol carries, dropping the teacher-only engine arrows. |
-| `projectorView.js` | `projectorView.test.js` | What the projector shows for a pointer + overlay prefs: label visibility/text, which annotations to draw (none when the arrows overlay is off, unknown color -> success). `projector.js` only paints it. |
+| `projectorView.js` | `projectorView.test.js` | What the projector shows for a pointer + overlay prefs: label visibility/text, which annotations to draw (none when the arrows overlay is off, unknown color -> success), whether to highlight the last move (`lastMoveToDraw`, the lastMove overlay). `projector.js` only paints it. |
 | `syncProtocol.js` | `syncProtocol.test.js` | The teacher/projector message shapes and catch-up-on-startup logic. `BroadcastChannel`/`localStorage` are injected (`{channel, storage}`), so this is tested with fake in-memory stand-ins — no browser needed. |
 
 (`moveTree.js` also owns the display/navigation decisions `app.js` used to make inline — `decideBoardMove`,
@@ -146,7 +146,7 @@ costs exactly 1 of the 50 slots, same as a 1-game upload; `pgnLibrary.js`'s cap 
 
 **Sync protocol, concretely**: two independent records, each with its own `localStorage` key and
 `BroadcastChannel` message type — `POINTER` (`{fen, moveLabel, lastMove, orientation, arrows,
-markers}`, written on every move/jump/draw while Sync is on) and `OVERLAYS` (the three checkbox
+markers}`, written on every move/jump/draw while Sync is on) and `OVERLAYS` (the four checkbox
 states, written/broadcast **regardless** of Sync, since overlay visibility is a remembered
 display preference, not part of "the lesson position" — ticket 0003). A late-joining or reloaded
 projector tab reads both synchronously from `localStorage` at startup (`BroadcastChannel` has no
@@ -213,7 +213,7 @@ weren't specified and needed a decision during implementation:
   session over session, one lesson at a time, is exactly the scenario this feature is for, and
   losing that on an accidental reload would defeat the point.
 - **"Lock PGN" checkbox — its checked state is remembered, but via a plain localStorage key, not
-  the overlay-prefs sync machinery.** The three overlay-visibility checkboxes (ticket 0003) are
+  the overlay-prefs sync machinery.** The four overlay-visibility checkboxes (ticket 0003) are
   remembered *and* broadcast to the projector, because overlay visibility is itself something the
   projector needs to know to render correctly. Lock PGN is different: it only gates what the
   *teacher* board accepts as input — the projector never accepts input at all (confirmed

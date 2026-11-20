@@ -86,11 +86,8 @@ function renderPointer(pointer) {
   lastPointer = pointer;
   applyOrientation(pointer.orientation);
   board.setPosition(pointer.fen, true);
-  // Always shown now, not gated by an overlay checkbox: the highlighted
-  // from/to squares are the board's own visual language, not a separate
-  // "last move" readout - the old text pill duplicating them as words
-  // ("last move: e2-e4") was removed as redundant with this.
-  paintLastMove(pointer.lastMove);
+  // Gated by the "Toon laatst gespeelde zet" overlay (default on).
+  paintLastMove(View.lastMoveToDraw(pointer, overlays));
   paintAnnotations(pointer);
 
   const view = View.overlayView(pointer, overlays);

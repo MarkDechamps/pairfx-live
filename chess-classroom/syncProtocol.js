@@ -29,7 +29,7 @@ export const MESSAGE_TYPE = {
 };
 
 export function defaultOverlayPrefs() {
-  return { moveNumber: true, gameTitle: true, arrows: true };
+  return { moveNumber: true, gameTitle: true, arrows: true, lastMove: true };
 }
 
 export function defaultPointer() {
@@ -87,6 +87,12 @@ function readJson(storage, key) {
   }
 }
 
+// Stored prefs merged over the defaults, so a pref added later (e.g.
+// lastMove) starts at its default for teachers whose stored record predates it.
+function readOverlayPrefs(storage) {
+  return { ...defaultOverlayPrefs(), ...readJson(storage, OVERLAYS_STORAGE_KEY) };
+}
+
 function writeJson(storage, key, value) {
   storage.setItem(key, JSON.stringify(value));
 }
@@ -96,7 +102,7 @@ function writeJson(storage, key, value) {
 export function readInitialState(storage) {
   return {
     pointer: readJson(storage, POINTER_STORAGE_KEY) || defaultPointer(),
-    overlays: readJson(storage, OVERLAYS_STORAGE_KEY) || defaultOverlayPrefs(),
+    overlays: readOverlayPrefs(storage),
   };
 }
 
@@ -121,7 +127,7 @@ export function createTeacherSync({ channel, storage }) {
       channel.postMessage({ type: MESSAGE_TYPE.OVERLAYS, payload: prefs });
     },
     readOverlays() {
-      return readJson(storage, OVERLAYS_STORAGE_KEY) || defaultOverlayPrefs();
+      return readOverlayPrefs(storage);
     },
     readPointer() {
       return readJson(storage, POINTER_STORAGE_KEY) || defaultPointer();
@@ -143,7 +149,8 @@ export function createProjectorSync({ channel, storage, onPosition, onOverlays }
     if (message.type === MESSAGE_TYPE.POSITION && typeof onPosition === "function") {
       onPosition(message.payload);
     } else if (message.type === MESSAGE_TYPE.OVERLAYS && typeof onOverlays === "function") {
-      onOverlays(message.payload);
+      // Defaults fill in prefs an older (not yet reloaded) teacher tab omits.
+      onOverlays({ ...defaultOverlayPrefs(), ...message.payload });
     }
   });
   return initial;
