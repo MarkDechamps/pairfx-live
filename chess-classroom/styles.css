@@ -543,7 +543,9 @@ body.projector {
 .setting-row.color { grid-template-columns: 8rem auto; justify-content: start; }
 .setting-row.color input[type="color"] { width: 3rem; height: 1.8rem; padding: 0; border: 1px solid var(--border); border-radius: 4px; background: none; cursor: pointer; }
 /* Preset swatches: a 2x2 mini checkerboard in the preset's two colors. */
-.board-presets { display: flex; gap: 0.5rem; margin-bottom: 0.8rem; }
+.board-presets-row { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.8rem; }
+.board-presets { display: flex; gap: 0.5rem; }
+.btn.small { padding: 0.25rem 0.6rem; font-size: 0.75rem; }
 .board-preset {
   width: 2.2rem; height: 2.2rem; padding: 0; cursor: pointer;
   border: 2px solid var(--border); border-radius: 6px;

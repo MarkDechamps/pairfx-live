@@ -68,5 +68,6 @@
   "boardThemeWood": "Wood",
   "boardThemeGreen": "Green",
   "boardThemeBlue": "Blue",
-  "boardThemeGrey": "Grey"
+  "boardThemeGrey": "Grey",
+  "resetColors": "Reset colours"
 }

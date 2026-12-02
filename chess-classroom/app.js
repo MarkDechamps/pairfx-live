@@ -149,6 +149,7 @@ const el = {
   lightSquaresColor: document.getElementById("lightSquaresColor"),
   darkSquaresColor: document.getElementById("darkSquaresColor"),
   projectorBackgroundColor: document.getElementById("projectorBackgroundColor"),
+  resetProjectorColors: document.getElementById("resetProjectorColors"),
   miniBoard: document.getElementById("miniBoard"),
   flipBoardBtn: document.getElementById("flipBoardBtn"),
   clearAnnotationsBtn: document.getElementById("clearAnnotationsBtn"),
@@ -890,6 +891,7 @@ function renderProjectorColorsForm() {
   el.lightSquaresColor.value = colors.lightSquares;
   el.darkSquaresColor.value = colors.darkSquares;
   el.projectorBackgroundColor.value = colors.background;
+  el.resetProjectorColors.disabled = View.isDefaultProjectorColors(colors);
   const active = View.matchingPreset(colors);
   el.boardPresets.innerHTML = "";
   View.BOARD_COLOR_PRESETS.forEach((preset) => {
@@ -914,6 +916,9 @@ function setProjectorColors(patch) {
   applyPreviewColors();
   renderProjectorColorsForm();
 }
+
+// Squares and background back to the wood defaults.
+el.resetProjectorColors.addEventListener("click", () => setProjectorColors(Sync.DEFAULT_PROJECTOR_COLORS));
 
 // "input" fires continuously while dragging in the picker, so the projector
 // recolors live — cheap, it's only a few CSS values on the other side.
