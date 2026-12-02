@@ -7,6 +7,7 @@ import {
   isBlack,
   projectorColors,
   matchingPreset,
+  isDefaultProjectorColors,
   BOARD_COLOR_PRESETS,
 } from "./projectorView.js";
 import { DEFAULT_PROJECTOR_COLORS } from "./syncProtocol.js";
@@ -87,4 +88,10 @@ test("matchingPreset names the preset whose square colors match, or null for cus
   const green = BOARD_COLOR_PRESETS.find((p) => p.id === "Green");
   assert.equal(matchingPreset({ ...DEFAULT_PROJECTOR_COLORS, lightSquares: green.lightSquares, darkSquares: green.darkSquares }), "Green");
   assert.equal(matchingPreset({ lightSquares: "#ffffff", darkSquares: "#000000" }), null);
+});
+
+test("isDefaultProjectorColors is true only when squares and background are all the defaults", () => {
+  assert.equal(isDefaultProjectorColors(DEFAULT_PROJECTOR_COLORS), true);
+  assert.equal(isDefaultProjectorColors({ ...DEFAULT_PROJECTOR_COLORS, background: "#000000" }), false);
+  assert.equal(isDefaultProjectorColors({ ...DEFAULT_PROJECTOR_COLORS, lightSquares: "#ffffff" }), false);
 });

@@ -39,6 +39,12 @@ export function matchingPreset(colors) {
   return preset ? preset.id : null;
 }
 
+// Whether the colors are already the wood defaults (the reset button is
+// pointless then).
+export function isDefaultProjectorColors(colors) {
+  return Object.keys(DEFAULT_PROJECTOR_COLORS).every((key) => colors[key] === DEFAULT_PROJECTOR_COLORS[key]);
+}
+
 // Visibility + text of the two text overlays.
 export function overlayView(pointer, overlays) {
   const moveLabel = pointer.moveLabel || "";

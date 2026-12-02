@@ -68,5 +68,6 @@
   "boardThemeWood": "Hout",
   "boardThemeGreen": "Groen",
   "boardThemeBlue": "Blauw",
-  "boardThemeGrey": "Grijs"
+  "boardThemeGrey": "Grijs",
+  "resetColors": "Kleuren herstellen"
 }

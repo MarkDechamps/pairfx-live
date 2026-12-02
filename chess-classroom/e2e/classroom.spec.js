@@ -115,6 +115,13 @@ test("the settings dialog recolors the projector board and background, but not t
   await projector.reload();
   await expect.poll(() => fill(projector.locator("#board .square.black").first())).toBe("rgb(118, 150, 86)");
   await expect.poll(background).toBe("rgb(51, 85, 119)");
+
+  // Reset puts squares and background back to wood, then has nothing left to reset.
+  await page.locator("#resetProjectorColors").click();
+  await expect.poll(background).toBe("rgb(36, 26, 16)");
+  await expect.poll(() => fill(projectorLight)).toBe(woodLight);
+  await expect(page.locator(".board-preset[aria-label='Wood']")).toHaveClass(/active/);
+  await expect(page.locator("#resetProjectorColors")).toBeDisabled();
 });
 
 test("the last-move overlay toggles the projector's and preview's last-move squares", async ({ page, context }) => {
