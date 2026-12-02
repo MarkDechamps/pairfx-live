@@ -528,6 +528,27 @@ body.projector {
 }
 .engine-settings::backdrop { background: rgba(0, 0, 0, 0.45); }
 .engine-settings h2 { margin: 0 0 0.8rem; font-size: 1.05rem; }
+.engine-settings h3 {
+  margin: 1rem 0 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.engine-settings h2 + h3 { border-top: 0; padding-top: 0; margin-top: 0; }
+.setting-row.color { grid-template-columns: 8rem auto; justify-content: start; }
+.setting-row.color input[type="color"] { width: 3rem; height: 1.8rem; padding: 0; border: 1px solid var(--border); border-radius: 4px; background: none; cursor: pointer; }
+/* Preset swatches: a 2x2 mini checkerboard in the preset's two colors. */
+.board-presets { display: flex; gap: 0.5rem; margin-bottom: 0.8rem; }
+.board-preset {
+  width: 2.2rem; height: 2.2rem; padding: 0; cursor: pointer;
+  border: 2px solid var(--border); border-radius: 6px;
+  background: conic-gradient(
+    var(--preset-dark) 0 25%, var(--preset-light) 0 50%,
+    var(--preset-dark) 0 75%, var(--preset-light) 0
+  );
+}
+.board-preset:hover { border-color: var(--text-muted); }
+.board-preset.active { border-color: var(--felt-bright); box-shadow: 0 0 0 2px var(--felt-bright); }
 .setting-row {
   display: grid;
   grid-template-columns: 8rem 1fr 3rem;

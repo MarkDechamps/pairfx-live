@@ -37,7 +37,7 @@
       <input type="checkbox" id="engineCheckbox">
       <span data-i18n="engine">Engine</span>
     </label>
-    <button class="icon-btn" id="engineSettingsBtn" type="button" title="Engine-instellingen" data-i18n-title="engineSettings" aria-label="Engine-instellingen">&#9881;</button>
+    <button class="icon-btn" id="engineSettingsBtn" type="button" title="Instellingen" data-i18n-title="settings" aria-label="Instellingen">&#9881;</button>
 
     <button class="sync-plunger on" id="syncToggle" title="Synchroniseer lerarenbord met projectorscherm" data-i18n-title="syncTitle">
       <span class="knob"></span>
@@ -45,11 +45,24 @@
     </button>
   </div>
 
-  <!-- Teacher-only engine settings (Lines / Depth / Hash / arrows). Applied
-       live and remembered in localStorage; never sent to the projector. -->
+  <!-- Settings: the projector board's square colors (synced to the
+       projector with the overlay prefs) and the teacher-only engine settings
+       (Lines / Depth / Hash / arrows — remembered in localStorage, never sent
+       to the projector). Both apply live. -->
   <dialog class="engine-settings" id="engineSettingsDialog">
     <form method="dialog">
-      <h2 data-i18n="engineSettings">Engine-instellingen</h2>
+      <h2 data-i18n="settings">Instellingen</h2>
+      <h3 data-i18n="boardColors">Bordkleur projectorscherm (leerlingen)</h3>
+      <div class="board-presets" id="boardPresets"></div>
+      <label class="setting-row color">
+        <span data-i18n="boardLight">Lichte velden</span>
+        <input type="color" id="boardLightColor">
+      </label>
+      <label class="setting-row color">
+        <span data-i18n="boardDark">Donkere velden</span>
+        <input type="color" id="boardDarkColor">
+      </label>
+      <h3 data-i18n="engineSettings">Engine-instellingen</h3>
       <label class="setting-row">
         <span data-i18n="engineLines">Lijnen</span>
         <input type="range" id="engineMultiPv" min="1" max="5" step="1">

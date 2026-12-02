@@ -59,5 +59,13 @@
   "engineSettingsNote": "Only you see this. Lower depth is faster, higher is stronger.",
   "engineReset": "Default",
   "close": "Close",
-  "engineProjectorArrows": "Also show engine arrows on the projector screen (students)"
+  "engineProjectorArrows": "Also show engine arrows on the projector screen (students)",
+  "settings": "Settings",
+  "boardColors": "Projector board colour (students)",
+  "boardLight": "Light squares",
+  "boardDark": "Dark squares",
+  "boardThemeWood": "Wood",
+  "boardThemeGreen": "Green",
+  "boardThemeBlue": "Blue",
+  "boardThemeGrey": "Grey"
 }

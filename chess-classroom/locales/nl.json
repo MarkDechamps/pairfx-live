@@ -59,5 +59,13 @@
   "engineSettingsNote": "Alleen jij ziet dit. Een lagere diepte is sneller, een hogere sterker.",
   "engineReset": "Standaard",
   "close": "Sluiten",
-  "engineProjectorArrows": "Toon engine-pijlen ook op het projectorscherm (leerlingen)"
+  "engineProjectorArrows": "Toon engine-pijlen ook op het projectorscherm (leerlingen)",
+  "settings": "Instellingen",
+  "boardColors": "Bordkleur projectorscherm (leerlingen)",
+  "boardLight": "Lichte velden",
+  "boardDark": "Donkere velden",
+  "boardThemeWood": "Hout",
+  "boardThemeGreen": "Groen",
+  "boardThemeBlue": "Blauw",
+  "boardThemeGrey": "Grijs"
 }

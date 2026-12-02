@@ -147,7 +147,7 @@ costs exactly 1 of the 50 slots, same as a 1-game upload; `pgnLibrary.js`'s cap 
 **Sync protocol, concretely**: two independent records, each with its own `localStorage` key and
 `BroadcastChannel` message type — `POINTER` (`{fen, moveLabel, lastMove, orientation, arrows,
 markers}`, written on every move/jump/draw while Sync is on) and `OVERLAYS` (the four checkbox
-states, written/broadcast **regardless** of Sync, since overlay visibility is a remembered
+states plus the projector board's square colors `boardLight`/`boardDark`, written/broadcast **regardless** of Sync, since overlay visibility is a remembered
 display preference, not part of "the lesson position" — ticket 0003). A late-joining or reloaded
 projector tab reads both synchronously from `localStorage` at startup (`BroadcastChannel` has no
 message history), then listens for live messages. Toggling Sync back on doesn't need a separate
@@ -300,6 +300,14 @@ weren't specified and needed a decision during implementation:
     (`chess-classroom:engineSettings`, teacher-only, not synced) and applied live via
     `session.configure()`, which, like position changes, only sends `setoption` between
     searches. **Threads is deliberately absent**: the vendored build is single-threaded.
+  - **The gear button is a general "Settings" dialog** (tooltip "Instellingen"), not engine-only:
+    its first section sets the **projector board's square colors** (four presets from
+    `projectorView.js: BOARD_COLOR_PRESETS` plus two `<input type="color">` pickers). The colors
+    are stored as `boardLight`/`boardDark` in the synced overlay prefs, sanitized by
+    `projectorView.js: boardColors` (anything but `#rrggbb` → the wood default), and applied as
+    `--board-light-sq`/`--board-dark-sq` on the projector's and the preview's board container.
+    The teacher board deliberately keeps the wood colors. The dialog's "Default" button still
+    resets only the engine settings; the Wood preset is the board-color reset.
   - **Engine arrows** (first move of each line, best strongest) use their own `ENGINE_ARROW_TYPES`
     in `app.js`, not RightClickAnnotator's types, and `serializeBoardAnnotations` filters them
     out; otherwise they'd be copied into `state.annotations` and synced to the projector.
