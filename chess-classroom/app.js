@@ -19,6 +19,7 @@ import * as MoveTree from "./moveTree.js";
 import * as Sync from "./syncProtocol.js";
 import * as Engine from "./engineAnalysis.js";
 import * as BoardAnnotations from "./boardAnnotations.js";
+import * as View from "./projectorView.js";
 import { getAllLibraryEntries, putLibraryEntry, deleteLibraryEntry } from "./idbLibraryStore.js";
 
 const ASSETS_URL = "vendor/cm-chessboard/assets/";
@@ -144,6 +145,10 @@ const el = {
   engineArrows: document.getElementById("engineArrows"),
   engineProjectorArrows: document.getElementById("engineProjectorArrows"),
   engineSettingsReset: document.getElementById("engineSettingsReset"),
+  boardPresets: document.getElementById("boardPresets"),
+  boardLightColor: document.getElementById("boardLightColor"),
+  boardDarkColor: document.getElementById("boardDarkColor"),
+  miniBoard: document.getElementById("miniBoard"),
   flipBoardBtn: document.getElementById("flipBoardBtn"),
   clearAnnotationsBtn: document.getElementById("clearAnnotationsBtn"),
   keepAnnotationsCheckbox: document.getElementById("keepAnnotationsCheckbox"),
@@ -179,6 +184,7 @@ function applyTranslations() {
   render();
   renderEngine();
   renderEngineSettingsForm();
+  renderBoardColorsForm();
 }
 
 let currentLang = I18n.DEFAULT_LANGUAGE;
@@ -796,6 +802,7 @@ function updateEngineSettings(patch) {
 
 el.engineSettingsBtn.addEventListener("click", () => {
   renderEngineSettingsForm();
+  renderBoardColorsForm();
   el.engineSettingsDialog.showModal();
 });
 // A click on the backdrop targets the <dialog> itself.
@@ -863,6 +870,54 @@ function publishOverlays() {
     render(); // "arrows" overlay gates whether annotations are even sent
   });
 });
+
+// ---- projector board colors -------------------------------------------
+// A projector display preference like the overlays above, so it rides in
+// the same synced record. The teacher board keeps its own colors; only the
+// preview (which mirrors the projector) follows.
+
+function applyPreviewBoardColors() {
+  const { light, dark } = View.boardColors(state.overlays);
+  el.miniBoard.style.setProperty("--board-light-sq", light);
+  el.miniBoard.style.setProperty("--board-dark-sq", dark);
+}
+
+function renderBoardColorsForm() {
+  const colors = View.boardColors(state.overlays);
+  el.boardLightColor.value = colors.light;
+  el.boardDarkColor.value = colors.dark;
+  const active = View.matchingPreset(colors);
+  el.boardPresets.innerHTML = "";
+  View.BOARD_COLOR_PRESETS.forEach((preset) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "board-preset" + (preset.id === active ? " active" : "");
+    btn.title = state.t(preset.labelKey);
+    btn.setAttribute("aria-label", btn.title);
+    btn.setAttribute("aria-pressed", String(preset.id === active));
+    btn.style.setProperty("--preset-light", preset.light);
+    btn.style.setProperty("--preset-dark", preset.dark);
+    btn.addEventListener("click", () => setBoardColors(preset));
+    el.boardPresets.appendChild(btn);
+  });
+}
+
+function setBoardColors({ light, dark }) {
+  state.overlays.boardLight = light;
+  state.overlays.boardDark = dark;
+  publishOverlays();
+  applyPreviewBoardColors();
+  renderBoardColorsForm();
+}
+
+// "input" fires continuously while dragging in the picker, so the projector
+// recolors live — cheap, it's only two CSS variables on the other side.
+el.boardLightColor.addEventListener("input", () =>
+  setBoardColors({ light: el.boardLightColor.value, dark: el.boardDarkColor.value })
+);
+el.boardDarkColor.addEventListener("input", () =>
+  setBoardColors({ light: el.boardLightColor.value, dark: el.boardDarkColor.value })
+);
 
 // ---- Sync toggle --------------------------------------------------------
 
@@ -968,6 +1023,8 @@ async function boot() {
   el.overlayGameTitle.checked = state.overlays.gameTitle;
   el.overlayArrows.checked = state.overlays.arrows;
   el.overlayLastMove.checked = state.overlays.lastMove;
+  applyPreviewBoardColors();
+  renderBoardColorsForm();
   // Default ON (preserves the pre-existing "board must match the loaded
   // PGN" behavior for anyone who never touches the checkbox) — but a
   // teacher's explicit choice is remembered across reloads, same as the

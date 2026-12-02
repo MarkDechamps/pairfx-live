@@ -1,6 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { overlayView, annotationsToDraw, lastMoveToDraw, isBlack } from "./projectorView.js";
+import {
+  overlayView,
+  annotationsToDraw,
+  lastMoveToDraw,
+  isBlack,
+  boardColors,
+  matchingPreset,
+  BOARD_COLOR_PRESETS,
+} from "./projectorView.js";
+import { DEFAULT_BOARD_COLORS } from "./syncProtocol.js";
 
 const ALL_ON = { moveNumber: true, gameTitle: true, arrows: true, lastMove: true };
 
@@ -56,4 +65,23 @@ test("lastMoveToDraw returns the last move only while the lastMove overlay is on
   assert.deepEqual(lastMoveToDraw({ lastMove }, ALL_ON), lastMove);
   assert.equal(lastMoveToDraw({ lastMove }, { ...ALL_ON, lastMove: false }), null);
   assert.equal(lastMoveToDraw({ lastMove: null }, ALL_ON), null);
+});
+
+test("boardColors returns the stored square colors, lowercased", () => {
+  assert.deepEqual(boardColors({ boardLight: "#EEEED2", boardDark: "#769656" }), {
+    light: "#eeeed2",
+    dark: "#769656",
+  });
+});
+
+test("boardColors falls back to the default for a missing or non-#rrggbb color", () => {
+  assert.deepEqual(boardColors({}), DEFAULT_BOARD_COLORS);
+  assert.deepEqual(boardColors({ boardLight: "red; background: url(x)", boardDark: "#123" }), DEFAULT_BOARD_COLORS);
+});
+
+test("matchingPreset names the preset whose colors match, or null for custom colors", () => {
+  assert.equal(matchingPreset(DEFAULT_BOARD_COLORS), "Wood");
+  const green = BOARD_COLOR_PRESETS.find((p) => p.id === "Green");
+  assert.equal(matchingPreset({ light: green.light, dark: green.dark }), "Green");
+  assert.equal(matchingPreset({ light: "#ffffff", dark: "#000000" }), null);
 });

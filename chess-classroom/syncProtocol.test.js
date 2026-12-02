@@ -5,6 +5,7 @@ import {
   POINTER_STORAGE_KEY,
   OVERLAYS_STORAGE_KEY,
   START_FEN,
+  DEFAULT_BOARD_COLORS,
   defaultOverlayPrefs,
   defaultPointer,
   buildPointer,
@@ -76,8 +77,15 @@ test("defaultPointer starts at the start position with no annotations", () => {
 // next to the move badge on the teacher tab) was added as a third overlay
 // per direct product feedback, so the room can see which game is being
 // demonstrated.
-test("defaultOverlayPrefs starts with all four overlays on", () => {
-  assert.deepEqual(defaultOverlayPrefs(), { moveNumber: true, gameTitle: true, arrows: true, lastMove: true });
+test("defaultOverlayPrefs starts with all four overlays on and the wood board colors", () => {
+  assert.deepEqual(defaultOverlayPrefs(), {
+    moveNumber: true,
+    gameTitle: true,
+    arrows: true,
+    lastMove: true,
+    boardLight: DEFAULT_BOARD_COLORS.light,
+    boardDark: DEFAULT_BOARD_COLORS.dark,
+  });
 });
 
 test("buildPointer is render-ready: a FEN plus display text, not a move path (projector needs no tree)", () => {
@@ -114,7 +122,7 @@ test("readInitialState reads whatever was last written, synchronously, before an
   const state = readInitialState(storage);
   assert.deepEqual(state.pointer, pointer);
   // Prefs missing from an older stored record fall back to their defaults.
-  assert.deepEqual(state.overlays, { moveNumber: false, gameTitle: true, arrows: false, lastMove: true });
+  assert.deepEqual(state.overlays, { ...defaultOverlayPrefs(), moveNumber: false, arrows: false });
 });
 
 test("readInitialState tolerates corrupted JSON by falling back to defaults", () => {

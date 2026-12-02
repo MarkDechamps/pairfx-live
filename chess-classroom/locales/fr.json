@@ -59,5 +59,13 @@
   "engineSettingsNote": "Visible uniquement par vous. Une profondeur plus faible est plus rapide, plus élevée plus forte.",
   "engineReset": "Par défaut",
   "close": "Fermer",
-  "engineProjectorArrows": "Afficher aussi les flèches du moteur sur l'écran du projecteur (élèves)"
+  "engineProjectorArrows": "Afficher aussi les flèches du moteur sur l'écran du projecteur (élèves)",
+  "settings": "Paramètres",
+  "boardColors": "Couleur de l'échiquier du projecteur (élèves)",
+  "boardLight": "Cases claires",
+  "boardDark": "Cases foncées",
+  "boardThemeWood": "Bois",
+  "boardThemeGreen": "Vert",
+  "boardThemeBlue": "Bleu",
+  "boardThemeGrey": "Gris"
 }

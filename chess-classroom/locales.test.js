@@ -52,7 +52,7 @@ test("every key used in the HTML and JS exists in the dictionaries", () => {
 });
 
 test("no dictionary key is dead (unused anywhere in the app)", () => {
-  const source = ["./index.html", "./projector.html", "./app.js", "./projector.js", "./engineAnalysis.js"]
+  const source = ["./index.html", "./projector.html", "./app.js", "./projector.js", "./engineAnalysis.js", "./projectorView.js"]
     .map(read)
     .join("\n");
   const dead = Object.keys(dictionaries.nl).filter((key) => !source.includes(key));

@@ -97,8 +97,17 @@ function renderPointer(pointer) {
   el.ovGameTitle.textContent = view.gameTitle.text;
 }
 
+// Square colors are CSS variables on the board container (styles.css feeds
+// them into cm-chessboard's square fills).
+function applyBoardColors() {
+  const { light, dark } = View.boardColors(overlays);
+  el.board.style.setProperty("--board-light-sq", light);
+  el.board.style.setProperty("--board-dark-sq", dark);
+}
+
 function renderOverlays(prefs) {
   overlays = prefs;
+  applyBoardColors();
   renderPointer(lastPointer); // re-apply visibility/gating with the new prefs
 }
 
@@ -126,6 +135,7 @@ async function boot() {
     onOverlays: renderOverlays,
   });
   overlays = initial.overlays;
+  applyBoardColors();
   renderPointer(initial.pointer);
 }
 

@@ -83,6 +83,32 @@ test("projector tab follows the teacher tab while Sync is on", async ({ page, co
   await expect(projector.locator("#ovMoveNumber")).toContainText("1.e4");
 });
 
+test("the settings dialog recolors the projector board, but not the teacher board", async ({ page, context }) => {
+  await openWithGame(page);
+  const projector = await context.newPage();
+  await projector.goto("/projector.html");
+  const fill = (locator) => locator.evaluate((node) => getComputedStyle(node).fill);
+  const projectorLight = projector.locator("#board .square.white").first();
+  const teacherLight = page.locator("#board .square.white").first();
+  const woodLight = await fill(teacherLight);
+
+  await expect(page.locator("#engineSettingsBtn")).toHaveAttribute("title", "Settings");
+  await page.locator("#engineSettingsBtn").click();
+  await page.locator(".board-preset[aria-label='Green']").click();
+  await expect(page.locator(".board-preset[aria-label='Green']")).toHaveClass(/active/);
+  await expect.poll(() => fill(projectorLight)).toBe("rgb(238, 238, 210)");
+  await expect.poll(() => fill(page.locator("#miniBoard .square.white").first())).toBe("rgb(238, 238, 210)");
+  expect(await fill(teacherLight)).toBe(woodLight);
+
+  await page.locator("#boardDarkColor").fill("#112233");
+  await expect.poll(() => fill(projector.locator("#board .square.black").first())).toBe("rgb(17, 34, 51)");
+  await expect(page.locator(".board-preset.active")).toHaveCount(0);
+
+  // Remembered: a reloaded projector catches up from storage.
+  await projector.reload();
+  await expect.poll(() => fill(projector.locator("#board .square.black").first())).toBe("rgb(17, 34, 51)");
+});
+
 test("the last-move overlay toggles the projector's and preview's last-move squares", async ({ page, context }) => {
   await openWithGame(page);
   const projector = await context.newPage();
