@@ -16,8 +16,8 @@
 // - OVERLAYS: the projector-overlay checkboxes' state. This is a display
 //   *preference*, not a lesson position — it is written/broadcast regardless of
 //   the Sync toggle (ticket 0003: "remembered", not gated by Sync). The
-//   projector board's square colors (boardLight/boardDark) ride along in this
-//   same record: they're a projector display preference too.
+//   projector's colors (projectorColors: board squares + screen background)
+//   ride along in this same record: they're a projector display preference too.
 
 export const CHANNEL_NAME = "chess-classroom-sync";
 export const POINTER_STORAGE_KEY = "chess-classroom:pointer:v1";
@@ -30,8 +30,9 @@ export const MESSAGE_TYPE = {
   OVERLAYS: "overlays",
 };
 
-// The app's original wood theme (styles.css --board-light-sq/--board-dark-sq).
-export const DEFAULT_BOARD_COLORS = { light: "#e9dfc8", dark: "#7d5a3c" };
+// The app's original wood theme (styles.css --board-light-sq/--board-dark-sq
+// for the squares, --wood-panel for the projector screen's background).
+export const DEFAULT_PROJECTOR_COLORS = { lightSquares: "#e9dfc8", darkSquares: "#7d5a3c", background: "#241a10" };
 
 export function defaultOverlayPrefs() {
   return {
@@ -39,8 +40,7 @@ export function defaultOverlayPrefs() {
     gameTitle: true,
     arrows: true,
     lastMove: true,
-    boardLight: DEFAULT_BOARD_COLORS.light,
-    boardDark: DEFAULT_BOARD_COLORS.dark,
+    projectorColors: { ...DEFAULT_PROJECTOR_COLORS },
   };
 }
 

@@ -5,7 +5,7 @@ import {
   POINTER_STORAGE_KEY,
   OVERLAYS_STORAGE_KEY,
   START_FEN,
-  DEFAULT_BOARD_COLORS,
+  DEFAULT_PROJECTOR_COLORS,
   defaultOverlayPrefs,
   defaultPointer,
   buildPointer,
@@ -77,14 +77,13 @@ test("defaultPointer starts at the start position with no annotations", () => {
 // next to the move badge on the teacher tab) was added as a third overlay
 // per direct product feedback, so the room can see which game is being
 // demonstrated.
-test("defaultOverlayPrefs starts with all four overlays on and the wood board colors", () => {
+test("defaultOverlayPrefs starts with all four overlays on and the wood projector colors", () => {
   assert.deepEqual(defaultOverlayPrefs(), {
     moveNumber: true,
     gameTitle: true,
     arrows: true,
     lastMove: true,
-    boardLight: DEFAULT_BOARD_COLORS.light,
-    boardDark: DEFAULT_BOARD_COLORS.dark,
+    projectorColors: DEFAULT_PROJECTOR_COLORS,
   });
 });
 

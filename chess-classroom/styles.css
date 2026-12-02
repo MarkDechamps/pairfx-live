@@ -435,7 +435,8 @@ body {
 /* ---- projector tab: fullscreen wood stage ---- */
 body.projector {
   min-height: 100vh;
-  background: var(--wood-panel);
+  /* --projector-bg is set by projector.js from the teacher's Settings. */
+  background: var(--projector-bg, var(--wood-panel));
   color: var(--wood-panel-fg);
   display: flex;
   flex-direction: column;
@@ -502,6 +503,8 @@ body.projector {
   font-size: 0.7rem;
   color: var(--text-muted);
 }
+/* The preview's frame shows the projector's chosen background color. */
+.board-container.mini { box-shadow: 0 0 0 5px var(--projector-bg, var(--wood-panel)); }
 .credit a { color: inherit; text-decoration: none; }
 .credit a:hover, .credit a:focus-visible { text-decoration: underline; }
 
