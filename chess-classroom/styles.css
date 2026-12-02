@@ -502,6 +502,8 @@ body.projector {
   font-size: 0.7rem;
   color: var(--text-muted);
 }
+.credit a { color: inherit; text-decoration: none; }
+.credit a:hover, .credit a:focus-visible { text-decoration: underline; }
 
 /* Teacher-only engine analysis card (never shown on the projector). */
 .engine-lines {
