@@ -83,7 +83,7 @@ test("projector tab follows the teacher tab while Sync is on", async ({ page, co
   await expect(projector.locator("#ovMoveNumber")).toContainText("1.e4");
 });
 
-test("the settings dialog recolors the projector board, but not the teacher board", async ({ page, context }) => {
+test("the settings dialog recolors the projector board and background, but not the teacher board", async ({ page, context }) => {
   await openWithGame(page);
   const projector = await context.newPage();
   await projector.goto("/projector.html");
@@ -100,13 +100,21 @@ test("the settings dialog recolors the projector board, but not the teacher boar
   await expect.poll(() => fill(page.locator("#miniBoard .square.white").first())).toBe("rgb(238, 238, 210)");
   expect(await fill(teacherLight)).toBe(woodLight);
 
-  await page.locator("#boardDarkColor").fill("#112233");
+  await page.locator("#darkSquaresColor").fill("#112233");
   await expect.poll(() => fill(projector.locator("#board .square.black").first())).toBe("rgb(17, 34, 51)");
   await expect(page.locator(".board-preset.active")).toHaveCount(0);
 
+  const background = () => projector.locator("body").evaluate((node) => getComputedStyle(node).backgroundColor);
+  await page.locator("#projectorBackgroundColor").fill("#335577");
+  await expect.poll(background).toBe("rgb(51, 85, 119)");
+  // Picking a preset only changes the squares, not the background.
+  await page.locator(".board-preset[aria-label='Green']").click();
+  await expect.poll(background).toBe("rgb(51, 85, 119)");
+
   // Remembered: a reloaded projector catches up from storage.
   await projector.reload();
-  await expect.poll(() => fill(projector.locator("#board .square.black").first())).toBe("rgb(17, 34, 51)");
+  await expect.poll(() => fill(projector.locator("#board .square.black").first())).toBe("rgb(118, 150, 86)");
+  await expect.poll(background).toBe("rgb(51, 85, 119)");
 });
 
 test("the last-move overlay toggles the projector's and preview's last-move squares", async ({ page, context }) => {

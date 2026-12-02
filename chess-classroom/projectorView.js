@@ -1,33 +1,41 @@
 // projectorView.js — what the projector tab should show for a sync pointer
 // and the overlay prefs, as plain data. projector.js only paints this.
 
-import { DEFAULT_BOARD_COLORS } from "./syncProtocol.js";
+import { DEFAULT_PROJECTOR_COLORS } from "./syncProtocol.js";
 
 // Ready-made square color pairs offered in the settings dialog; `labelKey`
-// is the i18n key of the preset's name.
+// is the i18n key of the preset's name. They only set the squares — the
+// projector background has its own picker.
 export const BOARD_COLOR_PRESETS = [
-  { id: "Wood", labelKey: "boardThemeWood", ...DEFAULT_BOARD_COLORS },
-  { id: "Green", labelKey: "boardThemeGreen", light: "#eeeed2", dark: "#769656" },
-  { id: "Blue", labelKey: "boardThemeBlue", light: "#dee3e6", dark: "#8ca2ad" },
-  { id: "Grey", labelKey: "boardThemeGrey", light: "#e6e6e6", dark: "#8f8f8f" },
+  {
+    id: "Wood",
+    labelKey: "boardThemeWood",
+    lightSquares: DEFAULT_PROJECTOR_COLORS.lightSquares,
+    darkSquares: DEFAULT_PROJECTOR_COLORS.darkSquares,
+  },
+  { id: "Green", labelKey: "boardThemeGreen", lightSquares: "#eeeed2", darkSquares: "#769656" },
+  { id: "Blue", labelKey: "boardThemeBlue", lightSquares: "#dee3e6", darkSquares: "#8ca2ad" },
+  { id: "Grey", labelKey: "boardThemeGrey", lightSquares: "#e6e6e6", darkSquares: "#8f8f8f" },
 ];
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
-// The projector board's square colors from the overlay prefs. Anything that
-// isn't a #rrggbb color (hand-edited storage, an older teacher tab) falls back
-// to the default, so it can never end up as an arbitrary CSS value.
-export function boardColors(overlays) {
-  const pick = (value, fallback) => (HEX_COLOR.test(value) ? value.toLowerCase() : fallback);
-  return {
-    light: pick(overlays.boardLight, DEFAULT_BOARD_COLORS.light),
-    dark: pick(overlays.boardDark, DEFAULT_BOARD_COLORS.dark),
-  };
+// The projector's colors (board squares + screen background) from the
+// overlay prefs. Anything that isn't a #rrggbb color (hand-edited storage, an
+// older teacher tab) falls back to its default, so it can never end up as an
+// arbitrary CSS value.
+export function projectorColors(overlays) {
+  const stored = overlays.projectorColors || {};
+  const pick = (key) =>
+    HEX_COLOR.test(stored[key]) ? stored[key].toLowerCase() : DEFAULT_PROJECTOR_COLORS[key];
+  return { lightSquares: pick("lightSquares"), darkSquares: pick("darkSquares"), background: pick("background") };
 }
 
-// Which preset (if any) the given colors are, for highlighting its swatch.
+// Which preset (if any) the given square colors are, for highlighting its swatch.
 export function matchingPreset(colors) {
-  const preset = BOARD_COLOR_PRESETS.find((p) => p.light === colors.light && p.dark === colors.dark);
+  const preset = BOARD_COLOR_PRESETS.find(
+    (p) => p.lightSquares === colors.lightSquares && p.darkSquares === colors.darkSquares
+  );
   return preset ? preset.id : null;
 }
 

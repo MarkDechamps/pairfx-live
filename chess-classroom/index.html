@@ -45,22 +45,26 @@
     </button>
   </div>
 
-  <!-- Settings: the projector board's square colors (synced to the
-       projector with the overlay prefs) and the teacher-only engine settings
+  <!-- Settings: the projector's colors — board squares and screen
+       background (synced to the projector with the overlay prefs) and the teacher-only engine settings
        (Lines / Depth / Hash / arrows — remembered in localStorage, never sent
        to the projector). Both apply live. -->
   <dialog class="engine-settings" id="engineSettingsDialog">
     <form method="dialog">
       <h2 data-i18n="settings">Instellingen</h2>
-      <h3 data-i18n="boardColors">Bordkleur projectorscherm (leerlingen)</h3>
+      <h3 data-i18n="projectorColors">Kleuren projectorscherm (leerlingen)</h3>
       <div class="board-presets" id="boardPresets"></div>
       <label class="setting-row color">
-        <span data-i18n="boardLight">Lichte velden</span>
-        <input type="color" id="boardLightColor">
+        <span data-i18n="lightSquares">Lichte velden</span>
+        <input type="color" id="lightSquaresColor">
       </label>
       <label class="setting-row color">
-        <span data-i18n="boardDark">Donkere velden</span>
-        <input type="color" id="boardDarkColor">
+        <span data-i18n="darkSquares">Donkere velden</span>
+        <input type="color" id="darkSquaresColor">
+      </label>
+      <label class="setting-row color">
+        <span data-i18n="projectorBackground">Achtergrond</span>
+        <input type="color" id="projectorBackgroundColor">
       </label>
       <h3 data-i18n="engineSettings">Engine-instellingen</h3>
       <label class="setting-row">

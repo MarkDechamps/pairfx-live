@@ -5,11 +5,11 @@ import {
   annotationsToDraw,
   lastMoveToDraw,
   isBlack,
-  boardColors,
+  projectorColors,
   matchingPreset,
   BOARD_COLOR_PRESETS,
 } from "./projectorView.js";
-import { DEFAULT_BOARD_COLORS } from "./syncProtocol.js";
+import { DEFAULT_PROJECTOR_COLORS } from "./syncProtocol.js";
 
 const ALL_ON = { moveNumber: true, gameTitle: true, arrows: true, lastMove: true };
 
@@ -67,21 +67,24 @@ test("lastMoveToDraw returns the last move only while the lastMove overlay is on
   assert.equal(lastMoveToDraw({ lastMove: null }, ALL_ON), null);
 });
 
-test("boardColors returns the stored square colors, lowercased", () => {
-  assert.deepEqual(boardColors({ boardLight: "#EEEED2", boardDark: "#769656" }), {
-    light: "#eeeed2",
-    dark: "#769656",
+test("projectorColors returns the stored colors, lowercased", () => {
+  const overlays = { projectorColors: { lightSquares: "#EEEED2", darkSquares: "#769656", background: "#000000" } };
+  assert.deepEqual(projectorColors(overlays), {
+    lightSquares: "#eeeed2",
+    darkSquares: "#769656",
+    background: "#000000",
   });
 });
 
-test("boardColors falls back to the default for a missing or non-#rrggbb color", () => {
-  assert.deepEqual(boardColors({}), DEFAULT_BOARD_COLORS);
-  assert.deepEqual(boardColors({ boardLight: "red; background: url(x)", boardDark: "#123" }), DEFAULT_BOARD_COLORS);
+test("projectorColors falls back per color to the default for a missing or non-#rrggbb color", () => {
+  assert.deepEqual(projectorColors({}), DEFAULT_PROJECTOR_COLORS);
+  const bad = { projectorColors: { lightSquares: "red; background: url(x)", darkSquares: "#123", background: "#ABCDEF" } };
+  assert.deepEqual(projectorColors(bad), { ...DEFAULT_PROJECTOR_COLORS, background: "#abcdef" });
 });
 
-test("matchingPreset names the preset whose colors match, or null for custom colors", () => {
-  assert.equal(matchingPreset(DEFAULT_BOARD_COLORS), "Wood");
+test("matchingPreset names the preset whose square colors match, or null for custom colors", () => {
+  assert.equal(matchingPreset(DEFAULT_PROJECTOR_COLORS), "Wood");
   const green = BOARD_COLOR_PRESETS.find((p) => p.id === "Green");
-  assert.equal(matchingPreset({ light: green.light, dark: green.dark }), "Green");
-  assert.equal(matchingPreset({ light: "#ffffff", dark: "#000000" }), null);
+  assert.equal(matchingPreset({ ...DEFAULT_PROJECTOR_COLORS, lightSquares: green.lightSquares, darkSquares: green.darkSquares }), "Green");
+  assert.equal(matchingPreset({ lightSquares: "#ffffff", darkSquares: "#000000" }), null);
 });

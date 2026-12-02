@@ -98,16 +98,17 @@ function renderPointer(pointer) {
 }
 
 // Square colors are CSS variables on the board container (styles.css feeds
-// them into cm-chessboard's square fills).
-function applyBoardColors() {
-  const { light, dark } = View.boardColors(overlays);
-  el.board.style.setProperty("--board-light-sq", light);
-  el.board.style.setProperty("--board-dark-sq", dark);
+// them into cm-chessboard's square fills); the background is the stage's.
+function applyProjectorColors() {
+  const colors = View.projectorColors(overlays);
+  el.board.style.setProperty("--board-light-sq", colors.lightSquares);
+  el.board.style.setProperty("--board-dark-sq", colors.darkSquares);
+  document.body.style.setProperty("--projector-bg", colors.background);
 }
 
 function renderOverlays(prefs) {
   overlays = prefs;
-  applyBoardColors();
+  applyProjectorColors();
   renderPointer(lastPointer); // re-apply visibility/gating with the new prefs
 }
 
@@ -135,7 +136,7 @@ async function boot() {
     onOverlays: renderOverlays,
   });
   overlays = initial.overlays;
-  applyBoardColors();
+  applyProjectorColors();
   renderPointer(initial.pointer);
 }
 
