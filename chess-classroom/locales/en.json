@@ -28,6 +28,7 @@
   "showArrows": "Show arrows",
   "showLastMove": "Show last move",
   "keyPositions": "Key positions",
+  "keyPositionsHelp": "Key positions: put [#] in a comment on a move in your PGN, e.g. {[#] White is better}. Optionally add a title: {#[Mate in two]}.",
   "positionAfter": "Position after {move}",
   "startPosition": "Start position",
   "navGroup": "Step through moves",

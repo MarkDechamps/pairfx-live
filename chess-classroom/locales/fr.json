@@ -28,6 +28,7 @@
   "showArrows": "Afficher les flèches",
   "showLastMove": "Afficher le dernier coup",
   "keyPositions": "Positions clés",
+  "keyPositionsHelp": "Positions clés : mettez [#] dans un commentaire sur un coup de votre PGN, p. ex. {[#] Les blancs sont mieux}. Titre facultatif : {#[Mat en deux]}.",
   "positionAfter": "Position après {move}",
   "startPosition": "Position initiale",
   "navGroup": "Parcourir les coups",

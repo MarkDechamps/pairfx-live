@@ -28,6 +28,7 @@
   "showArrows": "Toon pijlen",
   "showLastMove": "Toon laatst gespeelde zet",
   "keyPositions": "Sleutelposities",
+  "keyPositionsHelp": "Sleutelposities: zet [#] in een commentaar bij een zet in je PGN, bv. {[#] Wit staat beter}. Optioneel met een titel: {#[Mat in twee]}.",
   "positionAfter": "Stelling na {move}",
   "startPosition": "Beginstelling",
   "navGroup": "Zetten doorlopen",

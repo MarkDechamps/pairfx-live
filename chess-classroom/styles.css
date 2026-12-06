@@ -600,3 +600,6 @@ body.projector.board-xxl .stage .board-container { --sq: min(10.5vw, 10.5vh); }
 
 .size-buttons { display: flex; gap: 0.4rem; }
 .size-buttons .btn.active { background: var(--felt); border-color: var(--felt); color: var(--felt-fg); }
+
+.info-tip { margin-left: 0.4rem; color: var(--text-muted); cursor: help; font-weight: normal; }
+.info-tip:hover, .info-tip:focus { color: var(--text); }
