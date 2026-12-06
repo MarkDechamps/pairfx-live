@@ -454,6 +454,9 @@ body.projector {
   --sq: min(9vw, 9vh, 5.2rem);
   border-width: 6px;
 }
+body.projector:not(.show-coords) .cm-chessboard .coordinate { display: none; }
+body.projector.board-xl .stage .board-container { --sq: min(10vw, 10vh, 7rem); }
+body.projector.board-xxl .stage .board-container { --sq: min(10.5vw, 10.5vh); }
 .arrow-layer { position: absolute; inset: 0; pointer-events: none; }
 
 .overlay {
@@ -594,3 +597,6 @@ body.projector {
 @media (prefers-reduced-motion: reduce) {
   .desk-toggle.nudge { animation: none; background: rgba(231, 168, 74, 0.35); }
 }
+
+.size-buttons { display: flex; gap: 0.4rem; }
+.size-buttons .btn.active { background: var(--felt); border-color: var(--felt); color: var(--felt-fg); }

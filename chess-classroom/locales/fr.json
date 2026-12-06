@@ -69,5 +69,8 @@
   "boardThemeGreen": "Vert",
   "boardThemeBlue": "Bleu",
   "boardThemeGrey": "Gris",
-  "resetColors": "Réinitialiser les couleurs"
+  "resetColors": "Réinitialiser les couleurs",
+  "projectorDisplay": "Affichage du projecteur (élèves)",
+  "showCoordinates": "Afficher les coordonnées",
+  "boardSize": "Taille de l'échiquier"
 }

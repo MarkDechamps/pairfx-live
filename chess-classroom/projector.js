@@ -39,7 +39,7 @@ const el = {
 const board = new Chessboard(el.board, {
   position: Sync.START_FEN,
   assetsUrl: ASSETS_URL,
-  style: { showCoordinates: false },
+  style: { showCoordinates: true }, // hidden via CSS unless the teacher ticks "coordinates"
   extensions: [{ class: Markers }, { class: Arrows }],
 });
 
@@ -106,9 +106,16 @@ function applyProjectorColors() {
   document.body.style.setProperty("--projector-bg", colors.background);
 }
 
+function applyBoardLook() {
+  document.body.classList.toggle("board-xl", overlays.boardSize === "xl");
+  document.body.classList.toggle("board-xxl", overlays.boardSize === "xxl");
+  document.body.classList.toggle("show-coords", !!overlays.coordinates);
+}
+
 function renderOverlays(prefs) {
   overlays = prefs;
   applyProjectorColors();
+  applyBoardLook();
   renderPointer(lastPointer); // re-apply visibility/gating with the new prefs
 }
 
@@ -137,6 +144,7 @@ async function boot() {
   });
   overlays = initial.overlays;
   applyProjectorColors();
+  applyBoardLook();
   renderPointer(initial.pointer);
 }
 

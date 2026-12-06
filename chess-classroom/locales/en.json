@@ -69,5 +69,8 @@
   "boardThemeGreen": "Green",
   "boardThemeBlue": "Blue",
   "boardThemeGrey": "Grey",
-  "resetColors": "Reset colours"
+  "resetColors": "Reset colours",
+  "projectorDisplay": "Projector display (students)",
+  "showCoordinates": "Show coordinates",
+  "boardSize": "Board size"
 }

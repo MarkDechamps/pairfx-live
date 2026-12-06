@@ -147,6 +147,8 @@ const el = {
   engineSettingsReset: document.getElementById("engineSettingsReset"),
   boardPresets: document.getElementById("boardPresets"),
   lightSquaresColor: document.getElementById("lightSquaresColor"),
+  projectorCoordinates: document.getElementById("projectorCoordinates"),
+  sizeButtons: document.querySelectorAll("#boardSizeGroup [data-size]"),
   darkSquaresColor: document.getElementById("darkSquaresColor"),
   projectorBackgroundColor: document.getElementById("projectorBackgroundColor"),
   resetProjectorColors: document.getElementById("resetProjectorColors"),
@@ -187,6 +189,7 @@ function applyTranslations() {
   renderEngine();
   renderEngineSettingsForm();
   renderProjectorColorsForm();
+  renderProjectorLookForm();
 }
 
 let currentLang = I18n.DEFAULT_LANGUAGE;
@@ -805,6 +808,7 @@ function updateEngineSettings(patch) {
 el.engineSettingsBtn.addEventListener("click", () => {
   renderEngineSettingsForm();
   renderProjectorColorsForm();
+  renderProjectorLookForm();
   el.engineSettingsDialog.showModal();
 });
 // A click on the backdrop targets the <dialog> itself.
@@ -916,6 +920,28 @@ function setProjectorColors(patch) {
   applyPreviewColors();
   renderProjectorColorsForm();
 }
+
+// Board size (Default/XL/XXL) and coordinates: more projector display prefs
+// riding in the same synced record. Missing values (older saved prefs) mean
+// "normal" / "off".
+function renderProjectorLookForm() {
+  const size = state.overlays.boardSize || "normal";
+  el.sizeButtons.forEach((b) => b.classList.toggle("active", b.dataset.size === size));
+  el.projectorCoordinates.checked = !!state.overlays.coordinates;
+}
+
+el.sizeButtons.forEach((b) =>
+  b.addEventListener("click", () => {
+    state.overlays.boardSize = b.dataset.size;
+    publishOverlays();
+    renderProjectorLookForm();
+  })
+);
+
+el.projectorCoordinates.addEventListener("change", () => {
+  state.overlays.coordinates = el.projectorCoordinates.checked;
+  publishOverlays();
+});
 
 // Squares and background back to the wood defaults.
 el.resetProjectorColors.addEventListener("click", () => setProjectorColors(Sync.DEFAULT_PROJECTOR_COLORS));

@@ -69,5 +69,8 @@
   "boardThemeGreen": "Groen",
   "boardThemeBlue": "Blauw",
   "boardThemeGrey": "Grijs",
-  "resetColors": "Kleuren herstellen"
+  "resetColors": "Kleuren herstellen",
+  "projectorDisplay": "Weergave projectorscherm (leerlingen)",
+  "showCoordinates": "Toon coördinaten",
+  "boardSize": "Bordgrootte"
 }
