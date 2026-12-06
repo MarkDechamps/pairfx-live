@@ -125,6 +125,7 @@ const el = {
   overlayMoveNumber: document.getElementById("overlayMoveNumber"),
   overlayGameTitle: document.getElementById("overlayGameTitle"),
   overlayArrows: document.getElementById("overlayArrows"),
+  overlayCoordinates: document.getElementById("overlayCoordinates"),
   gameListCard: document.getElementById("gameListCard"),
   gameList: document.getElementById("gameList"),
 };
@@ -596,6 +597,7 @@ function publishOverlays() {
   [el.overlayMoveNumber, "moveNumber"],
   [el.overlayGameTitle, "gameTitle"],
   [el.overlayArrows, "arrows"],
+  [el.overlayCoordinates, "coordinates"],
 ].forEach(([input, key]) => {
   input.addEventListener("change", () => {
     state.overlays[key] = input.checked;
@@ -698,6 +700,7 @@ async function boot() {
   el.overlayMoveNumber.checked = state.overlays.moveNumber;
   el.overlayGameTitle.checked = state.overlays.gameTitle;
   el.overlayArrows.checked = state.overlays.arrows;
+  el.overlayCoordinates.checked = !!state.overlays.coordinates;
   showBoardSize();
   // Default ON (preserves the pre-existing "board must match the loaded
   // PGN" behavior for anyone who never touches the checkbox) — but a

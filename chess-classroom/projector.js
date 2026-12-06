@@ -36,7 +36,7 @@ const el = {
 const board = new Chessboard(el.board, {
   position: Sync.START_FEN,
   assetsUrl: ASSETS_URL,
-  style: { showCoordinates: false },
+  style: { showCoordinates: true }, // hidden via CSS unless the teacher ticks "coordinates",
   extensions: [{ class: Markers }, { class: Arrows }],
 });
 
@@ -106,6 +106,7 @@ function applyBoardSize(size) {
 function renderOverlays(prefs) {
   overlays = prefs;
   applyBoardSize(prefs.boardSize);
+  document.body.classList.toggle("show-coords", !!prefs.coordinates);
   renderPointer(lastPointer); // re-apply visibility/gating with the new prefs
 }
 
@@ -134,6 +135,7 @@ async function boot() {
   });
   overlays = initial.overlays;
   applyBoardSize(overlays.boardSize);
+  document.body.classList.toggle("show-coords", !!overlays.coordinates);
   renderPointer(initial.pointer);
 }
 

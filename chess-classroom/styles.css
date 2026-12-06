@@ -434,6 +434,7 @@ body.projector {
   --sq: min(9vw, 9vh, 5.2rem);
   border-width: 6px;
 }
+body.projector:not(.show-coords) .cm-chessboard .coordinate { display: none; }
 body.projector.board-xl .stage .board-container { --sq: min(10vw, 10vh, 7rem); }
 body.projector.board-xxl .stage .board-container { --sq: min(10.5vw, 10.5vh); }
 .arrow-layer { position: absolute; inset: 0; pointer-events: none; }
