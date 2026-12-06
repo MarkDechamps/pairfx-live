@@ -208,8 +208,7 @@ body {
   overflow: hidden;
   flex: none;
 }
-.board-size-card .desk-group { padding: 0 1rem 0.9rem; }
-.board-size-card .btn.active { background: var(--felt); border-color: var(--felt); color: var(--felt-fg); }
+.projector-overlays-card .btn.active { background: var(--felt); border-color: var(--felt); color: var(--felt-fg); }
 .board-container.mini {
   --sq: 1.35rem;
   border-width: 2px;

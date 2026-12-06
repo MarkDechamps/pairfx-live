@@ -22,7 +22,7 @@
   "preview": "(preview)",
   "previewCaptionOn": "While Sync is on, this preview follows along.",
   "previewCaptionOff": "Sync is off — this preview is frozen until Sync is on again.",
-  "overlays": "Projector overlays",
+  "settings": "Settings",
   "boardSize": "Projector board size",
   "sizeNormal": "Default",
   "showMoveNumber": "Show move number",
