@@ -208,6 +208,10 @@ body {
   overflow: hidden;
   flex: none;
 }
+body.board-xl .board-container:not(.mini) { --sq: min(7.2vw, 4.8rem); }
+body.board-xxl .board-container:not(.mini) { --sq: min(9vw, 6.2rem); }
+.board-size-card .desk-group { padding: 0 1rem 0.9rem; }
+.board-size-card .btn.active { background: var(--felt); border-color: var(--felt); color: var(--felt-fg); }
 .board-container.mini {
   --sq: 1.35rem;
   border-width: 2px;

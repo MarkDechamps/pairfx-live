@@ -23,6 +23,8 @@
   "previewCaptionOn": "While Sync is on, this preview follows along.",
   "previewCaptionOff": "Sync is off — this preview is frozen until Sync is on again.",
   "overlays": "Projector overlays",
+  "boardSize": "Board size",
+  "sizeNormal": "Default",
   "showMoveNumber": "Show move number",
   "showGameTitle": "Show game title",
   "showArrows": "Show arrows",
