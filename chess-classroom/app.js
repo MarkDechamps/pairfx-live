@@ -148,6 +148,7 @@ const el = {
   boardPresets: document.getElementById("boardPresets"),
   lightSquaresColor: document.getElementById("lightSquaresColor"),
   projectorCoordinates: document.getElementById("projectorCoordinates"),
+  alignButtons: document.querySelectorAll("#boardAlignGroup [data-align]"),
   sizeButtons: document.querySelectorAll("#boardSizeGroup [data-size]"),
   darkSquaresColor: document.getElementById("darkSquaresColor"),
   projectorBackgroundColor: document.getElementById("projectorBackgroundColor"),
@@ -927,12 +928,22 @@ function setProjectorColors(patch) {
 function renderProjectorLookForm() {
   const size = state.overlays.boardSize || "normal";
   el.sizeButtons.forEach((b) => b.classList.toggle("active", b.dataset.size === size));
+  const align = state.overlays.boardAlign || "center";
+  el.alignButtons.forEach((b) => b.classList.toggle("active", b.dataset.align === align));
   el.projectorCoordinates.checked = !!state.overlays.coordinates;
 }
 
 el.sizeButtons.forEach((b) =>
   b.addEventListener("click", () => {
     state.overlays.boardSize = b.dataset.size;
+    publishOverlays();
+    renderProjectorLookForm();
+  })
+);
+
+el.alignButtons.forEach((b) =>
+  b.addEventListener("click", () => {
+    state.overlays.boardAlign = b.dataset.align;
     publishOverlays();
     renderProjectorLookForm();
   })

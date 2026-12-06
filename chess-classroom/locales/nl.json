@@ -73,5 +73,9 @@
   "resetColors": "Kleuren herstellen",
   "projectorDisplay": "Weergave projectorscherm (leerlingen)",
   "showCoordinates": "Toon coördinaten",
-  "boardSize": "Bordgrootte"
+  "boardSize": "Bordgrootte",
+  "boardAlign": "Positie bord",
+  "alignLeft": "Links",
+  "alignCenter": "Midden",
+  "alignRight": "Rechts"
 }

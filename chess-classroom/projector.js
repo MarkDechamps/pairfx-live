@@ -109,6 +109,8 @@ function applyProjectorColors() {
 function applyBoardLook() {
   document.body.classList.toggle("board-xl", overlays.boardSize === "xl");
   document.body.classList.toggle("board-xxl", overlays.boardSize === "xxl");
+  document.body.classList.toggle("align-left", overlays.boardAlign === "left");
+  document.body.classList.toggle("align-right", overlays.boardAlign === "right");
   document.body.classList.toggle("show-coords", !!overlays.coordinates);
 }
 

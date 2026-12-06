@@ -455,6 +455,8 @@ body.projector {
   border-width: 6px;
 }
 body.projector:not(.show-coords) .cm-chessboard .coordinate { display: none; }
+body.projector.align-left .stage { justify-content: flex-start; }
+body.projector.align-right .stage { justify-content: flex-end; }
 body.projector.board-xl .stage .board-container { --sq: min(10vw, 10vh, 7rem); }
 body.projector.board-xxl .stage .board-container { --sq: min(10.5vw, 10.5vh); }
 .arrow-layer { position: absolute; inset: 0; pointer-events: none; }

@@ -73,5 +73,9 @@
   "resetColors": "Reset colours",
   "projectorDisplay": "Projector display (students)",
   "showCoordinates": "Show coordinates",
-  "boardSize": "Board size"
+  "boardSize": "Board size",
+  "boardAlign": "Board position",
+  "alignLeft": "Left",
+  "alignCenter": "Centre",
+  "alignRight": "Right"
 }

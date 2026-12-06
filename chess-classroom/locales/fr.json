@@ -73,5 +73,9 @@
   "resetColors": "Réinitialiser les couleurs",
   "projectorDisplay": "Affichage du projecteur (élèves)",
   "showCoordinates": "Afficher les coordonnées",
-  "boardSize": "Taille de l'échiquier"
+  "boardSize": "Taille de l'échiquier",
+  "boardAlign": "Position de l'échiquier",
+  "alignLeft": "Gauche",
+  "alignCenter": "Centre",
+  "alignRight": "Droite"
 }
