@@ -39,7 +39,7 @@ const el = {
 const board = new Chessboard(el.board, {
   position: Sync.START_FEN,
   assetsUrl: ASSETS_URL,
-  style: { showCoordinates: true }, // hidden via CSS unless the teacher ticks "coordinates"
+  style: { showCoordinates: false }, // coordinates are drawn outside the board by paintCoordinates()
   extensions: [{ class: Markers }, { class: Arrows }],
 });
 
@@ -72,6 +72,17 @@ function paintAnnotations(pointer) {
 
 let lastPointer = Sync.defaultPointer();
 
+// Rank/file labels outside the board, in the orientation the board shows.
+function paintCoordinates(color) {
+  const files = color === COLOR.black ? "hgfedcba" : "abcdefgh";
+  const ranks = color === COLOR.black ? "12345678" : "87654321";
+  const fill = (node, chars) => {
+    node.replaceChildren(...[...chars].map((c) => Object.assign(document.createElement("span"), { textContent: c })));
+  };
+  fill(document.getElementById("coordFiles"), files);
+  fill(document.getElementById("coordRanks"), ranks);
+}
+
 function applyOrientation(orientation) {
   const color = View.isBlack(orientation) ? COLOR.black : COLOR.white;
   // setOrientation always enqueues a turn-board animation, even to the
@@ -80,6 +91,7 @@ function applyOrientation(orientation) {
   if (board.getOrientation() !== color) {
     board.setOrientation(color);
   }
+  paintCoordinates(color);
 }
 
 function renderPointer(pointer) {
@@ -104,6 +116,9 @@ function applyProjectorColors() {
   el.board.style.setProperty("--board-light-sq", colors.lightSquares);
   el.board.style.setProperty("--board-dark-sq", colors.darkSquares);
   document.body.style.setProperty("--projector-bg", colors.background);
+  // Coordinates sit on the stage background, so pick black/white text for contrast.
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(colors.background.slice(i, i + 2), 16));
+  document.body.style.setProperty("--coord-color", 0.299 * r + 0.587 * g + 0.114 * b > 140 ? "#000" : "#fff");
 }
 
 function applyBoardLook() {

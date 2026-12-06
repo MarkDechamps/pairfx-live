@@ -7,17 +7,21 @@
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/chessboard.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/arrows/arrows.css">
 <link rel="stylesheet" href="vendor/cm-chessboard/assets/extensions/markers/markers.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261206">
 </head>
 <body class="projector">
   <div class="stage">
     <div class="board-wrap">
       <div class="board-container" id="board"></div>
+      <!-- Coordinates live outside the board frame (so pieces never cover
+           them); filled in by projector.js, shown by body.show-coords. -->
+      <div class="coords coords-files" id="coordFiles" aria-hidden="true"></div>
+      <div class="coords coords-ranks" id="coordRanks" aria-hidden="true"></div>
     </div>
     <div class="overlay move-number mono" id="ovMoveNumber"></div>
     <div class="overlay game-title" id="ovGameTitle"></div>
   </div>
 
-  <script type="module" src="projector.js"></script>
+  <script type="module" src="projector.js?v=20261206"></script>
 </body>
 </html>

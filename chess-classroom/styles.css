@@ -450,15 +450,22 @@ body.projector {
   padding: 2rem;
 }
 .stage .board-wrap { position: relative; }
+.stage { --stage-sq: min(9vw, 9vh, 5.2rem); }
 .stage .board-container {
-  --sq: min(9vw, 9vh, 5.2rem);
+  --sq: var(--stage-sq);
   border-width: 6px;
 }
-body.projector:not(.show-coords) .cm-chessboard .coordinate { display: none; }
+/* Coordinates sit outside the board's border: files under it, ranks left of it. */
+.coords { position: absolute; display: none; font-weight: 600; font-size: calc(var(--stage-sq) * 0.32); color: var(--coord-color, #fff); user-select: none; pointer-events: none; }
+body.show-coords .coords { display: flex; }
+body.show-coords .stage { padding: 2rem 3.5rem 3.5rem; } /* room for the labels outside the board */
+.coords span { flex: 1; display: flex; align-items: center; justify-content: center; }
+.coords-files { top: 100%; left: 6px; right: 6px; height: 1.6em; }
+.coords-ranks { right: 100%; top: 6px; bottom: 6px; width: 1.6em; flex-direction: column; }
 body.projector.align-left .stage { justify-content: flex-start; }
 body.projector.align-right .stage { justify-content: flex-end; }
-body.projector.board-xl .stage .board-container { --sq: min(10vw, 10vh, 7rem); }
-body.projector.board-xxl .stage .board-container { --sq: min(10.5vw, 10.5vh); }
+body.projector.board-xl .stage { --stage-sq: min(10vw, 10vh, 7rem); }
+body.projector.board-xxl .stage { --stage-sq: min(10.5vw, 10.5vh); }
 .arrow-layer { position: absolute; inset: 0; pointer-events: none; }
 
 .overlay {
