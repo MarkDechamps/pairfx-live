@@ -98,8 +98,14 @@ function renderPointer(pointer) {
   el.ovGameTitle.textContent = pointer.gameTitle || "";
 }
 
+function applyBoardSize(size) {
+  document.body.classList.toggle("board-xl", size === "xl");
+  document.body.classList.toggle("board-xxl", size === "xxl");
+}
+
 function renderOverlays(prefs) {
   overlays = prefs;
+  applyBoardSize(prefs.boardSize);
   renderPointer(lastPointer); // re-apply visibility/gating with the new prefs
 }
 
@@ -127,6 +133,7 @@ async function boot() {
     onOverlays: renderOverlays,
   });
   overlays = initial.overlays;
+  applyBoardSize(overlays.boardSize);
   renderPointer(initial.pointer);
 }
 

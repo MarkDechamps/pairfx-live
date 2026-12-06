@@ -28,7 +28,6 @@ const LAST_ENTRY_STORAGE_KEY = "chess-classroom:lastEntryId";
 // not routed through syncProtocol.js's overlay-prefs machinery, which exists
 // specifically to broadcast a *projector-facing* preference (ticket 0003).
 const LOCK_PGN_STORAGE_KEY = "chess-classroom:lockPgn";
-const BOARD_SIZE_STORAGE_KEY = "chess-classroom:boardSize"; // teacher-tab only, like lockPgn
 const LAST_MOVE_MARKER_TYPE = { class: "marker-last-move", slice: "markerSquare" };
 
 // cm-chessboard's RightClickAnnotator draws with its own ARROW_TYPE/
@@ -572,19 +571,20 @@ el.lockPgnCheckbox.addEventListener("change", (e) => {
   window.localStorage.setItem(LOCK_PGN_STORAGE_KEY, state.lockPgn ? "1" : "0");
 });
 
-// ---- board size -----------------------------------------------------
+// ---- projector board size (rides along with the overlay prefs) --------
 
-function applyBoardSize(size) {
-  if (!["normal", "xl", "xxl"].includes(size)) size = "normal";
-  document.body.classList.toggle("board-xl", size === "xl");
-  document.body.classList.toggle("board-xxl", size === "xxl");
+function showBoardSize() {
+  const size = state.overlays.boardSize || "normal";
   document.querySelectorAll("#boardSizeGroup [data-size]").forEach((b) =>
     b.classList.toggle("active", b.dataset.size === size));
-  window.localStorage.setItem(BOARD_SIZE_STORAGE_KEY, size);
 }
 
 document.querySelectorAll("#boardSizeGroup [data-size]").forEach((b) =>
-  b.addEventListener("click", () => applyBoardSize(b.dataset.size)));
+  b.addEventListener("click", () => {
+    state.overlays.boardSize = b.dataset.size;
+    showBoardSize();
+    publishOverlays();
+  }));
 
 // ---- overlays -------------------------------------------------------
 
@@ -698,6 +698,7 @@ async function boot() {
   el.overlayMoveNumber.checked = state.overlays.moveNumber;
   el.overlayGameTitle.checked = state.overlays.gameTitle;
   el.overlayArrows.checked = state.overlays.arrows;
+  showBoardSize();
   // Default ON (preserves the pre-existing "board must match the loaded
   // PGN" behavior for anyone who never touches the checkbox) — but a
   // teacher's explicit choice is remembered across reloads, same as the
@@ -705,7 +706,6 @@ async function boot() {
   const storedLockPgn = window.localStorage.getItem(LOCK_PGN_STORAGE_KEY);
   state.lockPgn = storedLockPgn === null ? true : storedLockPgn === "1";
   el.lockPgnCheckbox.checked = state.lockPgn;
-  applyBoardSize(window.localStorage.getItem(BOARD_SIZE_STORAGE_KEY));
   await loadLibrary();
   render();
 }
