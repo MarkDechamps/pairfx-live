@@ -274,12 +274,15 @@ weren't specified and needed a decision during implementation:
   discard every other game sharing the entry the moment the teacher deviated from just one of
   them — clearly wrong, and the trickiest part of this whole feature to get right. Fixed via
   `moveTree.js: replaceGameInPgnText(pgnText, gameIndex, newGameText)`: splits the entry's raw
-  text back into its per-game chunks (`splitPgnGames`), swaps out only the chunk at
-  `gameIndex`/`state.currentGameIndex`, and rejoins — every other game's chunk is left exactly as
+  text back into its per-game chunks (`splitPgnGames`), swaps out only the chunk at the game's
+  slot, and rejoins — every other game's chunk is left exactly as
   `splitPgnGames` found it. Verified end-to-end (not just unit-tested): deviating from one game in
   a 3-game fixture with Lock PGN off, reloading the page, and reselecting that same game from box
   2 shows the deviation persisted, while the other two games in the same file remain unchanged.
 
+- **Game index vs. file slot.** `selectedGameIndex`/`state.currentGameIndex` count only the
+  *readable* games; a game that fails to parse still occupies a chunk in the file. Write-back must
+  use `parseGames`' `slots[gameIndex]`, or an edit overwrites a neighbouring game.
 - **Engine checkbox (teacher-only Stockfish analysis).** A checkbox in the top bar starts an
   in-browser Stockfish (`vendor/stockfish/`, see the vendoring section) on whatever position the
   teacher board shows, and shows the evaluation plus the top 3 lines (MultiPV 3, depth 22) in an

@@ -366,25 +366,29 @@ export function splitPgnGames(pgnText) {
 // one grammar pass over the whole file, so a single malformed game — e.g. a
 // genuinely unbalanced parenthesis, an authoring defect no sanitization can
 // safely auto-correct — doesn't prevent every other game in the file from
-// loading. Returns `{ games, failures }`: `games` is every game that parsed
+// loading. Returns `{ games, slots, failures }`: `games` is every game that parsed
 // successfully; `failures` is `{ index, message }` for each chunk (indexed
-// into the original split, not into `games`) that didn't. Callers (the
+// into the original split, not into `games`) that didn't. `slots[i]` is the
+// position of `games[i]` in that same split: the two differ once an earlier
+// game failed, and writing a game back needs the slot. Callers (the
 // upload picker) should tell the teacher when `failures` is non-empty rather
 // than silently dropping games.
 export function parseGames(parsePgn, pgnText) {
   const chunks = splitPgnGames(pgnText);
   const games = [];
+  const slots = [];
   const failures = [];
 
   chunks.forEach((chunk, index) => {
     try {
       games.push(parseGame(parsePgn, chunk));
+      slots.push(index);
     } catch (err) {
       failures.push({ index, message: err.message });
     }
   });
 
-  return { games, failures };
+  return { games, slots, failures };
 }
 
 // Rewrites the raw text of a multi-game (or single-game) PGN file, replacing
@@ -875,10 +879,12 @@ export function navState(gameTree, cursor) {
 
 // The library entry with one game's text swapped for the (possibly grown)
 // `gameTree`'s serialization, leaving the file's other games untouched.
-export function entryWithGrownGame(entry, gameIndex, gameTree) {
+// `gameIndex` counts readable games; `slot` is where that game sits in the
+// file, unreadable games included (see parseGames).
+export function entryWithGrownGame(entry, gameIndex, gameTree, slot) {
   return {
     ...entry,
-    pgnText: replaceGameInPgnText(entry.pgnText, gameIndex, serializeGameTree(gameTree)),
+    pgnText: replaceGameInPgnText(entry.pgnText, slot, serializeGameTree(gameTree)),
     selectedGameIndex: gameIndex,
   };
 }

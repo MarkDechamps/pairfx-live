@@ -1004,13 +1004,30 @@ test("entryWithGrownGame rewrites only that game's slot and remembers the select
   })());
   assert.equal(grown.san, "d5");
   const entry = { id: "x", name: "n", pgnText: text, selectedGameIndex: 0, createdAt: 1 };
-  const updated = entryWithGrownGame(entry, 1, tree);
+  const updated = entryWithGrownGame(entry, 1, tree, 1);
   assert.equal(updated.selectedGameIndex, 1);
   assert.equal(updated.id, "x");
   const [first, second] = splitPgnGames(updated.pgnText);
   assert.equal(first.trim(), games[0].trim());
   assert.match(second, /d4 d5/);
   assert.equal(entry.pgnText, text); // the input entry is not mutated
+});
+
+test("a game after an unreadable one is written back to its own slot, not its neighbour's", () => {
+  const broken = '[Event "Broken"]\n\n1. e4 (( *';
+  const text = `[Event "One"]\n\n1. e4 *\n\n${broken}\n\n[Event "Three"]\n\n1. d4 *`;
+  const { games, slots } = parseGames(parse, text);
+  assert.deepEqual(slots, [0, 2]);
+
+  const tree = buildGameTree(Chess, games[1]); // "Three"
+  addMove(tree, tree.mainLine[0], playMoveResult(tree.mainLine[0].fen, "d5"));
+  const updated = entryWithGrownGame({ id: "x", pgnText: text, selectedGameIndex: 0 }, 1, tree, slots[1]);
+
+  assert.equal(updated.selectedGameIndex, 1); // still counted among the readable games
+  const [one, two, three] = splitPgnGames(updated.pgnText).map((g) => g.trim());
+  assert.match(one, /"One"[^]*1\. e4/);
+  assert.equal(two, broken);
+  assert.match(three, /"Three"[^]*d4 d5/);
 });
 
 test("cursor.reset returns to the start position", () => {
