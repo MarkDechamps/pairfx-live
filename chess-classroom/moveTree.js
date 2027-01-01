@@ -703,6 +703,41 @@ export function addMove(gameTree, node, moveResult) {
   return newNode;
 }
 
+// Removes `node` and every move after it in its line, including the sidelines
+// attached to those moves; removing a sideline's first move removes the whole
+// sideline. Returns the pathKey of the position before `node`, where the
+// cursor belongs afterwards. Other nodes may get a new pathKey (see reindex).
+export function deleteFromMove(gameTree, node) {
+  const { lineNodes, indexInLine, entryPointKey } = node;
+  const previous = lineNodes[indexInLine - 1] || gameTree.nodesByPath.get(entryPointKey) || null;
+  lineNodes.splice(indexInLine);
+  if (lineNodes.length === 0 && lineNodes !== gameTree.mainLine) {
+    // path is [...pathOfTheMoveItReplaces, "vN", 0]
+    const branchNode = gameTree.nodesByPath.get(pathKey(node.path.slice(0, -2)));
+    branchNode.variations.splice(branchNode.variations.indexOf(lineNodes), 1);
+  }
+  reindex(gameTree);
+  return previous ? previous.pathKey : "start";
+}
+
+// Recomputes every path after a removal: sidelines are addressed by position
+// ("v0", "v1"...), so the ones behind a removed sideline shift down, and
+// addMove would otherwise hand out a path that is still in use.
+function reindex(gameTree) {
+  gameTree.nodesByPath.clear();
+  const visit = (lineNodes, parentPath, entryPointKey) => {
+    lineNodes.forEach((node, index) => {
+      node.path = [...parentPath, index];
+      node.pathKey = pathKey(node.path);
+      node.entryPointKey = entryPointKey;
+      gameTree.nodesByPath.set(node.pathKey, node);
+      const branchKey = index === 0 ? entryPointKey : lineNodes[index - 1].pathKey;
+      node.variations.forEach((line, v) => visit(line, [...node.path, `v${v}`], branchKey));
+    });
+  };
+  visit(gameTree.mainLine, ROOT_PATH, "start");
+}
+
 // The inverse of ANNOTATION_COLOR_MAP, for writing %cal/%csl back out when
 // serializing. Several PGN letters could in principle map to the same
 // cm-chessboard color; only one direction is ever needed the other way

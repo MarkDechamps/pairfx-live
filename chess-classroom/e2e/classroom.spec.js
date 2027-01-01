@@ -344,3 +344,54 @@ test("an illegal move, or a move with Lock PGN off, does not nudge the Lock PGN 
   await page.waitForTimeout(300);
   await expect(toggle).not.toHaveClass(/nudge/);
 });
+
+const storedPgn = (page) =>
+  page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        const open = indexedDB.open("chess-classroom");
+        open.onsuccess = () => {
+          const all = open.result.transaction("pgnLibrary").objectStore("pgnLibrary").getAll();
+          all.onsuccess = () => resolve(all.result.map((entry) => entry.pgnText).join("\n"));
+        };
+      })
+  );
+
+for (const how of ["button", "Delete key"]) {
+  test(`an added variation can be deleted again with the ${how}, and stays deleted`, async ({ page }) => {
+    await openWithGame(page);
+    const moves = page.locator("#varTree .var-line");
+    const before = await moves.count();
+    await expect(page.locator("#deleteMoveBtn")).toBeDisabled(); // start position: nothing to delete
+    await moves.filter({ hasText: "e4" }).first().click();
+    await page.locator("#lockPgnCheckbox").uncheck();
+    await dragPiece(page, "d7", "d5");
+    await expect(moves).toHaveCount(before + 1);
+    await expect.poll(() => storedPgn(page)).toContain("d5");
+
+    await moves.filter({ hasText: "d5" }).click();
+    const remove = () =>
+      how === "button" ? page.locator("#deleteMoveBtn").click() : page.keyboard.press("Delete");
+    page.once("dialog", (dialog) => dialog.dismiss());
+    await remove();
+    await expect(moves).toHaveCount(before + 1); // cancelled
+
+    page.once("dialog", (dialog) => dialog.accept());
+    await remove();
+    await expect(moves).toHaveCount(before);
+    await expect(page.locator("#currentMove")).toHaveText("1.e4!");
+    await expect.poll(() => storedPgn(page)).not.toContain("d5");
+    await page.reload();
+    await expect(moves).toHaveCount(before);
+  });
+}
+
+test("deleting while Lock PGN is on changes nothing and points at the toggle", async ({ page }) => {
+  await openWithGame(page);
+  const moves = page.locator("#varTree .var-line");
+  const before = await moves.count();
+  await moves.filter({ hasText: "e4" }).first().click();
+  await page.locator("#deleteMoveBtn").click();
+  await expect(page.locator("#lockPgnToggle")).toHaveClass(/nudge/);
+  await expect(moves).toHaveCount(before);
+});

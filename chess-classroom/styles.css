@@ -347,6 +347,7 @@ body {
 
 /* ---- variations panel ---- */
 .variations > .var-tree { padding: 0 1rem 0.9rem; }
+.variations > .var-actions { padding: 0 1rem 0.9rem; }
 .variations > .free-hint { margin: 0 1rem 0.9rem; }
 .var-tree { font-family: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", monospace; font-size: 0.88rem; }
 .var-line {
