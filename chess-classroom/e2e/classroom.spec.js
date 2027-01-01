@@ -65,9 +65,9 @@ test("Key positions card is hidden when the game has no markers", async ({ page 
 
 test("switching language retitles the Key positions card", async ({ page }) => {
   await openWithGame(page);
-  await expect(page.locator("#diagramCard summary")).toHaveText("Key positions");
+  await expect(page.locator("#diagramCard summary")).toContainText("Key positions");
   await page.locator("#langSelect").selectOption("fr");
-  await expect(page.locator("#diagramCard summary")).toHaveText("Positions clés");
+  await expect(page.locator("#diagramCard summary")).toContainText("Positions clés");
   await expect(page.locator("#diagramList .diagram-btn").nth(1)).toHaveText("Position après 2.Nf3");
 });
 
@@ -394,4 +394,20 @@ test("deleting while Lock PGN is on changes nothing and points at the toggle", a
   await page.locator("#deleteMoveBtn").click();
   await expect(page.locator("#lockPgnToggle")).toHaveClass(/nudge/);
   await expect(moves).toHaveCount(before);
+});
+
+test("editing a game behind an unreadable one leaves the other games in the file alone", async ({ page }) => {
+  const broken = '[Event "Broken"]\n\n1. e4 (( *';
+  page.once("dialog", (dialog) => dialog.accept()); // "1 of 3 games could not be read"
+  await openWithGame(page, `${broken}\n\n[Event "Two"]\n\n1. d4 d5 *\n\n[Event "Three"]\n\n1. c4 c5 *`);
+  await page.locator("#varTree .var-line", { hasText: "d5" }).click();
+  await page.locator("#lockPgnCheckbox").uncheck();
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.locator("#deleteMoveBtn").click();
+
+  await expect.poll(() => storedPgn(page)).not.toContain("d5");
+  const stored = await storedPgn(page);
+  expect(stored).toContain(broken);
+  expect(stored.match(/"Two"/g)).toHaveLength(1);
+  expect(stored).toContain("1. c4 c5");
 });

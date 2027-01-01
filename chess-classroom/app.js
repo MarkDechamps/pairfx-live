@@ -85,6 +85,8 @@ const state = {
   // see CLAUDE.md's judgment call superseding ticket 0006's "one game per
   // library entry" — an entry now stores the whole uploaded file.
   currentEntryGames: [],
+  // Each of those games' position in the file, unreadable games included.
+  currentEntrySlots: [],
   currentGameIndex: 0,
   gameTree: null,
   cursor: null,
@@ -285,8 +287,9 @@ function loadEntry(id, gameIndex) {
   state.currentEntryId = id;
   window.localStorage.setItem(LAST_ENTRY_STORAGE_KEY, id);
 
-  const { games } = MoveTree.parseGames(window.PgnParser.parse, entry.pgnText);
+  const { games, slots } = MoveTree.parseGames(window.PgnParser.parse, entry.pgnText);
   state.currentEntryGames = games;
+  state.currentEntrySlots = slots;
   const selection = Lib.resolveGameSelection(state.entries, entry, games, gameIndex);
   const index = selection.index;
   state.currentGameIndex = index;
@@ -652,7 +655,8 @@ el.deleteMoveBtn.addEventListener("click", deleteCurrentMove);
 function persistGrownTree() {
   const entry = Lib.findEntry(state.entries, state.currentEntryId);
   if (!entry) return;
-  const updated = MoveTree.entryWithGrownGame(entry, state.currentGameIndex, state.gameTree);
+  const slot = state.currentEntrySlots[state.currentGameIndex];
+  const updated = MoveTree.entryWithGrownGame(entry, state.currentGameIndex, state.gameTree, slot);
   state.entries = state.entries.map((e) => (e.id === updated.id ? updated : e));
   putLibraryEntry(updated);
 }
@@ -1045,6 +1049,7 @@ el.deleteBtn.addEventListener("click", async () => {
     state.gameTree = null;
     state.cursor = null;
     state.currentEntryGames = [];
+    state.currentEntrySlots = [];
     state.currentGameIndex = 0;
     el.gameTitle.textContent = "";
     el.varTree.innerHTML = "";
