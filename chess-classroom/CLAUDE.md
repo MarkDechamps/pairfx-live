@@ -212,6 +212,12 @@ weren't specified and needed a decision during implementation:
   wording ("added in the pgn, as one would expect") — a teacher building up a repertoire file
   session over session, one lesson at a time, is exactly the scenario this feature is for, and
   losing that on an accidental reload would defeat the point.
+- **Deleting moves (variations panel button, or the Delete key)** removes the current move and
+  everything after it (`moveTree.js: deleteFromMove`); on a sideline's first move that is the whole
+  sideline. It works on the main line too, since a move added at the end of a line extends it. It
+  changes the PGN, so Lock PGN blocks it (and nudges the toggle), and it asks for confirmation
+  because there is no undo. Sideline paths are positional, so the tree is reindexed afterwards:
+  don't hold on to a `pathKey` across a delete.
 - **"Lock PGN" checkbox — its checked state is remembered, but via a plain localStorage key, not
   the overlay-prefs sync machinery.** The four overlay-visibility checkboxes (ticket 0003) are
   remembered *and* broadcast to the projector, because overlay visibility is itself something the

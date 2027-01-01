@@ -1078,3 +1078,61 @@ test("visibleMoves: after a sideline, black's move loses its predecessor so it g
   assert.equal(shown[4].previousNode, nc6.node); // plain continuation keeps it
   assert.equal(formatSequentialMoveLabel(shown[2].node, shown[2].previousNode), "2.Nf3");
 });
+
+// ---- deleteFromMove (variations panel: remove a move and what follows) ----
+
+import { deleteFromMove } from "./moveTree.js";
+
+const reparse = (tree) => buildGameTree(Chess, parseGame(parse, serializeGameTree(tree)));
+const sortedKeys = (tree) => [...tree.nodesByPath.keys()].sort();
+
+test("deleteFromMove on a sideline's first move removes the whole sideline and returns the branch position", () => {
+  const tree = buildTree();
+  const a6 = tree.mainLine[5];
+
+  const backTo = deleteFromMove(tree, a6.variations[0][0]);
+
+  assert.equal(backTo, "4"); // 3.Bb5, where the Berlin branched off
+  assert.equal(a6.variations.length, 0);
+  assert.equal(tree.mainLine.length, 10);
+  assert.doesNotMatch(serializeGameTree(tree), /Berlin|Nxe4/);
+  assert.deepEqual(sortedKeys(tree), sortedKeys(reparse(tree)));
+});
+
+test("deleteFromMove halfway a line removes that move and everything after it, keeping the moves before", () => {
+  const tree = buildTree();
+  const berlin = tree.mainLine[5].variations[0];
+
+  const backTo = deleteFromMove(tree, berlin[2]); // 4...Nxe4, with 4...Be7 attached
+
+  assert.equal(backTo, "5.v0.1");
+  assert.deepEqual(berlin.map((n) => n.san), ["Nf6", "O-O"]);
+  assert.deepEqual(sortedKeys(tree), sortedKeys(reparse(tree)));
+});
+
+test("deleteFromMove renumbers the sidelines after the removed one, so a later addMove cannot collide", () => {
+  const tree = buildGameTree(Chess, parseGame(parse, "1. e4 e5 (1... c5 2. Nf3 (2. c3 d5)) (1... e6 2. d4 (2. d3 d5)) *"));
+  const e5 = tree.mainLine[1];
+
+  deleteFromMove(tree, e5.variations[0][0]);
+  addMove(tree, tree.mainLine[0], playMoveResult(tree.mainLine[0].fen, "d5"));
+
+  assert.deepEqual(e5.variations.map((line) => line[0].san), ["e6", "d5"]);
+  const fresh = reparse(tree);
+  assert.deepEqual(sortedKeys(tree), sortedKeys(fresh));
+  for (const [key, node] of tree.nodesByPath) {
+    assert.equal(node.pathKey, key);
+    assert.equal(node.san, fresh.nodesByPath.get(key).san);
+    assert.equal(node.entryPointKey, fresh.nodesByPath.get(key).entryPointKey);
+  }
+});
+
+test("deleteFromMove can remove moves from the main line, even all of them", () => {
+  const tree = buildTree();
+  assert.equal(deleteFromMove(tree, tree.mainLine[9]), "8");
+  assert.equal(tree.mainLine.length, 9);
+
+  assert.equal(deleteFromMove(tree, tree.mainLine[0]), "start");
+  assert.equal(tree.nodesByPath.size, 0);
+  assert.equal(reparse(tree).mainLine.length, 0);
+});

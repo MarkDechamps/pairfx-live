@@ -122,6 +122,7 @@ const el = {
   notesBody: document.getElementById("notesBody"),
   previewCaption: document.getElementById("previewCaption"),
   varTree: document.getElementById("varTree"),
+  deleteMoveBtn: document.getElementById("deleteMoveBtn"),
   diagramCard: document.getElementById("diagramCard"),
   diagramList: document.getElementById("diagramList"),
   freeHint: document.getElementById("freeHint"),
@@ -417,6 +418,7 @@ function renderNavButtons() {
     : { canGoBack: false, canGoForward: false };
   el.navFirst.disabled = el.navPrev.disabled = !canGoBack;
   el.navNext.disabled = el.navLast.disabled = !canGoForward;
+  el.deleteMoveBtn.disabled = !canGoBack; // no current move at the start position
 }
 
 function renderPreview(fen, lastMove) {
@@ -620,7 +622,25 @@ function tryPlayBoardMove(from, to) {
   return false;
 }
 
-// Persists a tree grown by addMove back to the library entry (IndexedDB), so
+// Removes the current move and everything after it from the PGN. Like adding a
+// move, this changes the PGN, so Lock PGN blocks it.
+function deleteCurrentMove() {
+  const node = state.cursor && state.cursor.getCurrentNode();
+  if (!node) return;
+  if (state.lockPgn) {
+    nudgeLockToggle();
+    return;
+  }
+  if (!confirm(state.t("deleteMoveConfirm", { move: MoveTree.formatMoveLabel(node) }))) return;
+  const backTo = MoveTree.deleteFromMove(state.gameTree, node);
+  renderVariations();
+  jumpTo(backTo);
+  persistGrownTree();
+}
+
+el.deleteMoveBtn.addEventListener("click", deleteCurrentMove);
+
+// Persists a tree changed by addMove/deleteFromMove back to the library entry (IndexedDB), so
 // a move played while Lock PGN was off survives navigating away or reloading
 // — see CLAUDE.md's judgment call on this. Since an entry now stores a whole
 // (possibly multi-game) file rather than one game (also CLAUDE.md, this
@@ -1054,6 +1074,7 @@ el.openProjectorBtn.addEventListener("click", () => {
 document.addEventListener("keydown", (e) => {
   if (!state.cursor) return;
   if (document.activeElement && ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if (e.key === "Delete" && !el.engineSettingsDialog.open) deleteCurrentMove();
   if (MoveTree.stepForKey(state.cursor, e.key)) handlePositionChanged();
   // Home/End step the line; don't also scroll the page to the top/bottom.
   if (e.key === "Home" || e.key === "End") e.preventDefault();
