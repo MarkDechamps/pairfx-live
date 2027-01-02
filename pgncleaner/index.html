@@ -1,61 +1,26 @@
+<meta charset="utf-8">
 <title>PGN Cleaner</title>
 <style>
 /* ── Design tokens ──────────────────────────────── */
 :root {
-  --bg:          #F4F7FA;
+  --bg:          transparent;
   --surface:     #FFFFFF;
-  --surface-2:   #EBF0F7;
-  --border:      #D1DAE8;
-  --text:        #131E30;
-  --muted:       #596880;
-  --accent:      #1C7A4A;
-  --accent-h:    #165E38;
-  --accent-dim:  #E4F2EA;
+  --surface-2:   #EAF6F5;
+  --border:      #E0E6EC;
+  --text:        #1E2A4A;
+  --muted:       #5D6784;
+  --accent:      #2B948C;
+  --accent-h:    #217A73;
+  --accent-dim:  #EAF6F5;
   --accent-fg:   #FFFFFF;
   --danger:      #B83232;
   --pass:        #1C7A4A;
   --fail:        #B83232;
   --shadow:      0 1px 3px rgba(13,20,36,.08), 0 4px 16px rgba(13,20,36,.06);
-  --r:           8px;
+  --r:           16px;
   --mono:        'Courier New', 'Consolas', monospace;
-  --sans:        system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --serif:       Georgia, 'Times New Roman', serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:         #0C1420;
-    --surface:    #152034;
-    --surface-2:  #1A2A44;
-    --border:     #1C2E48;
-    --text:       #DDE5F4;
-    --muted:      #7A92B8;
-    --accent:     #30A86B;
-    --accent-h:   #27914F;
-    --accent-dim: #142A1E;
-    --accent-fg:  #FFFFFF;
-    --danger:     #E05050;
-    --pass:       #30A86B;
-    --fail:       #E05050;
-    --shadow:     0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.2);
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg:         #0C1420;
-  --surface:    #152034;
-  --surface-2:  #1A2A44;
-  --border:     #1C2E48;
-  --text:       #DDE5F4;
-  --muted:      #7A92B8;
-  --accent:     #30A86B;
-  --accent-h:   #27914F;
-  --accent-dim: #142A1E;
-  --accent-fg:  #FFFFFF;
-  --danger:     #E05050;
-  --pass:       #30A86B;
-  --fail:       #E05050;
-  --shadow:     0 1px 3px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.2);
+  --sans:        'Nunito', system-ui, sans-serif;
+  --serif:       'Baloo 2', 'Nunito', sans-serif;
 }
 
 /* ── Reset & base ───────────────────────────────── */
@@ -66,7 +31,7 @@ body {
   background:       var(--bg);
   color:            var(--text);
   min-height:       100vh;
-  padding:          2.5rem 1rem 5rem;
+  padding:          0 0 5rem;
   line-height:      1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -479,7 +444,13 @@ details[open] .test-chevron { transform: rotate(180deg); }
 
 /* ── Hidden utility ─────────────────────────────── */
 .hidden { display: none !important; }
+.site-bar { margin-bottom: 1.5rem; }
+.wrap { padding: 0 1rem; max-width: 612px; }
+.header h1 { text-transform: none; letter-spacing: 0; font-weight: 800; }
 </style>
+<link rel="stylesheet" href="../shared/site.css?v=20270102">
+<body>
+<script src="../shared/site.js?v=20270102"></script>
 
 <main class="wrap">
 

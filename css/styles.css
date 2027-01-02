@@ -1,15 +1,15 @@
 /* === Root Variables - Chess Theme === */
 :root {
-    --color-primary: #1a1a1a;
-    --color-secondary: #2d2d2d;
-    --color-accent: #4a4a4a;
-    --color-light: #e8e8e8;
+    --color-primary: #f5faf9;
+    --color-secondary: #ffffff;
+    --color-accent: #d5dde6;
+    --color-light: #46506e;
     --color-white: #ffffff;
-    --color-black: #000000;
-    --color-success: #28a745;
-    --color-warning: #ffc107;
-    --color-danger: #dc3545;
-    --color-info: #17a2b8;
+    --color-black: #ffffff;
+    --color-success: #2a8f62;
+    --color-warning: #f5b301;
+    --color-danger: #d64556;
+    --color-info: #2b948c;
     --color-new-pairing: #00ff88;
 
     --spacing-xs: 4px;
@@ -18,7 +18,7 @@
     --spacing-lg: 24px;
     --spacing-xl: 32px;
 
-    --border-radius: 8px;
+    --border-radius: 14px;
     --transition-speed: 0.2s;
 }
 
@@ -43,13 +43,13 @@ header {
     padding: var(--spacing-lg);
     text-align: center;
     border-bottom: 3px solid var(--color-accent);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 6px rgba(30, 42, 74, 0.1);
 }
 
 header h1 {
     font-size: 2.5rem;
     margin-bottom: var(--spacing-xs);
-    color: var(--color-white);
+    color: #1e2a4a;
 }
 
 .subtitle {
@@ -62,7 +62,7 @@ header h1 {
     display: inline-block;
     margin-top: var(--spacing-xs);
     margin-right: var(--spacing-sm);
-    color: var(--color-accent);
+    color: #5d6784;
     font-size: 0.9rem;
     text-decoration: underline;
 }
@@ -99,18 +99,18 @@ header h1 {
 }
 
 .btn-primary:hover {
-    background: #218838;
+    background: #237a54;
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 8px rgba(30, 42, 74, 0.1);
 }
 
 .btn-secondary {
     background: var(--color-accent);
-    color: var(--color-white);
+    color: #1e2a4a;
 }
 
 .btn-secondary:hover {
-    background: #5a5a5a;
+    background: #c3ced9;
     transform: translateY(-2px);
 }
 
@@ -165,12 +165,12 @@ header h1 {
 .tournament-card:hover {
     border-color: var(--color-success);
     transform: translateY(-4px);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 16px rgba(30, 42, 74, 0.1);
 }
 
 .tournament-card h3 {
     margin-bottom: var(--spacing-sm);
-    color: var(--color-white);
+    color: #1e2a4a;
 }
 
 .tournament-card p {
@@ -199,7 +199,7 @@ header h1 {
 
 .tournament-header h2 {
     flex: 1;
-    color: var(--color-white);
+    color: #1e2a4a;
 }
 
 .tournament-actions {
@@ -238,7 +238,7 @@ header h1 {
 }
 
 .column-header h3 {
-    color: var(--color-white);
+    color: #1e2a4a;
 }
 
 /* === Player List === */
@@ -273,14 +273,14 @@ header h1 {
 
 .player-rank {
     font-weight: bold;
-    color: var(--color-warning);
+    color: #96660a;
     margin-right: var(--spacing-sm);
 }
 
 .player-name {
     flex: 1;
     font-weight: 600;
-    color: var(--color-white);
+    color: #1e2a4a;
 }
 
 .player-score {
@@ -317,7 +317,7 @@ header h1 {
     border: 1px solid var(--color-accent);
     border-radius: var(--border-radius);
     background: var(--color-primary);
-    color: var(--color-white);
+    color: #1e2a4a;
     font-size: 1rem;
 }
 
@@ -362,7 +362,7 @@ header h1 {
 
 .available-player-item.selected {
     border-color: var(--color-success);
-    background: rgba(40, 167, 69, 0.2);
+    background: rgba(63, 182, 172, 0.18);
 }
 
 /* === Pairings List === */
@@ -398,7 +398,7 @@ header h1 {
 
 .pairing-round {
     font-size: 0.875rem;
-    color: var(--color-warning);
+    color: #96660a;
     font-weight: bold;
 }
 
@@ -480,7 +480,7 @@ header h1 {
 }
 
 .modal-header h3 {
-    color: var(--color-white);
+    color: #1e2a4a;
 }
 
 .modal-close {
@@ -534,7 +534,7 @@ header h1 {
     border: 1px solid var(--color-accent);
     border-radius: var(--border-radius);
     background: var(--color-primary);
-    color: var(--color-white);
+    color: #1e2a4a;
     font-size: 1rem;
 }
 
@@ -591,7 +591,7 @@ header h1 {
 }
 
 .copy-player-item:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(63, 182, 172, 0.1);
 }
 
 .copy-player-item .checkbox-label {
@@ -671,7 +671,7 @@ header h1 {
 
 .btn-result {
     background: var(--color-accent);
-    color: var(--color-white);
+    color: #1e2a4a;
     border: none;
     padding: var(--spacing-sm) var(--spacing-md);
     border-radius: var(--border-radius);
@@ -749,7 +749,7 @@ header h1 {
 
 .available-player.selected {
     border-color: var(--color-success);
-    background: rgba(40, 167, 69, 0.2);
+    background: rgba(63, 182, 172, 0.18);
 }
 
 .pairing {
@@ -781,7 +781,7 @@ header h1 {
 
 .pairing-round {
     font-size: 0.75rem;
-    color: var(--color-warning);
+    color: #96660a;
     font-weight: bold;
     margin-bottom: var(--spacing-xs);
 }
@@ -834,12 +834,12 @@ header h1 {
 
 .history-round {
     font-size: 0.75rem;
-    color: var(--color-warning);
+    color: #96660a;
     font-weight: bold;
 }
 
 .history-opponent {
-    color: var(--color-white);
+    color: #1e2a4a;
 }
 
 .history-result {
