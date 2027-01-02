@@ -146,43 +146,53 @@ function boardCells(fen, orientation) {
   return orientation === "black" ? [...cells].reverse() : cells;
 }
 
-// Wires native HTML5 drag-and-drop onto one square so dragging a piece behaves exactly like
-// "click the source square, then click the destination" — both boards' move-resolution logic
-// (resolveSquareClick for browsing, the legal-move lookup for training) only ever needs a from
-// and a to square, however they were supplied. `dragstart` plays the role of that first click
-// (selecting the source, via `setSelectedSquare`) and `drop` plays the second (`handleClick`,
-// the exact same closure the square's own `onclick` uses) — so dragging and clicking are two
-// input methods for one gesture, not two separate code paths.
-function wireDragAndDrop(squareEl, pieceEl, square, canDragFrom, setSelectedSquare, handleClick) {
-  squareEl.addEventListener("dragover", (event) => event.preventDefault());
-  squareEl.addEventListener("dragenter", (event) => event.currentTarget.classList.add("drag-over"));
-  squareEl.addEventListener("dragleave", (event) => event.currentTarget.classList.remove("drag-over"));
-  squareEl.addEventListener("drop", (event) => {
-    event.preventDefault();
-    squareEl.classList.remove("drag-over");
-    handleClick();
-  });
+// Dragging uses pointer events, so mouse and touch behave the same. The handlers of the board
+// that is on screen live here rather than on its squares: a re-render in the middle of a drag
+// (the opponent's move arriving during a premove) then doesn't break the gesture.
+let activeBoard = null;
+let suppressClick = false;
+const DRAG_THRESHOLD = 4;
 
-  if (!pieceEl || !canDragFrom) return;
-  // `draggable` has to live on the square (an HTML <div>), not the piece (an inline <svg>).
-  // Chromium accepts draggable="true" on an <svg> without complaint, but never actually fires
-  // dragstart for it on a real mouse gesture — only synthetic, JS-dispatched DragEvents "work",
-  // which is exactly why that's a poor way to test this (see CLAUDE.md's Judgment calls: a real
-  // mouse drag was the only thing that caught this). `setDragImage` keeps the *visual* drag
-  // ghost as just the piece, not the whole square tile, so this doesn't look any different from
-  // dragging the SVG would have.
-  squareEl.setAttribute("draggable", "true");
-  squareEl.addEventListener("dragstart", (event) => {
-    event.dataTransfer.setData("text/plain", square); // Firefox won't start a drag without this
-    event.dataTransfer.effectAllowed = "move";
-    event.dataTransfer.setDragImage(pieceEl, pieceEl.clientWidth / 2, pieceEl.clientHeight / 2);
-    setSelectedSquare(square);
-  });
-  // Re-render on dragend (fires after drop, success or not) so a drop outside any square — or
-  // one that only reselects rather than completes a move — still reflects the new selection.
-  // Never render synchronously inside dragstart itself: that would tear down the very DOM node
-  // the browser is currently dragging and abort the gesture.
-  squareEl.addEventListener("dragend", () => render());
+function squareAt(x, y) {
+  return document.elementFromPoint(x, y)?.closest(".board .square")?.dataset.square ?? null;
+}
+
+function startDrag(event, from, pieceEl) {
+  if (event.button !== 0) return;
+  event.preventDefault();
+  const size = event.currentTarget.getBoundingClientRect().width;
+  const start = { x: event.clientX, y: event.clientY };
+  let ghost = null;
+
+  const move = (e) => {
+    if (!ghost) {
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < DRAG_THRESHOLD) return;
+      ghost = pieceEl.cloneNode(true);
+      ghost.classList.add("drag-ghost");
+      ghost.style.width = ghost.style.height = `${size}px`;
+      document.body.appendChild(ghost);
+      pieceEl.classList.add("dragging");
+    }
+    ghost.style.transform = `translate(${e.clientX - size / 2}px, ${e.clientY - size / 2}px)`;
+  };
+
+  const finish = (e) => {
+    window.removeEventListener("pointermove", move);
+    window.removeEventListener("pointerup", finish);
+    window.removeEventListener("pointercancel", finish);
+    if (!ghost) return; // a plain click: the square's click handler takes it
+    ghost.remove();
+    pieceEl.classList.remove("dragging");
+    // Releasing on the source square also fires a click, which must not act a second time.
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 0);
+    const to = e.type === "pointerup" ? squareAt(e.clientX, e.clientY) : null;
+    if (to && to !== from) activeBoard?.onDrop(from, to);
+  };
+
+  window.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", finish);
+  window.addEventListener("pointercancel", finish);
 }
 
 // ---------------------------------------------------------------------------
@@ -372,6 +382,7 @@ function renderRepertoireList() {
 // ---------------------------------------------------------------------------
 
 function openList() {
+  clearTimeout(state.session?.timer);
   state.view = "list";
   state.activeRepertoireId = null;
   render();
@@ -442,20 +453,26 @@ function handleBrowseSquareClick(square, moves) {
 // Shared by renderStaticBoard (browse) and renderTrainingBoard (training) — both draw the same
 // grid of squares/pieces/drag-handlers and differ only in which classes a square gets, what a
 // click/drop on it does, and which squares are draggable.
-function renderBoardSquares(cells, { squareClasses, onSquareClick, canDragFrom, onDragSelect }) {
+function renderBoardSquares(cells, { squareClasses, onSquareClick, canDragFrom, onDrop }) {
+  activeBoard = { onDrop };
   const boardEl = el("div", { class: "board" });
-  for (const cell of cells) {
-    const classes = ["square", cell.isLight ? "light" : "dark", ...squareClasses(cell.square)];
+  cells.forEach((cell, index) => {
+    const movable = Boolean(cell.piece) && canDragFrom(cell.square);
+    const classes = ["square", cell.isLight ? "light" : "dark", ...squareClasses(cell.square), ...(movable ? ["movable"] : [])];
 
-    const handleClick = () => onSquareClick(cell.square);
-    const squareEl = el("div", { class: classes.join(" "), "data-square": cell.square, onclick: handleClick });
+    const squareEl = el("div", {
+      class: classes.join(" "),
+      "data-square": cell.square,
+      "data-rank": index % 8 === 0 ? cell.square[1] : null,
+      onclick: () => { if (!suppressClick) onSquareClick(cell.square); },
+    });
     const pieceEl = cell.piece ? pieceIcon(cell.piece) : null;
     if (pieceEl) squareEl.appendChild(pieceEl);
-
-    wireDragAndDrop(squareEl, pieceEl, cell.square, canDragFrom(cell.square), onDragSelect, handleClick);
+    if (index >= 56) squareEl.appendChild(el("span", { class: "file-label", text: cell.square[0] }));
+    if (movable) squareEl.addEventListener("pointerdown", (event) => startDrag(event, cell.square, pieceEl));
 
     boardEl.appendChild(squareEl);
-  }
+  });
   return boardEl;
 }
 
@@ -472,7 +489,10 @@ function renderStaticBoard(fen, orientation, trackedMoves, onSquareClick) {
     ],
     onSquareClick: (square) => onSquareClick(square, trackedMoves),
     canDragFrom: (square) => trackedMoves.some((m) => m.from === square),
-    onDragSelect: (sq) => { state.selectedSquare = sq; },
+    onDrop: (from, to) => {
+      state.selectedSquare = from;
+      onSquareClick(to, trackedMoves);
+    },
   });
 }
 
@@ -731,6 +751,12 @@ function startSession(scope, settings) {
     boardFlipped: false, // manual override of settings.boardOrientation, like browse's flip button
     wrongThisTurn: false,
     gradedThisTurn: false,
+    phase: "turn", // "waiting" while the opponent's move is pending — premoves are taken then
+    shownPath: [],
+    premove: null,
+    playedOwnMove: false,
+    timer: null,
+    animate: null,
     results: { correct: 0, incorrect: 0 },
     autoPlayed: 0, // well-known moves skipped past rather than quizzed — see advanceSession
     newVariation: false, // this turn's node isn't a continuation of the last one — see advanceSession
@@ -758,8 +784,13 @@ function advanceSession() {
         : session.entries[session.index++] ?? null;
 
     if (!next) {
-      state.view = "summary";
-      render();
+      // Leave the last move on the board for a moment before the summary.
+      const last = session.current;
+      if (!last || !session.playedOwnMove) {
+        endSession();
+        return;
+      }
+      wait(session, last.path, endSession);
       return;
     }
 
@@ -773,13 +804,69 @@ function advanceSession() {
     // have switched away from, and never for the well-known-move auto-play above, which always
     // steps deeper along the same line (isVariationSwitch returns false for that case).
     session.newVariation = Boolean(session.current) && isVariationSwitch(session.current.path, next.path);
+    const previous = session.current;
     session.current = next;
     session.selectedSquare = null;
     session.wrongThisTurn = false;
     session.gradedThisTurn = false;
-    render();
+    playOpponentMove(previous);
     return;
   }
+}
+
+const OPPONENT_DELAY = 600;
+
+// Shows `path` with premoves enabled, then calls `then`.
+function wait(session, path, then) {
+  clearTimeout(session.timer);
+  session.phase = "waiting";
+  session.shownPath = path;
+  render();
+  session.timer = setTimeout(() => {
+    if (state.session === session && state.view === "train") then();
+  }, OPPONENT_DELAY);
+}
+
+// Puts the opponent's move on the board and hands the turn to you, playing a queued premove.
+function startTurn(session) {
+  session.phase = "turn";
+  session.selectedSquare = null;
+  const premove = session.premove;
+  session.premove = null;
+  session.animate = lastMoveOf(session.current.path.slice(0, -1));
+
+  const chess = new Chess(computeFen(session.current.path.slice(0, -1)));
+  const move = premove && resolveLegalMove(chess.moves({ verbose: true }), premove.from, premove.to);
+  render();
+  if (move) handleAttempt(move.san); // graded like any other answer; an illegal premove is dropped
+}
+
+function playOpponentMove(previous) {
+  const session = state.session;
+  const { path } = session.current;
+  const before = path.slice(0, -2);
+  const ownMoveShown = previous && session.playedOwnMove;
+  const continues = previous && path.length === previous.path.length + 2 && !isVariationSwitch(previous.path, path);
+  session.playedOwnMove = false;
+  session.animate = null;
+
+  // Nothing to reply to: you move first from the starting position.
+  const reply = () => (path.length < 2 ? startTurn(session) : wait(session, before, () => startTurn(session)));
+
+  if (continues && ownMoveShown) {
+    wait(session, previous.path, () => startTurn(session));
+    return;
+  }
+  if (!ownMoveShown) {
+    session.premove = null;
+    reply();
+    return;
+  }
+  // Another line comes next: show your move first. A premove made now was meant for the old line.
+  wait(session, previous.path, () => {
+    session.premove = null;
+    reply();
+  });
 }
 
 // Grades the card currently being tested — exactly once per turn (a repeated wrong attempt, or
@@ -803,6 +890,7 @@ function handleAttempt(attemptedSan) {
   const expectedSan = path[path.length - 1];
 
   if (attemptedSan === expectedSan) {
+    session.playedOwnMove = true;
     if (!session.gradedThisTurn) gradeCurrentCard(true);
     advanceSession();
     return;
@@ -818,6 +906,7 @@ function continueAfterLenientMiss() {
 }
 
 function endSession() {
+  clearTimeout(state.session.timer);
   state.view = "summary";
   render();
 }
@@ -864,8 +953,57 @@ function attemptTrainingMove(square, legalMoves) {
   render();
 }
 
+function lastMoveOf(path) {
+  const chess = new Chess();
+  let last = null;
+  for (const san of path) {
+    try {
+      last = chess.move(san);
+    } catch {
+      break;
+    }
+  }
+  return last;
+}
+
+function queuePremove(from, to) {
+  const session = state.session;
+  session.premove = from === to ? null : { from, to };
+  session.selectedSquare = null;
+  render();
+}
+
+// The board while the opponent is "thinking": your pieces can be moved ahead of time, by click
+// or drag. The move is only checked once the opponent's move is on the board.
+function renderPremoveBoard(orientation) {
+  const session = state.session;
+  const cells = boardCells(computeFen(session.shownPath), orientation);
+  const own = new Set(cells.filter((c) => c.piece?.color === session.color[0]).map((c) => c.square));
+  const last = lastMoveOf(session.shownPath);
+
+  return renderBoardSquares(cells, {
+    squareClasses: (square) => [
+      ...(square === last?.from || square === last?.to ? ["last-move"] : []),
+      ...(square === session.selectedSquare ? ["selected"] : []),
+      ...(square === session.premove?.from || square === session.premove?.to ? ["premove"] : []),
+    ],
+    onSquareClick: (square) => {
+      if (session.selectedSquare && !own.has(square)) {
+        queuePremove(session.selectedSquare, square);
+        return;
+      }
+      session.premove = null;
+      session.selectedSquare = own.has(square) && square !== session.selectedSquare ? square : null;
+      render();
+    },
+    canDragFrom: (square) => own.has(square),
+    onDrop: queuePremove,
+  });
+}
+
 function renderTrainingBoard(fen, orientation, expectedSan) {
   const session = state.session;
+  const last = lastMoveOf(session.current.path.slice(0, -1));
   const chess = new Chess(fen);
   const legalMoves = chess.moves({ verbose: true });
   const cells = boardCells(fen, orientation);
@@ -886,13 +1024,17 @@ function renderTrainingBoard(fen, orientation, expectedSan) {
 
   return renderBoardSquares(cells, {
     squareClasses: (square) => [
+      ...(square === last?.from || square === last?.to ? ["last-move"] : []),
       ...(square === session.selectedSquare ? ["selected"] : []),
       ...(targets?.has(square) ? ["move-target"] : []),
       ...(square === hintFrom || square === hintTo ? ["hint"] : []),
     ],
     onSquareClick: (square) => attemptTrainingMove(square, legalMoves),
     canDragFrom: (square) => legalMoves.some((m) => m.from === square),
-    onDragSelect: (sq) => { session.selectedSquare = sq; },
+    onDrop: (from, to) => {
+      session.selectedSquare = from;
+      attemptTrainingMove(to, legalMoves);
+    },
   });
 }
 
@@ -923,7 +1065,10 @@ function renderTrainingSession() {
     );
   }
 
-  if (session.wrongThisTurn) {
+  if (session.phase === "waiting") {
+    const text = session.premove ? "Premove set — click elsewhere to cancel." : "Opponent to move — you can premove.";
+    section.appendChild(el("p", { class: "training-feedback prompt", text }));
+  } else if (session.wrongThisTurn) {
     const message =
       session.settings.wrongMoveHandling === "strict"
         ? `Not quite — the prepared move is ${expectedSan}. Play it (highlighted) to continue.`
@@ -941,7 +1086,7 @@ function renderTrainingSession() {
       el("div", { class: "board-toolbar" }, [
         el("button", { type: "button", class: "flip-board", text: "⇅ Flip board", onclick: toggleSessionBoardFlip }),
       ]),
-      renderTrainingBoard(beforeFen, orientation, expectedSan),
+      session.phase === "waiting" ? renderPremoveBoard(orientation) : renderTrainingBoard(beforeFen, orientation, expectedSan),
     ]),
   );
   return section;
@@ -1013,6 +1158,21 @@ function render() {
   else if (state.view === "train") app.appendChild(renderTrainingSession());
   else if (state.view === "summary") app.appendChild(renderSessionSummary());
   else app.appendChild(renderRepertoireList());
+  animateOpponentMove();
+}
+
+// Slides the piece that just moved from its old square. Runs after render, once laid out.
+function animateOpponentMove() {
+  const move = state.session?.animate;
+  if (!move) return;
+  state.session.animate = null;
+  const from = app.querySelector(`.square[data-square="${move.from}"]`);
+  const to = app.querySelector(`.square[data-square="${move.to}"]`);
+  const piece = to?.querySelector(".piece");
+  if (!from || !piece) return;
+  const a = from.getBoundingClientRect();
+  const b = to.getBoundingClientRect();
+  piece.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: "none" }], { duration: 200, easing: "ease-out" });
 }
 
 async function init() {
