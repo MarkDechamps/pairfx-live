@@ -97,3 +97,15 @@ html body header p { color: var(--vcc-muted); }
     .site-bar a[data-tip]:hover::after,
     .site-bar a[data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
 }
+
+/* Brand name next to the mascot, as "Myvcc Academie" on myvcc.be */
+.site-bar .site-mascot { display: flex; align-items: center; gap: 8px; margin-right: 16px; }
+.site-bar .site-mascot:hover { background: transparent; }
+.site-mascot span {
+    font: 800 1.25rem/1 'Baloo 2', 'Nunito', sans-serif;
+    white-space: nowrap;
+    background: linear-gradient(90deg, var(--vcc-teal), var(--vcc-pink));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}

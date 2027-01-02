@@ -23,8 +23,10 @@
     mascot.title = 'Naar myvcc.be';
     const image = document.createElement('img');
     image.src = new URL('shared/king.svg', root).href;
-    image.alt = 'Myvcc Academie';
-    mascot.append(image);
+    image.alt = '';
+    const name = document.createElement('span');
+    name.textContent = 'Myvcc Tools';
+    mascot.append(image, name);
     bar.append(mascot);
 
     for (const [folder, label, help] of pages) {
