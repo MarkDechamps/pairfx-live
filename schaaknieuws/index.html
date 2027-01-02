@@ -4,36 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Schaaknieuws uit België en Nederland</title>
-<link rel="stylesheet" href="styles.css?v=20270102">
+<link rel="stylesheet" href="styles.css?v=20270102c">
 <link rel="stylesheet" href="../shared/site.css?v=20270102">
 </head>
-<body>
+<body class="news">
 <script src="../shared/site.js?v=20270102"></script>
-<header>
-  <h1>♜ Schaaknieuws</h1>
-  <p>De nieuwste Nederlandstalige schaakberichten uit België en Nederland</p>
-</header>
-<main>
-  <div class="filters">
-    <label>Land
-      <select id="filter-country">
-        <option value="">Alle</option><option value="BE">België</option><option value="NL">Nederland</option>
-      </select>
-    </label>
-    <label>Soort
-      <select id="filter-type">
-        <option value="">Alle</option><option value="nieuws">Nieuws</option><option value="blog">Blogs</option><option value="bond">Bonden en centra</option>
-      </select>
-    </label>
+<div class="page">
+  <div class="toolbar">
+    <h1>♜ Schaaknieuws</h1>
+    <div class="chips" data-filter="country" role="group" aria-label="Land">
+      <button type="button" data-value="" aria-pressed="true">Alle</button>
+      <button type="button" data-value="BE" aria-pressed="false">België</button>
+      <button type="button" data-value="NL" aria-pressed="false">Nederland</button>
+    </div>
+    <div class="chips" data-filter="type" role="group" aria-label="Soort">
+      <button type="button" data-value="" aria-pressed="true">Alles</button>
+      <button type="button" data-value="nieuws" aria-pressed="false">Nieuws</button>
+      <button type="button" data-value="blog" aria-pressed="false">Blogs</button>
+      <button type="button" data-value="bond" aria-pressed="false">Bonden</button>
+    </div>
   </div>
-  <p id="status">Berichten laden…</p>
-  <ol id="posts"></ol>
-  <section>
-    <h2>Bronnen</h2>
-    <ul id="sources"></ul>
-    <p>De Substack-blogs worden rechtstreeks in je browser opgehaald via <a href="https://rss2json.com/">rss2json.com</a>.</p>
-  </section>
-</main>
-<script src="app.js"></script>
+
+  <main>
+    <p id="status">Berichten laden…</p>
+    <div id="top" class="top"></div>
+    <div id="posts"></div>
+    <button type="button" id="more" hidden>Toon meer</button>
+  </main>
+
+  <aside>
+    <p id="unread" class="card unread" hidden></p>
+    <section class="card" id="blog-box">
+      <h2>Uit de blogs</h2>
+      <ul id="blogs"></ul>
+    </section>
+    <section class="card lessons">
+      <h2>Zelf beter schaken?</h2>
+      <p>Bekijk de lessen van Myvcc Academie.</p>
+      <a href="https://myvcc.be/">Naar myvcc.be</a>
+    </section>
+    <section class="card">
+      <h2>Bronnen</h2>
+      <ul id="sources"></ul>
+      <p class="note">De Substack-blogs worden rechtstreeks in je browser opgehaald via <a href="https://rss2json.com/">rss2json.com</a>.</p>
+      <p class="note" id="updated"></p>
+    </section>
+  </aside>
+</div>
+<script src="app.js?v=20270102c"></script>
 </body>
 </html>
