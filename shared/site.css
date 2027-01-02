@@ -64,3 +64,36 @@ html body header {
 }
 html body header h1 { color: var(--vcc-navy); font-weight: 800; }
 html body header p { color: var(--vcc-muted); }
+
+/* Menu tooltips. Only where there is a pointer to hover with: a tap opens the page at once. */
+@media (hover: hover) {
+    .site-bar a[data-tip] { position: relative; }
+    .site-bar a[data-tip]::after {
+        content: attr(data-tip);
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2000;
+        width: max-content;
+        max-width: 17rem;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--vcc-navy);
+        color: #fff;
+        font-weight: 600;
+        line-height: 1.45;
+        text-align: left;
+        white-space: normal;
+        box-shadow: 0 8px 20px rgba(30, 42, 74, 0.25);
+        pointer-events: none;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.15s 0.15s, visibility 0.15s 0.15s;
+    }
+    /* set by site.js near the screen edges, where a centred tooltip would stick out */
+    .site-bar a.tip-left::after { left: 0; transform: none; }
+    .site-bar a.tip-right::after { left: auto; right: 0; transform: none; }
+    .site-bar a[data-tip]:hover::after,
+    .site-bar a[data-tip]:focus-visible::after { opacity: 1; visibility: visible; }
+}
