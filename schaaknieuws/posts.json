@@ -5,28 +5,28 @@
    "country": "BE",
    "type": "blog",
    "site": "https://delangerokade.substack.com/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Achterklap",
    "country": "BE",
    "type": "blog",
    "site": "https://achterklap.substack.com/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Glen De Schampheleire",
    "country": "BE",
    "type": "blog",
    "site": "https://glends.substack.com/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Schaken in de middenmoot",
    "country": "BE",
    "type": "blog",
    "site": "https://schakenindemiddenmoot.substack.com/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Schaakfabriek",
@@ -103,7 +103,7 @@
    "country": "NL",
    "type": "blog",
    "site": "https://berendsommer.substack.com/",
-   "ok": true
+   "ok": false
   }
  ],
  "posts": [
@@ -850,5 +850,5 @@
    "excerpt": "Hoewel we al ruim een week thuis zijn, heb ik nog niets geschreven over de laatste etappes naar Rome. De terugreis met fiets en trein is helemaal een verhaal apart en daar zal ik ook een apart…"
   }
  ],
- "updated": "2027-01-02T09:53:35+00:00"
+ "updated": "2027-01-02T11:05:21+00:00"
 }
