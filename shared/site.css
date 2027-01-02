@@ -1,0 +1,66 @@
+/* myvcc.be look, shared by every page. Load it after the page's own stylesheet. */
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --vcc-navy: #1e2a4a;
+    --vcc-teal: #3fb6ac;
+    --vcc-teal-dark: #217a73;
+    --vcc-pink: #ef9fc4;
+    --vcc-muted: #5d6784;
+    --vcc-line: rgba(30, 42, 74, 0.12);
+    --vcc-soft: #eaf6f5;
+    color-scheme: light;
+}
+
+html body {
+    background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 50%, #fff1f2 100%) fixed;
+    color: var(--vcc-navy);
+    font-family: 'Nunito', system-ui, sans-serif;
+}
+
+html body h1, html body h2, html body h3 { font-family: 'Baloo 2', 'Nunito', sans-serif; }
+html body button, html body input, html body select, html body textarea { font-family: inherit; }
+
+.site-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px 6px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.75);
+    border-bottom: 1px solid var(--vcc-line);
+    font: 700 0.9rem/1.4 'Nunito', system-ui, sans-serif;
+}
+
+.site-bar a { color: var(--vcc-muted); text-decoration: none; padding: 6px 10px; border-radius: 999px; }
+.site-bar a:hover { background: #fff; color: var(--vcc-teal-dark); }
+.site-bar a[aria-current="page"] {
+    color: var(--vcc-teal-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+.site-bar .site-mascot { padding: 0; margin-right: 10px; }
+.site-mascot img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    object-position: top;
+    border: 3px solid var(--vcc-teal);
+    border-radius: 50%;
+    background: #f0fdfa;
+}
+
+/* Page title blocks of the individual apps */
+html body header {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    text-align: center;
+    padding: 20px 16px 4px;
+}
+html body header h1 { color: var(--vcc-navy); font-weight: 800; }
+html body header p { color: var(--vcc-muted); }

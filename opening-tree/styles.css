@@ -5,15 +5,15 @@
 --------------------------------------------------------------- */
 
 :root {
-  --color-primary: #1a1a1a;
-  --color-secondary: #2d2d2d;
-  --color-accent: #4a4a4a;
-  --color-light: #e8e8e8;
+  --color-primary: #f5faf9;
+  --color-secondary: #ffffff;
+  --color-accent: #d5dde6;
+  --color-light: #46506e;
   --color-white: #ffffff;
-  --color-success: #28a745;
-  --color-warning: #ffc107;
-  --color-danger: #dc3545;
-  --color-info: #17a2b8;
+  --color-success: #2a8f62;
+  --color-warning: #f5b301;
+  --color-danger: #d64556;
+  --color-info: #2b948c;
 
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -21,7 +21,7 @@
   --spacing-lg: 24px;
   --spacing-xl: 32px;
 
-  --border-radius: 8px;
+  --border-radius: 14px;
 }
 
 * {
@@ -48,7 +48,7 @@ body {
 }
 
 header {
-  background: #000;
+  background: #fff;
   padding: var(--spacing-lg);
   text-align: center;
   border-bottom: 3px solid var(--color-accent);
@@ -61,7 +61,7 @@ header h1 {
 
 header .subtitle {
   margin: 0 0 var(--spacing-sm);
-  color: #b8b8b8;
+  color: #5d6784;
   font-size: 0.95rem;
 }
 
@@ -185,7 +185,7 @@ header .subtitle {
 .progress-bar-label {
   display: block;
   font-size: 0.75rem;
-  color: #b8b8b8;
+  color: #5d6784;
   margin-top: var(--spacing-xs);
 }
 
@@ -200,7 +200,7 @@ header .subtitle {
 
 .summary {
   font-size: 0.95rem;
-  color: #b8b8b8;
+  color: #5d6784;
 }
 
 .color-tabs {
@@ -278,7 +278,7 @@ header .subtitle {
 }
 
 .breadcrumb .sep {
-  color: #888;
+  color: #5d6784;
 }
 
 .explorer {
@@ -388,7 +388,7 @@ header .subtitle {
 .node-summary {
   text-align: center;
   font-size: 0.9rem;
-  color: #b8b8b8;
+  color: #5d6784;
   margin-top: var(--spacing-sm);
 }
 
@@ -462,7 +462,7 @@ header .subtitle {
 
 .game-date {
   flex: 0 0 auto;
-  color: #b8b8b8;
+  color: #5d6784;
   white-space: nowrap;
 }
 
@@ -480,7 +480,7 @@ header .subtitle {
 
 .game-speed {
   flex: 0 0 auto;
-  color: #b8b8b8;
+  color: #5d6784;
   text-transform: capitalize;
 }
 
@@ -497,7 +497,7 @@ header .subtitle {
 
 .games-more-note {
   font-size: 0.75rem;
-  color: #888;
+  color: #5d6784;
   text-align: center;
   margin: var(--spacing-xs) 0 0;
 }
@@ -536,7 +536,7 @@ header .subtitle {
 
 .move-list .count {
   white-space: nowrap;
-  color: #b8b8b8;
+  color: #5d6784;
 }
 
 .result-bar {
@@ -562,7 +562,7 @@ header .subtitle {
 }
 
 .empty-node {
-  color: #b8b8b8;
+  color: #5d6784;
   font-style: italic;
   padding: var(--spacing-md);
   text-align: center;
@@ -572,7 +572,7 @@ header .subtitle {
   display: flex;
   gap: var(--spacing-md);
   font-size: 0.8rem;
-  color: #b8b8b8;
+  color: #5d6784;
   flex-wrap: wrap;
 }
 
@@ -602,9 +602,12 @@ footer.credit {
   text-align: center;
   padding: var(--spacing-md);
   font-size: 0.8rem;
-  color: #777;
+  color: #5d6784;
 }
 
 footer.credit a {
   color: var(--color-info);
 }
+
+/* myvcc theme */
+button { border-radius: 999px; }

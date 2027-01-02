@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" class="king idle" role="img" aria-label="Chess king mascot">
+  <style>
+    :root{--tan:#c9a45c;--tan-d:#a88447;--tan-s:#8f6f38;--olive:#5b4d1f;--olive-d:#43351a;--ring:#3c3228;--gold:#e0b83e;--glove:#fbf6ee;--frame:#6b3a30;--ink:#2a2a2a;--eye:#fffdf4}
+    .king #head,.king #arm-r,.king #body-all,.king #board-group,.king .blink{transform-box:fill-box}
+    .king .blink{transform-origin:50% 50%;animation:blink 4.2s infinite}
+    .king #pupils{animation:look 7s infinite ease-in-out}
+    .king #body-all{transform-origin:50% 100%;animation:breathe 3.6s infinite ease-in-out}
+    @keyframes blink{0%,94%,100%{transform:scaleY(0)}96.5%{transform:scaleY(1)}}
+    @keyframes look{0%,40%,100%{transform:translate(0,0)}50%,65%{transform:translate(-3px,1px)}75%,90%{transform:translate(3px,0)}}
+    @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,.988)}}
+    /* wave: right arm leaves the board and waves */
+    .king.wave #arm-r{transform-origin:20% 15%;animation:wave .7s infinite ease-in-out}
+    @keyframes wave{0%,100%{transform:rotate(-50deg)}50%{transform:rotate(-20deg)}}
+    .king.wave #board{animation:none}
+    /* think: head tilts, pupils up */
+    .king.think #head{transform-origin:50% 100%;animation:tilt 2.4s infinite ease-in-out}
+    .king.think #pupils{animation:none;transform:translate(2px,-4px)}
+    @keyframes tilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+    /* cheer: hop, board up */
+    .king.cheer #body-all{animation:hop .55s infinite ease-out}
+    .king.cheer #board-group{animation:lift .55s infinite ease-out}
+    @keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-16px)}}
+    @keyframes lift{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-10px) rotate(8deg)}}
+    /* sad (wrong move): droop + shake */
+    .king.sad #head{transform-origin:50% 100%;transform:rotate(-9deg) translateY(4px)}
+    .king.sad #pupils{animation:none;transform:translate(0,4px)}
+    .king.sad #body-all{animation:shake .4s 2}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+    @media (prefers-reduced-motion:reduce){.king *{animation:none!important}}
+  </style>
+  <defs>
+    <linearGradient id="gTan" x1="0" x2="1"><stop offset="0" stop-color="#dcb96d"/><stop offset=".6" stop-color="#c9a45c"/><stop offset="1" stop-color="#a88447"/></linearGradient>
+    <linearGradient id="gOlive" x1="0" x2="1"><stop offset="0" stop-color="#6e5d28"/><stop offset=".55" stop-color="#5b4d1f"/><stop offset="1" stop-color="#3f3318"/></linearGradient>
+    <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#f3d46a"/><stop offset="1" stop-color="#c99a1f"/></linearGradient>
+    <pattern id="checks" x="73" y="161" width="13.5" height="13.5" patternUnits="userSpaceOnUse"><rect width="13.5" height="13.5" fill="#fff"/><rect width="6.75" height="6.75" fill="#1b1b1b"/><rect x="6.75" y="6.75" width="6.75" height="6.75" fill="#1b1b1b"/></pattern>
+    <clipPath id="eyeClipL"><ellipse cx="78" cy="88" rx="19" ry="21"/></clipPath>
+    <clipPath id="eyeClipR"><ellipse cx="122" cy="88" rx="19" ry="21"/></clipPath>
+  </defs>
+  <ellipse cx="100" cy="292" rx="62" ry="6" fill="#000" opacity=".12"/>
+  <g id="body-all">
+    <!-- base -->
+    <g id="base">
+      <path d="M38 282 Q38 270 52 270 H148 Q162 270 162 282 Q162 292 148 292 H52 Q38 292 38 282Z" fill="url(#gTan)" stroke="#8f6f38" stroke-width="2"/>
+      <path d="M56 270 Q54 244 72 238 H128 Q146 244 144 270Z" fill="url(#gTan)" stroke="#8f6f38" stroke-width="2"/>
+      <path d="M64 252 Q66 246 74 244" stroke="#f0dca4" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <!-- torso -->
+    <path d="M70 238 L80 126 H120 L130 238 Q100 246 70 238Z" fill="url(#gOlive)" stroke="#43351a" stroke-width="2"/>
+    <path d="M86 150 Q84 190 86 226" stroke="#8a763a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>
+    <ellipse cx="100" cy="239" rx="33" ry="7" fill="none" stroke="#3c3228" stroke-width="6"/>
+    <ellipse cx="100" cy="127" rx="24" ry="6" fill="none" stroke="#3c3228" stroke-width="6"/>
+    <!-- head group -->
+    <g id="head">
+      <!-- cross + crown -->
+      <g id="cross">
+        <rect x="93" y="8" width="14" height="38" rx="4" fill="url(#gTan)" stroke="#8f6f38" stroke-width="2"/>
+        <rect x="82" y="19" width="36" height="13" rx="4" fill="url(#gTan)" stroke="#8f6f38" stroke-width="2"/>
+      </g>
+      <path d="M82 54 L86 44 L94 52 L100 42 L106 52 L114 44 L118 54Z" fill="url(#gGold)" stroke="#a87f14" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M56 106 Q52 86 60 66 Q66 54 82 54 H118 Q134 54 140 66 Q148 86 144 106 Q142 120 128 122 H72 Q58 120 56 106Z" fill="url(#gTan)" stroke="#8f6f38" stroke-width="2"/>
+      <!-- eyes -->
+      <ellipse cx="78" cy="88" rx="20" ry="22" fill="#a88447"/>
+      <ellipse cx="122" cy="88" rx="20" ry="22" fill="#a88447"/>
+      <ellipse cx="78" cy="88" rx="17" ry="19" fill="#fffdf4"/>
+      <ellipse cx="122" cy="88" rx="17" ry="19" fill="#fffdf4"/>
+      <g id="pupils">
+        <ellipse cx="79" cy="92" rx="8" ry="9" fill="#26262a"/><ellipse cx="123" cy="92" rx="8" ry="9" fill="#26262a"/>
+        <circle cx="76" cy="88" r="2.6" fill="#fff"/><circle cx="120" cy="88" r="2.6" fill="#fff"/>
+      </g>
+      <g clip-path="url(#eyeClipL)"><rect class="blink" x="55" y="64" width="46" height="46" fill="#c9a45c"/></g>
+      <g clip-path="url(#eyeClipR)"><rect class="blink" x="99" y="64" width="46" height="46" fill="#c9a45c"/></g>
+    </g>
+    <!-- left arm (static, holds board) -->
+    <g id="arm-l">
+      <path d="M76 158 Q58 160 54 182" stroke="#93713c" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="76" cy="158" r="8" fill="#5b4d1f" stroke="#43351a" stroke-width="2"/>
+    </g>
+    <!-- board + gloves -->
+    <g id="board-group">
+      <g id="board" transform="rotate(45 100 188)">
+        <rect x="68" y="156" width="64" height="64" rx="3" fill="#6b3a30" stroke="#4a2620" stroke-width="2"/>
+        <rect x="73" y="161" width="54" height="54" fill="url(#checks)"/>
+      </g>
+      <path d="M52 180 q-13 2 -12 13 q2 8 11 7 q8 -2 8 -10z" fill="#fbf6ee" stroke="#c9bfae" stroke-width="1.5"/>
+    </g>
+    <!-- right arm (animated for wave) -->
+    <g id="arm-r">
+      <path d="M124 158 Q142 160 146 182" stroke="#93713c" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M148 180 q13 2 12 13 q-2 8 -11 7 q-8 -2 -8 -10z" fill="#fbf6ee" stroke="#c9bfae" stroke-width="1.5"/>
+      <circle cx="124" cy="158" r="8" fill="#5b4d1f" stroke="#43351a" stroke-width="2"/>
+    </g>
+  </g>
+</svg>
