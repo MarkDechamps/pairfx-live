@@ -15,7 +15,9 @@
     styleTouched: {},
     searchQuery: "",
     searchSelected: null,
-    searchCaret: null
+    searchCaret: null,
+    activeTimeControl: null,
+    openAlternatives: {}
   };
 
   var appEl = document.getElementById("app");
@@ -156,7 +158,9 @@
         sub.textContent = choice.sub;
         tile.appendChild(sub);
       }
+      tile.setAttribute("aria-pressed", String(current === choice.value));
       tile.addEventListener("click", function () {
+        if (opts.key === "color") state.answers = E.withColor(state.answers, choice.value);
         state.answers[opts.key] = choice.value;
         persistAnswers();
         render();
@@ -190,9 +194,11 @@
     var card = makeCard(
       "First move(s)",
       isBlack
-        ? "Which first move(s) are you preparing to face?"
-        : "Which first move(s) do you want to play?",
-      "Select one or more — you'll get a tailored shortlist per first move."
+        ? "Which first moves do you want to be ready for?"
+        : "Which first move do you want to play?",
+      isBlack
+        ? "White decides this, not you — so all are selected. You'll get a defence against each one."
+        : "Pick your move (or a few). You'll get an answer to every main Black reply to it."
     );
     var list = document.createElement("div");
     list.className = "options";
@@ -317,11 +323,21 @@
     var touched = !!state.styleTouched[axisId];
     var current = touched ? state.answers.style[axisId] : undefined;
 
+    var pointLabels = {
+      "-2": "Definitely " + axis.negLabel.toLowerCase(),
+      "-1": "Slightly " + axis.negLabel.toLowerCase(),
+      "0": "No preference",
+      "1": "Slightly " + axis.posLabel.toLowerCase(),
+      "2": "Definitely " + axis.posLabel.toLowerCase()
+    };
+
     [-2, -1, 0, 1, 2].forEach(function (val) {
       var pt = document.createElement("button");
       pt.type = "button";
       pt.className = "scale-point" + (current === val ? " is-selected" : "");
-      pt.setAttribute("aria-label", String(val));
+      pt.setAttribute("aria-label", pointLabels[val]);
+      pt.setAttribute("aria-pressed", String(current === val));
+      pt.title = pointLabels[val];
       pt.addEventListener("click", function () {
         if (!state.answers.style) state.answers.style = E.defaultStyle();
         state.answers.style[axisId] = val;
@@ -333,6 +349,10 @@
     });
 
     scale.appendChild(row);
+    var chosenLabel = document.createElement("p");
+    chosenLabel.className = "scale-choice";
+    chosenLabel.textContent = touched ? pointLabels[current] : "Pick a point — the middle means no preference.";
+    scale.appendChild(chosenLabel);
     card.appendChild(scale);
     card.appendChild(renderContinueRow(touched, function () {
       state.stepIndex += 1;
@@ -360,127 +380,195 @@
     longevity: renderLongevityStep
   };
 
-  // ---- rendering: results ---------------------------------------------------
+  // ---- rendering: results (wayfinder/tickets/0014) ---------------------------
 
-  function renderResultsHead(answers) {
-    var head = document.createElement("div");
-    head.className = "results-head";
-    var h1 = document.createElement("h1");
-    h1.textContent = "Your " + answers.color + " shortlist";
-    var p = document.createElement("p");
-    p.textContent = "Top 3 per time control and first move, ranked by fit.";
-    head.appendChild(h1);
-    head.appendChild(p);
-    return head;
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
   }
 
-  function renderShortlistSection(tc, firstMoveOpt, answers, openings) {
-    var section = document.createElement("section");
-    section.className = "timecontrol-section";
-
-    var title = document.createElement("h2");
-    title.className = "timecontrol-title";
-    title.textContent = tc + " · " + firstMoveOpt.label;
-    section.appendChild(title);
-
-    var ranked = E.shortlistFor(tc, firstMoveOpt.value, answers, openings);
-
-    if (ranked.length === 0) {
-      var note = document.createElement("p");
-      note.className = "empty-note";
-      note.textContent = "No openings in the sample match every filter for this time control and first move — try loosening Depth of knowledge tolerance or Rating.";
-      section.appendChild(note);
-    } else {
-      ranked.forEach(function (entry, i) {
-        section.appendChild(renderOpeningCard(entry.opening, {
-          rank: i + 1,
-          rationale: E.buildRationale(entry.opening, answers),
-          deeper: entry.deeper
-        }));
-      });
-    }
-
-    return section;
+  function makeButton(className, text, onClick) {
+    var btn = el("button", className, text);
+    btn.type = "button";
+    btn.addEventListener("click", onClick);
+    return btn;
   }
 
-  function renderRestartButton() {
-    var restartRow = document.createElement("div");
-    restartRow.className = "restart-row";
-    var restartBtn = document.createElement("button");
-    restartBtn.type = "button";
-    restartBtn.className = "btn secondary";
-    restartBtn.textContent = "Start over";
-    restartBtn.addEventListener("click", function () {
-      loadAnswersFromStorage();
-      state.stepIndex = 0;
-      state.mode = null;
-      render();
+  // Re-render in place: picking an alternative or switching tab must not
+  // throw the reader back to the top of a long page.
+  function rerenderKeepingScroll() {
+    var y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+  }
+
+  function renderMoves(pgn) {
+    var row = el("div", "line-moves");
+    row.appendChild(el("span", "result-pgn", pgn));
+    var link = el("a", "line-board", "View on board ↗");
+    link.href = E.analysisUrl(pgn);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.setAttribute("aria-label", "View " + pgn + " on a Lichess analysis board");
+    row.appendChild(link);
+    return row;
+  }
+
+  function lineMeta(option) {
+    return E.ratingLabelFor(option.ratingBand) + " level · " + option.depthOfTheory + " theory · ≈" +
+      option.estimatedHoursToCompetency + " h";
+  }
+
+  function renderTries(tries) {
+    var wrap = el("div", "result-deeper");
+    wrap.appendChild(el("p", "result-deeper-label", "Then, when White chooses…"));
+    var list = el("ul", "tries");
+    tries.forEach(function (t) {
+      var item = el("li");
+      item.appendChild(el("span", "try-vs", t.vs));
+      item.appendChild(renderMoves(t.pgn));
+      item.appendChild(el("span", "try-idea", t.idea));
+      list.appendChild(item);
     });
-    restartRow.appendChild(restartBtn);
-    return restartRow;
+    wrap.appendChild(list);
+    return wrap;
+  }
+
+  function renderAlternatives(slot) {
+    var details = el("details", "alternatives");
+    details.open = !!state.openAlternatives[slot.key];
+    details.addEventListener("toggle", function () {
+      state.openAlternatives[slot.key] = details.open;
+    });
+    details.appendChild(el("summary", null, "Other options (" + slot.alternatives.length + ")"));
+
+    slot.alternatives.forEach(function (entry) {
+      var option = entry.option;
+      var alt = el("div", "alternative");
+      var head = el("div", "alternative-head");
+      head.appendChild(el("span", "result-name", option.name));
+      head.appendChild(makeButton("btn secondary alternative-use", "Use this", function () {
+        var picks = Object.assign({}, state.answers.picks);
+        if (option.name === slot.suggestedName) delete picks[slot.key];
+        else picks[slot.key] = option.name;
+        state.answers.picks = picks;
+        state.openAlternatives[slot.key] = false;
+        persistAnswers();
+        rerenderKeepingScroll();
+      }));
+      alt.appendChild(head);
+      alt.appendChild(el("div", "result-meta", lineMeta(option) +
+        (option.name === slot.suggestedName ? " · suggested for you" : "")));
+      alt.appendChild(renderMoves(option.pgn));
+      alt.appendChild(el("p", "result-overview", option.idea));
+      if (entry.limitation) alt.appendChild(el("p", "limitation", entry.limitation));
+      details.appendChild(alt);
+    });
+    return details;
+  }
+
+  function renderSlot(slot, answers) {
+    var option = slot.chosen.option;
+    var card = el("article", "result-card");
+    var body = el("div");
+    body.appendChild(el("h3", "slot-vs", "Against " + slot.vs));
+    body.appendChild(el("div", "result-name", option.name));
+    body.appendChild(el("div", "result-meta", lineMeta(option) +
+      (option.name !== slot.suggestedName ? " · your choice" : "")));
+    body.appendChild(renderMoves(option.pgn));
+    body.appendChild(el("p", "result-overview", option.idea));
+    body.appendChild(el("p", "result-rationale", E.buildRationale(option, answers)));
+    if (slot.chosen.limitation) body.appendChild(el("p", "limitation", slot.chosen.limitation));
+    if (option.tries) body.appendChild(renderTries(option.tries));
+    if (slot.alternatives.length) body.appendChild(renderAlternatives(slot));
+    card.appendChild(body);
+    return card;
+  }
+
+  function renderTimeControlTabs(timeControls, active) {
+    var tabs = el("div", "tabs");
+    timeControls.forEach(function (tc) {
+      var tab = makeButton("tab" + (tc === active ? " is-selected" : ""), tc, function () {
+        state.activeTimeControl = tc;
+        rerenderKeepingScroll();
+      });
+      tab.setAttribute("aria-pressed", String(tc === active));
+      tabs.appendChild(tab);
+    });
+    return tabs;
   }
 
   function renderResults() {
     var answers = state.answers;
-    var openings = state.data.openings;
+    var timeControls = E.TIME_CONTROL_OPTIONS.filter(function (tc) {
+      return answers.timeControls.indexOf(tc) !== -1;
+    });
+    var active = timeControls.indexOf(state.activeTimeControl) !== -1
+      ? state.activeTimeControl
+      : timeControls[0];
 
-    appEl.appendChild(renderResultsHead(answers));
-    var firstMoveOptions = E.firstMoveOptionsFor(answers.color).filter(function (opt) {
-      return answers.firstMoves.indexOf(opt.value) !== -1;
-    });
-    answers.timeControls.forEach(function (tc) {
-      firstMoveOptions.forEach(function (firstMoveOpt) {
-        appEl.appendChild(renderShortlistSection(tc, firstMoveOpt, answers, openings));
+    var head = el("div", "results-head");
+    head.appendChild(el("h1", null, "Your " + answers.color + " repertoire"));
+    head.appendChild(el("p", null, answers.color === "White"
+      ? "Black chooses the reply, so here is a line against each main one."
+      : "White chooses the first move and the system, so here is a defence against each, plus what to do next."));
+    appEl.appendChild(head);
+    if (timeControls.length > 1) appEl.appendChild(renderTimeControlTabs(timeControls, active));
+
+    E.buildRepertoire(answers, active, window.REPERTOIRE).forEach(function (group) {
+      var section = el("section", "timecontrol-section");
+      section.appendChild(el("h2", "timecontrol-title", active + " · " + group.firstMove.label));
+      group.slots.forEach(function (slot) {
+        section.appendChild(renderSlot(slot, answers));
       });
+      appEl.appendChild(section);
     });
-    appEl.appendChild(renderRestartButton());
+
+    var other = answers.color === "White" ? "Black" : "White";
+    var row = el("div", "restart-row");
+    row.appendChild(makeButton("btn", "Now build your " + other + " repertoire", function () {
+      state.answers = E.withColor(state.answers, other);
+      persistAnswers();
+      // Black's first moves are pre-selected; White still has to pick one.
+      if (other === "White") state.stepIndex = currentSteps().indexOf("firstMoves");
+      render();
+      window.scrollTo(0, 0);
+    }));
+    row.appendChild(makeButton("btn secondary", "Change answers", function () {
+      state.stepIndex = 0;
+      render();
+      window.scrollTo(0, 0);
+    }));
+    row.appendChild(makeButton("btn secondary", "Start screen", function () {
+      state.stepIndex = 0;
+      state.mode = null;
+      render();
+    }));
+    appEl.appendChild(row);
   }
 
   function renderDeeperList(deeper) {
-    var wrap = document.createElement("div");
-    wrap.className = "result-deeper";
-
-    var label = document.createElement("p");
-    label.className = "result-deeper-label";
-    label.textContent = "Go deeper:";
-    wrap.appendChild(label);
-
-    var list = document.createElement("ul");
+    var wrap = el("div", "result-deeper");
+    wrap.appendChild(el("p", "result-deeper-label", "Go deeper:"));
+    var list = el("ul");
     deeper.forEach(function (entry) {
-      var item = document.createElement("li");
-      var name = document.createElement("span");
-      name.className = "result-deeper-name";
-      name.textContent = entry.opening.name;
-      item.appendChild(name);
-      var pgn = document.createElement("span");
-      pgn.className = "result-deeper-pgn";
-      pgn.textContent = entry.opening.pgn;
-      item.appendChild(pgn);
+      var item = el("li");
+      item.appendChild(el("span", "result-deeper-name", entry.opening.name));
+      item.appendChild(el("span", "result-deeper-pgn", entry.opening.pgn));
       list.appendChild(item);
     });
     wrap.appendChild(list);
-
     return wrap;
   }
 
-  // options: { rank (optional int), rationale (optional string), deeper (optional array) }
-  // Shared by the wizard shortlist (rank + fit rationale) and the search
-  // screen's detail card (no rank, a study-time estimate instead of a
-  // rationale) — wayfinder/tickets/0013.
+  // The search screen's detail card — wayfinder/tickets/0013.
+  // options: { rationale (optional string), deeper (optional array) }
   function renderOpeningCard(opening, options) {
     options = options || {};
     var card = document.createElement("div");
-    // .result-card's grid reserves a rank-badge column; without a rank
-    // (the search screen's detail card) that column would otherwise still
-    // claim the body, squeezing all its text into ~44px.
-    card.className = "result-card" + (options.rank ? "" : " result-card--no-rank");
-
-    if (options.rank) {
-      var badge = document.createElement("div");
-      badge.className = "rank-badge";
-      badge.textContent = "#" + options.rank;
-      card.appendChild(badge);
-    }
+    card.className = "result-card";
 
     var body = document.createElement("div");
 
@@ -491,7 +579,9 @@
 
     var meta = document.createElement("div");
     meta.className = "result-meta";
-    meta.textContent = opening.color + " · " + opening.eco + " · " + E.ratingLabelFor(opening.ratingBand) + " · " + opening.depthOfTheory + " theory";
+    // No colour here: the catalog tags it per family, so e.g. White's Alapin
+    // reads "Black" — more confusing than useful.
+    meta.textContent = opening.eco + " · " + E.ratingLabelFor(opening.ratingBand) + " · " + opening.depthOfTheory + " theory";
     body.appendChild(meta);
 
     var pgn = document.createElement("div");
@@ -557,11 +647,23 @@
 
     var options = document.createElement("div");
     options.className = "start-options";
+    if (E.hasAllAnswers(state.answers)) {
+      options.appendChild(makeStartOption(
+        "My " + state.answers.color + " repertoire",
+        "Pick up where you left off.",
+        function () {
+          state.mode = "wizard";
+          state.stepIndex = currentSteps().length;
+          render();
+        }
+      ));
+    }
     options.appendChild(makeStartOption(
       "Guided wizard",
-      "Answer a few questions and get a ranked shortlist tailored to you.",
+      "Answer a few questions and get a repertoire tailored to you.",
       function () {
         state.mode = "wizard";
+        state.stepIndex = 0;
         render();
       }
     ));
@@ -614,7 +716,7 @@
       item.appendChild(name);
       var meta = document.createElement("span");
       meta.className = "search-result-meta";
-      meta.textContent = opening.color + " · " + opening.eco +
+      meta.textContent = opening.eco +
         (family.deeper.length > 0 ? " · +" + family.deeper.length + " more" : "");
       item.appendChild(meta);
       item.addEventListener("click", function () {

@@ -11,7 +11,7 @@ generates the data file it loads at runtime.
 ## Commands
 
 ```bash
-# Run JS unit tests (engine.js only — no DOM)
+# Run JS unit tests (engine.js and repertoire.js — no DOM)
 node --test
 
 # Serve the app locally (fetch() of the JSON asset requires HTTP, not file://)
@@ -32,9 +32,13 @@ Run a single Python test: `pytest scripts/test_build_opening_catalog.py::test_na
 ## Architecture
 
 **Strict separation of question-flow/scoring logic from DOM:**
+- `repertoire.js` — hand-curated data (same UMD wrapper, `window.REPERTOIRE`): for each colour
+  and White first move, the moves the *opponent* can choose and our candidate lines against
+  them, tagged from the player's point of view. This, not the catalog, drives the wizard
+  results. `engine.test.js` checks every line is legal.
 - `engine.js` — pure functions (no DOM), UMD-wrapped so it loads as `window.Engine` in the
   browser and via `require("./engine.js")` in `node --test`. Owns the question flow order,
-  hard-filter/soft-scoring logic, and shortlist grouping.
+  hard-filter/soft-scoring logic, and repertoire building.
 - `app.js` — DOM rendering and event wiring only. Holds `state` (answers, step index) and a
   `STEP_RENDERERS` map keyed by step id; re-renders the whole `#app` container on every state
   change rather than doing incremental DOM diffing.
@@ -47,24 +51,18 @@ fixed: `styleAxesForFlow` shows only 2 of the 4 style axes (risk tolerance, tact
 positional) for Beginner/Intermediate raters, all 4 for Advanced+. Every step requires an
 explicit "Continue" click (see `renderContinueRow`); there's no auto-advance on selection.
 
-**Recommendation logic** (`engine.js: passesHardFilters` / `scoreOpening` / `shortlistFor`):
-a filter-then-score model, not a decision tree.
-- Hard filters (exclude entirely): color, time control, first move, and — only for
-  Advanced+ raters — `depthOfTheory` above the player's stated tolerance. Below Advanced,
-  depth doesn't filter; it only affects the rationale text.
-- Soft scoring (rank what passes): rating-band distance, style-axis distance (axes the flow
-  actually asked score at full weight; axes defaulted to neutral because the flow skipped
-  them score at reduced weight — see `ASKED_AXIS_WEIGHT`/`DEFAULTED_AXIS_WEIGHT`), and
-  `healthAtHigherLevels` weighted by the longevity answer.
-- Results are grouped into "families" (`groupIntoFamilies`) before ranking so a shortlist
-  slot shows one representative opening per family with its best-scoring deeper variation
-  attached, rather than the same idea occupying multiple top-3 slots. Family membership is
-  by shared name-root (text before `": "`) OR by move-prefix + name-prefix — see the comment
-  above `groupIntoFamilies` and the Indian/Nimzo-Indian test case in `engine.test.js` for why
-  neither check alone suffices.
-- Output is one shortlist (top 3) per selected time-control × first-move combination, run
-  once per color (the flow is single-color per pass; asking for both means running it
-  twice).
+**Recommendation logic** (`engine.js: buildRepertoire` — see `wayfinder/tickets/0014`):
+- The result is a repertoire, not a ranked list: one slot per opponent choice. White gets a
+  line per Black reply to the chosen first move; Black gets a defence per White first move,
+  each carrying `tries` (what to do against White's systems inside it).
+- Each slot is ranked with `scoreOpening` (rating-band distance, style-axis distance — asked
+  axes at full weight, defaulted ones reduced — and `healthAtHigherLevels` weighted by
+  longevity), plus a small `CONSISTENCY_BONUS` for a `group` already used in another slot.
+- The hard filters (depth tolerance for Advanced+; no Deep lines in Bullet/Blitz) demote
+  rather than exclude, so no slot is ever empty; a demoted pick shows why.
+- The user can swap any slot to an alternative; that is stored in `answers.picks`.
+- The ECO catalog is now only used by the search screen. Its `color` field is per family, so
+  don't use it to decide who chooses a line.
 
 **Data pipeline** (`scripts/build_opening_catalog.py`): fetches the ECO A-E TSVs from
 `lichess-org/chess-openings` (CC0) and produces `wayfinder/assets/opening-catalog.json`
@@ -89,10 +87,12 @@ change.
 `wayfinder/` is this repo's local-markdown issue tracker (see `wayfinder/README.md` for the
 convention: `map*.md` files are destinations, `tickets/NNNN-slug.md` are child tickets in one
 flat globally-numbered folder, tickets carry a `map:` field once more than one map exists).
-Two maps exist, both closed:
+Maps (all closed):
 - `map.md` — the original spec (criteria taxonomy, question-flow design, data schema).
 - `map-opening-catalog-research.md` — execution-carrying re-research of the family-level
   tags/overview/reputation data, one ticket per ECO volume (0006-0010).
+- `map-start-screen-search.md` — start screen, persisted answers, search (0011-0013).
+- `map-repertoire-results.md` — results as a repertoire covering every opponent choice (0014).
 
 Check open tickets in `wayfinder/tickets/` before assuming the schema or flow logic is
 final — decisions and their rationale live there, not just in code comments.

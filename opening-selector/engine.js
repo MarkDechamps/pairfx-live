@@ -30,7 +30,7 @@
   // whitelist, not just "whatever's in state.answers", so a future stray key
   // in app.js's state can never leak into (or crash) persisted data.
   var PERSISTED_ANSWER_KEYS = [
-    "color", "firstMoves", "rating", "studyTime", "depth", "timeControls", "style", "longevity"
+    "color", "firstMoves", "rating", "studyTime", "depth", "timeControls", "style", "longevity", "picks"
   ];
   var STORAGE_KEY = "wayfinder:wizardAnswers";
 
@@ -51,14 +51,14 @@
 
   var STYLE_AXES = {
     tacticalVsPositional: {
-      question: "Do you enjoy memorizing precise lines, or prefer general understanding?",
+      question: "Do you prefer general understanding, or memorizing precise lines?",
       negLabel: "General understanding",
       posLabel: "Memorizing precise lines",
       negDesc: "calm, positional play",
       posDesc: "sharp, tactical play"
     },
     riskTolerance: {
-      question: "Sharp, attacking chess — or calm and solid?",
+      question: "Calm and solid chess — or sharp and attacking?",
       negLabel: "Calm and solid",
       posLabel: "Sharp and attacking",
       negDesc: "solid, safe structures",
@@ -79,11 +79,6 @@
       posDesc: "razor-sharp lines that punish inaccuracy"
     }
   };
-
-  function firstMoveOf(pgn) {
-    var match = /^1\.\s*(\S+)/.exec(pgn);
-    return match ? match[1] : null;
-  }
 
   function movesOf(pgn) {
     return pgn.replace(/\d+\.\s*/g, "").trim().split(/\s+/).filter(Boolean);
@@ -127,22 +122,6 @@
 
   function defaultStyle() {
     return { tacticalVsPositional: 0, riskTolerance: 0, dynamicVsStatic: 0, forgivingVsPunishing: 0 };
-  }
-
-  function matchesFirstMove(opening, firstMove) {
-    var actual = firstMoveOf(opening.pgn);
-    if (firstMove === "other") return WHITE_NAMED_FIRST_MOVES.indexOf(actual) === -1;
-    return actual === firstMove;
-  }
-
-  function passesHardFilters(opening, answers, timeControl, firstMove) {
-    if (opening.color !== answers.color) return false;
-    if (opening.timeControls.indexOf(timeControl) === -1) return false;
-    if (!matchesFirstMove(opening, firstMove)) return false;
-    if (isAdvancedPlus(answers)) {
-      if (DEPTH_RANK[opening.depthOfTheory] > DEPTH_RANK[answers.depth]) return false;
-    }
-    return true;
   }
 
   // Axes explicitly asked score at full weight; axes defaulted to the neutral
@@ -217,11 +196,12 @@
     if (answers.longevity === "sound" && opening.healthAtHigherLevels >= 1) {
       lead = "A mainstay that stays sound as you improve";
     } else {
-      var best = null;
+      var best = null; // closest strongly-flavoured axis the player agrees with
       askedAxes.forEach(function (axisId) {
         var val = opening.style[axisId];
-        if (Math.abs(val) < 1) return;
-        var diff = Math.abs(val - answers.style[axisId]);
+        var wanted = answers.style[axisId];
+        if (val * wanted <= 0) return; // never claim a match the player didn't state
+        var diff = Math.abs(val - wanted);
         if (!best || diff < best.diff) best = { axisId: axisId, val: val, diff: diff };
       });
       if (best) {
@@ -232,84 +212,7 @@
       }
     }
 
-    return lead + " — " + timeEstimate + ".";
-  }
-
-  function dedupeByName(entries) {
-    var bestByName = {};
-    entries.forEach(function (entry) {
-      var name = entry.opening.name;
-      if (!bestByName[name] || entry.score > bestByName[name].score) {
-        bestByName[name] = entry;
-      }
-    });
-    return Object.keys(bestByName).map(function (name) { return bestByName[name]; });
-  }
-
-  function isMovePrefix(shorterMoves, longerMoves) {
-    if (shorterMoves.length > longerMoves.length) return false;
-    return shorterMoves.every(function (move, i) { return move === longerMoves[i]; });
-  }
-
-  // The name up to (not including) the first ": " — same "family" concept
-  // scripts/build_opening_catalog.py uses to inherit tags/overview/
-  // reputationNotes across a family's rows. Two entries sharing this root
-  // are the same family regardless of their actual move order: a handful of
-  // named sub-variations in the upstream lichess-org dataset are filed under
-  // a family name their own moves don't literally extend (e.g. "Scotch
-  // Game: Benima Defense" heads into 3.Bc4, not the Scotch's own 3.d4) — an
-  // upstream naming quirk, not a data error — so relying on move-prefix
-  // alone would wrongly split them into separate top-level shortlist slots.
-  function familyRootOf(name) {
-    return name.split(":")[0].trim();
-  }
-
-  // Groups entries into one "family" — same underlying idea, played to
-  // increasing depth — if either (a) they share a family root name (see
-  // familyRootOf), or (b) one's pgn is a strict move-prefix of the other's
-  // AND the name is also a prefix (e.g. "Benko Gambit" -> "Benko Gambit
-  // Accepted" -> "...: Dlugy Variation", none of which share a family root
-  // by (a) since none of their names contain ":" before the divergence).
-  // A shared move-prefix or name-prefix *alone* is never enough — see
-  // engine.test.js for the Indian Defense / Nimzo-Indian Defense case.
-  // Processing shortest-first means each entry's root, once assigned, is
-  // guaranteed a prefix of everything deeper that could ever attach to it —
-  // no entry can match two different roots, so groups never need merging
-  // after the fact.
-  // Clusters any array of { opening, ... } entries into families, shallowest
-  // member as root — the shared core both shortlistFor (below, picks the
-  // single best-scoring deeper member) and searchOpeningFamilies (further
-  // down, keeps every deeper member — search has no score to rank them by)
-  // build on.
-  function clusterByFamily(entries) {
-    var byLength = entries.slice().sort(function (a, b) {
-      return movesOf(a.opening.pgn).length - movesOf(b.opening.pgn).length;
-    });
-    var groups = [];
-    byLength.forEach(function (entry) {
-      var entryMoves = movesOf(entry.opening.pgn);
-      var entryRoot = familyRootOf(entry.opening.name);
-      var group = groups.filter(function (g) {
-        if (familyRootOf(g.root.opening.name) === entryRoot) return true;
-        return isMovePrefix(movesOf(g.root.opening.pgn), entryMoves) &&
-          entry.opening.name.indexOf(g.root.opening.name) === 0;
-      })[0];
-      if (group) {
-        group.deeper.push(entry);
-      } else {
-        groups.push({ root: entry, deeper: [] });
-      }
-    });
-    return groups;
-  }
-
-  function groupIntoFamilies(entries) {
-    return clusterByFamily(entries).map(function (group) {
-      var best = group.deeper.reduce(function (running, entry) {
-        return !running || entry.score > running.score ? entry : running;
-      }, null);
-      return { root: group.root, deeper: best ? [best] : [] };
-    });
+    return lead + " — " + timeEstimate;
   }
 
   // Name-only substring search over the full catalog (wayfinder/tickets/0013)
@@ -341,10 +244,8 @@
   // same family name many times over with nothing but an ECO code to tell
   // them apart (the catalog genuinely has several distinct PGNs sharing one
   // exact name — see engine.test.js). Deliberately *exact*-name grouping,
-  // not shortlistFor's family-root-prefix grouping (clusterByFamily/
-  // familyRootOf) — that would also merge e.g. "Sicilian Defense" with
-  // "Sicilian Defense: Najdorf Variation", which is right for a 3-slot
-  // shortlist but wrong here: those are meaningfully different results a
+  // not a family-root-prefix grouping — that would also merge e.g. "Sicilian Defense" with
+  // "Sicilian Defense: Najdorf Variation", which is wrong here: those are meaningfully different results a
   // searcher can already tell apart by name, and merging them would bury the
   // exact one they typed for under an unrelated sibling's info.
   function searchOpeningFamilies(query, openings, limit) {
@@ -419,17 +320,126 @@
     }
   }
 
-  function shortlistFor(timeControl, firstMove, answers, openings) {
-    var candidates = openings
-      .filter(function (o) { return passesHardFilters(o, answers, timeControl, firstMove); })
-      .map(function (o) { return { opening: o, score: scoreOpening(o, answers) }; });
-    var families = groupIntoFamilies(dedupeByName(candidates));
-    return families
-      .map(function (family) {
-        return { opening: family.root.opening, score: family.root.score, deeper: family.deeper };
-      })
-      .sort(function (a, b) { return b.score - a.score; })
-      .slice(0, 3);
+  // ---- repertoire (wayfinder/tickets/0014) ---------------------------------
+  // The player only chooses their own moves, so the result has one slot per
+  // choice the *opponent* can make, each filled with the best-fitting line.
+
+  var CONSISTENCY_BONUS = 0.75; // slight: breaks near-ties, never overrides fit
+
+  var BLITZ = "Bullet/Blitz";
+
+  // White picks a line per Black reply; Black picks one defence per White
+  // first move (its `tries` then cover White's systems inside it).
+  function slotsFor(color, firstMove, repertoire) {
+    var entries = repertoire[color][firstMove] || [];
+    if (color === "Black") {
+      return [{ id: "defence", vs: "1. " + firstMove, options: entries }];
+    }
+    return entries;
+  }
+
+  // Same hard filters as before (ticket 0003): depth tolerance only bites for
+  // Advanced+, and deep theory is never a Bullet/Blitz pick.
+  function limitationOf(option, answers, timeControl) {
+    if (isAdvancedPlus(answers) && DEPTH_RANK[option.depthOfTheory] > DEPTH_RANK[answers.depth]) {
+      return "Needs more theory than you said you want to learn.";
+    }
+    if (timeControl === BLITZ && option.depthOfTheory === "Deep") {
+      return "Heavy theory for Bullet/Blitz.";
+    }
+    return null;
+  }
+
+  function pickKey(color, firstMove, slotId) {
+    return color + "|" + firstMove + "|" + slotId;
+  }
+
+  function buildRepertoire(answers, timeControl, repertoire) {
+    var style = answers.style || defaultStyle();
+    var scoring = Object.assign({}, answers, { style: style });
+    var picks = answers.picks || {};
+    var slots = [];
+    var chosenMoves = firstMoveOptionsFor(answers.color).filter(function (opt) {
+      return (answers.firstMoves || []).indexOf(opt.value) !== -1;
+    });
+
+    chosenMoves.forEach(function (move) {
+      slotsFor(answers.color, move.value, repertoire).forEach(function (slot) {
+        var ranked = slot.options
+          .map(function (option) {
+            return {
+              option: option,
+              score: scoreOpening(option, scoring),
+              limitation: limitationOf(option, scoring, timeControl)
+            };
+          })
+          .sort(function (a, b) {
+            return (a.limitation ? 1 : 0) - (b.limitation ? 1 : 0) || b.score - a.score;
+          });
+        slots.push({
+          firstMove: move,
+          id: slot.id,
+          vs: slot.vs,
+          key: pickKey(answers.color, move.value, slot.id),
+          ranked: ranked
+        });
+      });
+    });
+
+    // Second pass: nudge towards set-ups already used elsewhere. Judged
+    // against the first-pass winners so the result doesn't depend on order.
+    var firstPass = slots.map(function (slot) { return slot.ranked[0].option.group; });
+    slots.forEach(function (slot, i) {
+      slot.ranked.forEach(function (entry) {
+        var shared = entry.option.group && firstPass.some(function (group, j) {
+          return j !== i && group === entry.option.group;
+        });
+        if (shared) entry.score += CONSISTENCY_BONUS;
+      });
+      slot.ranked.sort(function (a, b) {
+        return (a.limitation ? 1 : 0) - (b.limitation ? 1 : 0) || b.score - a.score;
+      });
+
+      var suggested = slot.ranked[0];
+      var picked = slot.ranked.filter(function (e) { return e.option.name === picks[slot.key]; })[0];
+      slot.chosen = picked || suggested;
+      slot.suggestedName = suggested.option.name;
+      slot.alternatives = slot.ranked.filter(function (e) { return e !== slot.chosen; });
+    });
+
+    return chosenMoves.map(function (move) {
+      return {
+        firstMove: move,
+        slots: slots.filter(function (slot) { return slot.firstMove === move; })
+      };
+    });
+  }
+
+  // Switching sides invalidates the first-move answer. Black can't choose what
+  // White opens with, so starts with all of them selected.
+  function withColor(answers, color) {
+    if (answers.color === color) return answers;
+    return Object.assign({}, answers, {
+      color: color,
+      firstMoves: color === "Black" ? BLACK_FIRST_MOVE_OPTIONS.slice() : []
+    });
+  }
+
+  function hasAllAnswers(answers) {
+    return buildSteps(answers).every(function (step) {
+      if (step.indexOf("style:") === 0) return !!answers.style;
+      var value = answers[step];
+      if (step === "firstMoves") {
+        return firstMoveOptionsFor(answers.color).some(function (opt) {
+          return (value || []).indexOf(opt.value) !== -1;
+        });
+      }
+      return Array.isArray(value) ? value.length > 0 : value !== undefined;
+    });
+  }
+
+  function analysisUrl(pgn) {
+    return "https://lichess.org/analysis/pgn/" + movesOf(pgn).map(encodeURIComponent).join("_");
   }
 
   return {
@@ -440,20 +450,21 @@
     TIME_CONTROL_OPTIONS: TIME_CONTROL_OPTIONS,
     LONGEVITY_OPTIONS: LONGEVITY_OPTIONS,
     STYLE_AXES: STYLE_AXES,
-    firstMoveOf: firstMoveOf,
     movesOf: movesOf,
     firstMoveOptionsFor: firstMoveOptionsFor,
     isAdvancedPlus: isAdvancedPlus,
     styleAxesForFlow: styleAxesForFlow,
     buildSteps: buildSteps,
     defaultStyle: defaultStyle,
-    passesHardFilters: passesHardFilters,
     scoreOpening: scoreOpening,
     hoursPerDayFor: hoursPerDayFor,
     formatEstimate: formatEstimate,
     ratingLabelFor: ratingLabelFor,
     buildRationale: buildRationale,
-    shortlistFor: shortlistFor,
+    buildRepertoire: buildRepertoire,
+    withColor: withColor,
+    hasAllAnswers: hasAllAnswers,
+    analysisUrl: analysisUrl,
     searchOpenings: searchOpenings,
     searchOpeningFamilies: searchOpeningFamilies,
     STORAGE_KEY: STORAGE_KEY,

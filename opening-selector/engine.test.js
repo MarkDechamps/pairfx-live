@@ -58,12 +58,6 @@ test("isAdvancedPlus: true from Advanced (3) up, false below", () => {
 
 // ---- first move --------------------------------------------------------------
 
-test("firstMoveOf: extracts the first move token from a pgn string", () => {
-  assert.equal(E.firstMoveOf("1. e4 e5 2. Nf3 Nc6"), "e4");
-  assert.equal(E.firstMoveOf("1. Nh3"), "Nh3");
-  assert.equal(E.firstMoveOf("1. Nf3 c5 2. c4 g6 3. d4 Bg7 4. e4 Qb6"), "Nf3");
-});
-
 test("firstMoveOptionsFor: White gets e4/d4/c4/Nf3 plus an 'other' bucket", () => {
   var values = E.firstMoveOptionsFor("White").map((o) => o.value);
   assert.deepEqual(values, ["e4", "d4", "c4", "Nf3", "other"]);
@@ -78,53 +72,6 @@ test("movesOf: tokenizes a pgn into move tokens, ignoring move numbers", () => {
   assert.deepEqual(E.movesOf("1. d4 Nf6 2. c4 c5"), ["d4", "Nf6", "c4", "c5"]);
   assert.deepEqual(E.movesOf("1.Nh3"), ["Nh3"]);
   assert.deepEqual(E.movesOf("1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6"), ["d4", "Nf6", "c4", "c5", "d5", "b5", "cxb5", "a6"]);
-});
-
-// ---- hard filters -----------------------------------------------------------
-
-test("passesHardFilters: excludes wrong color", () => {
-  var najdorf = sample.find((o) => o.eco === "B90");
-  assert.equal(E.passesHardFilters(najdorf, baseAnswers({ color: "White" }), "Rapid", "e4"), false);
-});
-
-test("passesHardFilters: excludes openings not eligible for the requested time control", () => {
-  var najdorf = sample.find((o) => o.eco === "B90"); // Rapid/Classical only, no Blitz
-  var answers = baseAnswers({ color: "Black", rating: 4, depth: "Deep" });
-  assert.equal(E.passesHardFilters(najdorf, answers, "Bullet/Blitz", "e4"), false);
-  assert.equal(E.passesHardFilters(najdorf, answers, "Rapid", "e4"), true);
-});
-
-test("depth is not a hard filter below Advanced — Deep opening stays eligible for a Beginner", () => {
-  var najdorf = sample.find((o) => o.eco === "B90"); // Deep theory
-  var answers = baseAnswers({ color: "Black", rating: 1, depth: "Shallow" });
-  assert.equal(E.passesHardFilters(najdorf, answers, "Rapid", "e4"), true);
-});
-
-test("depth IS a hard filter at Advanced+ — Deep opening excluded when tolerance is Shallow", () => {
-  var najdorf = sample.find((o) => o.eco === "B90");
-  var answers = baseAnswers({ color: "Black", rating: 4, depth: "Shallow" });
-  assert.equal(E.passesHardFilters(najdorf, answers, "Rapid", "e4"), false);
-});
-
-test("depth filter at Advanced+ allows openings at or below the stated tolerance", () => {
-  var caroKann = sample.find((o) => o.eco === "B12"); // Moderate theory
-  var answers = baseAnswers({ color: "Black", rating: 5, depth: "Moderate" });
-  assert.equal(E.passesHardFilters(caroKann, answers, "Rapid", "e4"), true);
-});
-
-test("passesHardFilters: firstMove filter matches the opening's own first move", () => {
-  var najdorf = sample.find((o) => o.eco === "B90"); // Black, 1.e4
-  var answers = baseAnswers({ color: "Black", rating: 4, depth: "Deep" });
-  assert.equal(E.passesHardFilters(najdorf, answers, "Rapid", "e4"), true);
-  assert.equal(E.passesHardFilters(najdorf, answers, "Rapid", "d4"), false);
-});
-
-test("passesHardFilters: firstMove 'other' matches White opening whose first move isn't e4/d4/c4/Nf3", () => {
-  var flank = { color: "White", pgn: "1. b4", timeControls: ["Rapid"], depthOfTheory: "Shallow", ratingBand: 1 };
-  var mainline = { color: "White", pgn: "1. e4 e5", timeControls: ["Rapid"], depthOfTheory: "Shallow", ratingBand: 1 };
-  var answers = baseAnswers({ color: "White", rating: 1 });
-  assert.equal(E.passesHardFilters(flank, answers, "Rapid", "other"), true);
-  assert.equal(E.passesHardFilters(mainline, answers, "Rapid", "other"), false);
 });
 
 // ---- scoring ----------------------------------------------------------------
@@ -275,170 +222,138 @@ test("savePersistedAnswers: drops keys outside the known answer fields", () => {
   assert.deepEqual(E.loadPersistedAnswers(storage), { color: "White" });
 });
 
-// ---- shortlist ----------------------------------------------------------------
+// ---- repertoire (wayfinder/tickets/0014) ------------------------------------
 
-test("shortlistFor: returns at most 3 entries, sorted best-first", () => {
-  var answers = baseAnswers({ color: "Black", rating: 2, depth: "Moderate", timeControls: ["Rapid"] });
-  var ranked = E.shortlistFor("Rapid", "e4", answers, sample);
-  assert.ok(ranked.length <= 3);
-  for (var i = 1; i < ranked.length; i++) {
-    assert.ok(ranked[i - 1].score >= ranked[i].score);
-  }
+const R = require("./repertoire.js");
+
+function repertoireAnswers(overrides) {
+  return baseAnswers(Object.assign({ firstMoves: ["e4"] }, overrides));
+}
+
+function allLines() {
+  const lines = [];
+  Object.keys(R).forEach((color) => {
+    Object.keys(R[color]).forEach((move) => {
+      R[color][move].forEach((entry) => {
+        (entry.options || [entry]).forEach((option) => {
+          lines.push({ color, move, pgn: option.pgn });
+          (option.tries || []).forEach((t) => lines.push({ color, move, pgn: t.pgn }));
+        });
+      });
+    });
+  });
+  return lines;
+}
+
+test("repertoire data: every line is legal and starts with its section's first move", async () => {
+  const { Chess } = await import("../opening-trainer/vendor/chess-js/chess.js");
+  allLines().forEach(({ move, pgn }) => {
+    const game = new Chess();
+    const moves = E.movesOf(pgn);
+    moves.forEach((san) => {
+      assert.doesNotThrow(() => game.move(san, { strict: true }), pgn + " -> " + san);
+    });
+    if (move !== "other") assert.equal(moves[0], move, pgn);
+  });
 });
 
-test("shortlistFor: empty when no candidate survives the hard filters", () => {
-  // Synthetic fixture, not the real sample — the 14-row sample always keeps at
-  // least one Shallow/all-time-control opening per color, so it can never
-  // naturally empty out; this isolates the "nothing survives" behavior itself.
-  var openings = [
-    { color: "White", timeControls: ["Rapid"], depthOfTheory: "Deep", ratingBand: 1, style: E.defaultStyle(), healthAtHigherLevels: 0 }
-  ];
-  var answers = baseAnswers({ color: "White", rating: 5, depth: "Shallow", timeControls: ["Bullet/Blitz"] });
-  var ranked = E.shortlistFor("Bullet/Blitz", "e4", answers, openings);
-  assert.equal(ranked.length, 0);
+test("repertoire data: White lines actually meet the reply their branch names", () => {
+  const replies = { e5: ["e5"], c5: ["c5"], e6: ["e6"], c6: ["c6"], d5: ["d5"], pirc: ["d6", "g6"], nf6: ["Nf6"] };
+  R.White.e4.forEach((branch) => {
+    branch.options.forEach((option) => {
+      assert.ok(replies[branch.id].includes(E.movesOf(option.pgn)[1]), branch.id + ": " + option.pgn);
+    });
+  });
 });
 
-test("shortlistFor: dedupes same-name openings, keeping only the higher scorer", () => {
-  var answers = baseAnswers({ color: "White", rating: 2 });
-  var weaker = {
-    name: "Nimzo-Larsen Attack: Modern Variation", color: "White", pgn: "1. b3 e5",
-    timeControls: ["Rapid"], depthOfTheory: "Shallow", ratingBand: 5,
-    style: E.defaultStyle(), healthAtHigherLevels: -2
-  };
-  var stronger = {
-    name: "Nimzo-Larsen Attack: Modern Variation", color: "White", pgn: "1. b3 d5",
-    timeControls: ["Rapid"], depthOfTheory: "Shallow", ratingBand: 2,
-    style: E.defaultStyle(), healthAtHigherLevels: 2
-  };
-  var ranked = E.shortlistFor("Rapid", "other", answers, [weaker, stronger]);
-  assert.equal(ranked.length, 1);
-  assert.equal(ranked[0].opening, stronger);
+test("buildRepertoire: White 1.e4 gets a line against every main Black reply", () => {
+  const [group] = E.buildRepertoire(repertoireAnswers(), "Rapid", R);
+  assert.deepEqual(group.slots.map((s) => s.id), ["e5", "c5", "e6", "c6", "d5", "pirc", "nf6"]);
+  group.slots.forEach((slot) => assert.ok(slot.chosen.option.pgn.startsWith("1. e4 ")));
 });
 
-test("shortlistFor: collapses a pgn-prefix chain into one family, with deeper lines attached to the root", () => {
-  var answers = baseAnswers({ color: "Black", rating: 3 });
-  var root = {
-    name: "Benko Gambit", color: "Black", pgn: "1. d4 Nf6 2. c4 c5 3. d5 b5",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 3,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
-  var accepted = {
-    name: "Benko Gambit Accepted", color: "Black", pgn: "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 3,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
-  var dlugy = {
-    name: "Benko Gambit Accepted: Dlugy Variation", color: "Black", pgn: "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. f3",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 3,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
-  var unrelated = {
-    name: "Queen's Gambit Declined", color: "Black", pgn: "1. d4 d5 2. c4 e6",
-    timeControls: ["Rapid"], depthOfTheory: "Shallow", ratingBand: 1,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
-
-  var ranked = E.shortlistFor("Rapid", "d4", answers, [root, accepted, dlugy, unrelated]);
-  assert.equal(ranked.length, 2);
-  assert.equal(ranked[0].opening, root);
-  // accepted and dlugy tie in score (same ratingBand/health) — the shallower one wins.
-  assert.deepEqual(ranked[0].deeper.map((d) => d.opening), [accepted]);
-  assert.equal(ranked[1].opening, unrelated);
-  assert.deepEqual(ranked[1].deeper, []);
+test("buildRepertoire: Black gets one defence, with White's systems, per White first move", () => {
+  const answers = repertoireAnswers(E.withColor({ color: "White" }, "Black"));
+  const groups = E.buildRepertoire(answers, "Rapid", R);
+  assert.deepEqual(groups.map((g) => g.firstMove.value), ["e4", "d4", "Nf3", "c4"]);
+  groups.forEach((group) => {
+    assert.equal(group.slots.length, 1);
+    assert.ok(group.slots[0].chosen.option.tries.length >= 2);
+  });
 });
 
-test("shortlistFor: within a family, the highest-scoring deeper member wins, even if it's the deepest", () => {
-  var answers = baseAnswers({ color: "Black", rating: 3, longevity: "sound" });
-  var root = {
-    name: "Benko Gambit", color: "Black", pgn: "1. d4 Nf6 2. c4 c5 3. d5 b5",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 3,
-    style: E.defaultStyle(), healthAtHigherLevels: 0
-  };
-  var accepted = {
-    name: "Benko Gambit Accepted", color: "Black", pgn: "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 3,
-    style: E.defaultStyle(), healthAtHigherLevels: 0
-  };
-  var dlugy = {
-    // Deepest in the chain, but scores strictly higher here because
-    // longevity is "sound" and this line has the best healthAtHigherLevels.
-    name: "Benko Gambit Accepted: Dlugy Variation", color: "Black", pgn: "1. d4 Nf6 2. c4 c5 3. d5 b5 4. cxb5 a6 5. f3",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 3,
-    style: E.defaultStyle(), healthAtHigherLevels: 2
-  };
-
-  var ranked = E.shortlistFor("Rapid", "d4", answers, [root, accepted, dlugy]);
-  assert.equal(ranked.length, 1);
-  assert.equal(ranked[0].opening, root);
-  assert.deepEqual(ranked[0].deeper.map((d) => d.opening), [dlugy]);
+test("buildRepertoire: every slot is filled for every level, depth and time control", () => {
+  ["White", "Black"].forEach((color) => {
+    [1, 2, 3, 4, 5].forEach((rating) => {
+      ["Shallow", "Moderate", "Deep"].forEach((depth) => {
+        E.TIME_CONTROL_OPTIONS.forEach((tc) => {
+          const answers = repertoireAnswers({
+            color, rating, depth,
+            firstMoves: E.firstMoveOptionsFor(color).map((o) => o.value)
+          });
+          E.buildRepertoire(answers, tc, R).forEach((group) => {
+            group.slots.forEach((slot) => assert.ok(slot.chosen, color + " " + slot.key));
+          });
+        });
+      });
+    });
+  });
 });
 
-test("shortlistFor: a shared move-prefix alone isn't enough to group — the name must also be a prefix", () => {
-  var answers = baseAnswers({ color: "Black", rating: 2 });
-  var indianDefense = {
-    name: "Indian Defense", color: "Black", pgn: "1. d4 Nf6",
-    timeControls: ["Rapid"], depthOfTheory: "Shallow", ratingBand: 2,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
-  var nimzoIndian = {
-    // Shares the "d4 Nf6" move-prefix with Indian Defense, but is an unrelated
-    // named system, not a deeper line of "Indian Defense" itself.
-    name: "Nimzo-Indian Defense", color: "Black", pgn: "1. d4 Nf6 2. c4 e6 3. Nc3 Bb4",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 2,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
-  var indianSubline = {
-    name: "Indian Defense: Anti-Grünfeld, Alekhine Variation", color: "Black",
-    pgn: "1. d4 Nf6 2. Nf3 g6 3. Nc3 d5",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 2,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
-
-  var ranked = E.shortlistFor("Rapid", "d4", answers, [indianDefense, nimzoIndian, indianSubline]);
-
-  var indianFamily = ranked.find((r) => r.opening === indianDefense);
-  assert.ok(indianFamily, "Indian Defense should be its own family root");
-  assert.deepEqual(indianFamily.deeper.map((d) => d.opening), [indianSubline]);
-
-  var nimzoFamily = ranked.find((r) => r.opening === nimzoIndian);
-  assert.ok(nimzoFamily, "Nimzo-Indian Defense should be its own separate family, not nested under Indian Defense");
-  assert.deepEqual(nimzoFamily.deeper, []);
+test("buildRepertoire: Advanced+ with Shallow tolerance avoids Deep lines where any alternative exists", () => {
+  const [group] = E.buildRepertoire(repertoireAnswers({ rating: 4, depth: "Shallow" }), "Rapid", R);
+  group.slots.forEach((slot) => {
+    const everyOptionTooDeep = [slot.chosen, ...slot.alternatives].every((e) => e.limitation);
+    if (!everyOptionTooDeep) assert.equal(slot.chosen.limitation, null, slot.key);
+  });
 });
 
-test("shortlistFor: a shared family-root name groups entries even when the moves diverge (upstream naming quirk)", () => {
-  // Real case from wayfinder/assets/opening-catalog.json: the upstream
-  // lichess-org/chess-openings dataset files "Scotch Game: Benima Defense"
-  // under the Scotch Game name even though its actual moves (3.Bc4) don't
-  // extend the Scotch Game's own 3.d4 — a genuine naming quirk, not a data
-  // error. Without family-root grouping, this used to show as its own
-  // separate top-3 shortlist slot (with the Scotch family's inherited
-  // overview text, which then described a move — 3.d4 — the row doesn't
-  // actually play), crowding out a genuinely different opening.
-  var answers = baseAnswers({ color: "White", rating: 2 });
-  var scotchGame = {
-    name: "Scotch Game", color: "White", pgn: "1. e4 e5 2. Nf3 Nc6 3. d4",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 2,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
+test("buildRepertoire: style answers change the suggestions", () => {
+  const pick = (value) => {
+    const style = { tacticalVsPositional: value, riskTolerance: value, dynamicVsStatic: value, forgivingVsPunishing: value };
+    const [group] = E.buildRepertoire(repertoireAnswers({ rating: 3, depth: "Deep", style }), "Rapid", R);
+    return group.slots.map((s) => s.chosen.option.name);
   };
-  var benimaDefense = {
-    name: "Scotch Game: Benima Defense", color: "White",
-    pgn: "1. e4 e5 2. Nf3 Nc6 3. Bc4 Be7 4. d4 exd4",
-    timeControls: ["Rapid"], depthOfTheory: "Moderate", ratingBand: 2,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
-  var italianGame = {
-    name: "Italian Game", color: "White", pgn: "1. e4 e5 2. Nf3 Nc6 3. Bc4",
-    timeControls: ["Rapid"], depthOfTheory: "Shallow", ratingBand: 1,
-    style: E.defaultStyle(), healthAtHigherLevels: 1
-  };
+  assert.notDeepEqual(pick(-2), pick(2));
+});
 
-  var ranked = E.shortlistFor("Rapid", "e4", answers, [scotchGame, benimaDefense, italianGame]);
+test("buildRepertoire: a saved pick replaces the suggestion for that slot only", () => {
+  const before = E.buildRepertoire(repertoireAnswers(), "Rapid", R)[0].slots;
+  const target = before[1];
+  const name = target.alternatives[0].option.name;
+  const after = E.buildRepertoire(repertoireAnswers({ picks: { [target.key]: name } }), "Rapid", R)[0].slots;
+  assert.equal(after[1].chosen.option.name, name);
+  assert.equal(after[1].suggestedName, target.suggestedName);
+  assert.equal(after[0].chosen.option.name, before[0].chosen.option.name);
+});
 
-  assert.equal(ranked.length, 2, "Benima Defense should collapse into the Scotch Game family, not stand alone");
-  var scotchFamily = ranked.find((r) => r.opening === scotchGame);
-  assert.ok(scotchFamily, "Scotch Game should be the family root");
-  assert.deepEqual(scotchFamily.deeper.map((d) => d.opening), [benimaDefense]);
+test("withColor: switching to Black selects all of White's first moves; switching back clears them", () => {
+  const black = E.withColor({ color: "White", firstMoves: ["other"], rating: 2 }, "Black");
+  assert.deepEqual(black.firstMoves, ["e4", "d4", "Nf3", "c4"]);
+  assert.equal(black.rating, 2);
+  assert.deepEqual(E.withColor(black, "White").firstMoves, []);
+});
 
-  var italianFamily = ranked.find((r) => r.opening === italianGame);
-  assert.ok(italianFamily, "Italian Game should remain its own separate family");
+test("hasAllAnswers: false until every step is answered with a valid first move", () => {
+  const full = repertoireAnswers();
+  assert.equal(E.hasAllAnswers(full), true);
+  assert.equal(E.hasAllAnswers({}), false);
+  assert.equal(E.hasAllAnswers(Object.assign({}, full, { color: "Black", firstMoves: ["other"] })), false);
+});
+
+test("buildRationale: never claims a style match the player didn't state", () => {
+  const sharp = { style: { tacticalVsPositional: 2, riskTolerance: 2, dynamicVsStatic: 2, forgivingVsPunishing: 2 }, healthAtHigherLevels: 0, estimatedHoursToCompetency: 10 };
+  const calm = { tacticalVsPositional: -2, riskTolerance: -2, dynamicVsStatic: -2, forgivingVsPunishing: -2 };
+  assert.doesNotMatch(E.buildRationale(sharp, baseAnswers({ style: calm })), /matching your style/);
+});
+
+test("buildRationale: 'no preference' is never reported as a style match, and ends with one period", () => {
+  const line = R.White.e4[0].options[0];
+  const text = E.buildRationale(line, baseAnswers());
+  assert.doesNotMatch(text, /matching your style/);
+  assert.match(text, /[^.]\.$/);
+});
+
+test("analysisUrl: encodes check marks in the move list", () => {
+  assert.equal(E.analysisUrl("1. d4 Nf6 2. c4 e6 3. Nc3 Bb4+"), "https://lichess.org/analysis/pgn/d4_Nf6_c4_e6_Nc3_Bb4%2B");
 });
