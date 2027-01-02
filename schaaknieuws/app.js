@@ -1,4 +1,9 @@
-// Renders posts.json (built by scripts/fetch_posts.py). Feed text is untrusted: textContent only.
+// Renders posts.json (built by scripts/fetch_posts.py). Sources marked "live" in sources.json
+// refuse the GitHub Action, so the browser refreshes those through rss2json.
+// Feed text is untrusted: textContent only.
+const RSS2JSON = 'https://api.rss2json.com/v1/api.json?rss_url=';
+const PER_SOURCE = 8;
+const EXCERPT_LENGTH = 200;
 const formatDate = new Intl.DateTimeFormat('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
 
 function element(tag, text, className) {
@@ -14,6 +19,51 @@ function link(url, text) {
     node.target = '_blank';
     node.rel = 'noopener noreferrer';
     return node;
+}
+
+function excerpt(markup) {
+    // DOMParser documents are inert: no scripts run and no images load.
+    const parsed = new DOMParser().parseFromString(markup || '', 'text/html');
+    const text = parsed.body.textContent.replace(/\s+/g, ' ').trim();
+    if (text.length <= EXCERPT_LENGTH) return text;
+    const cut = text.slice(0, EXCERPT_LENGTH);
+    return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
+}
+
+async function fetchLive(source) {
+    const response = await fetch(RSS2JSON + encodeURIComponent(source.feed));
+    if (!response.ok) throw new Error(`${source.name}: ${response.status}`);
+    const feed = await response.json();
+    if (feed.status !== 'ok') throw new Error(`${source.name}: ${feed.message}`);
+    return feed.items
+        .filter(item => /^https?:\/\//.test(item.link) && item.title)
+        .slice(0, PER_SOURCE)
+        .map(item => ({
+            title: excerpt(item.title),
+            url: item.link,
+            // rss2json gives UTC as "YYYY-MM-DD HH:MM:SS".
+            date: `${item.pubDate.replace(' ', 'T')}Z`,
+            source: source.name,
+            excerpt: excerpt(item.description)
+        }));
+}
+
+// On failure or an empty answer the posts saved in posts.json stay.
+async function refreshLive(data) {
+    const response = await fetch('sources.json', { cache: 'no-cache' });
+    const live = (await response.json()).filter(source => source.live);
+    await Promise.all(live.map(async source => {
+        try {
+            const posts = await fetchLive(source);
+            if (!posts.length) return;
+            data.posts = data.posts.filter(post => post.source !== source.name)
+                .concat(posts)
+                .sort((a, b) => new Date(b.date) - new Date(a.date));
+            render(data);
+        } catch (error) {
+            console.warn(error);
+        }
+    }));
 }
 
 function render(data) {
@@ -49,6 +99,7 @@ async function init() {
         }));
         document.querySelectorAll('select').forEach(select => select.addEventListener('change', () => render(data)));
         render(data);
+        await refreshLive(data).catch(console.warn);
     } catch (error) {
         document.getElementById('status').textContent = 'De berichten konden niet geladen worden.';
         console.error(error);
