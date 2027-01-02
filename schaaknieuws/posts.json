@@ -5,28 +5,28 @@
    "country": "BE",
    "type": "blog",
    "site": "https://delangerokade.substack.com/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Achterklap",
    "country": "BE",
    "type": "blog",
    "site": "https://achterklap.substack.com/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Glen De Schampheleire",
    "country": "BE",
    "type": "blog",
    "site": "https://glends.substack.com/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Schaken in de middenmoot",
    "country": "BE",
    "type": "blog",
    "site": "https://schakenindemiddenmoot.substack.com/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "Schaakfabriek",
@@ -68,7 +68,7 @@
    "country": "NL",
    "type": "nieuws",
    "site": "https://www.schakers.info/",
-   "ok": true
+   "ok": false
   },
   {
    "name": "KNSB",
@@ -103,7 +103,7 @@
    "country": "NL",
    "type": "blog",
    "site": "https://berendsommer.substack.com/",
-   "ok": true
+   "ok": false
   }
  ],
  "posts": [
@@ -956,5 +956,5 @@
    "image": "https://www.chessed.nl/wp-content/uploads/2024/07/Fraai-dorp-1024x768.jpg"
   }
  ],
- "updated": "2027-01-02T11:40:57+00:00"
+ "updated": "2027-01-02T18:24:24+00:00"
 }
