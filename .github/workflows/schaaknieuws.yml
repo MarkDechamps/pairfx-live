@@ -1,0 +1,32 @@
+name: Schaaknieuws bijwerken
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: schaaknieuws
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s schaaknieuws/scripts
+      - run: python3 schaaknieuws/scripts/fetch_posts.py
+      - name: Commit and publish if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add schaaknieuws/posts.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "schaaknieuws: update posts" -- schaaknieuws/posts.json
+          git push
+          # A push made with GITHUB_TOKEN does not rebuild Pages by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

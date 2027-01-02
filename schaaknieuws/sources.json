@@ -1,0 +1,17 @@
+[
+  {"name": "De lange rokade", "country": "BE", "type": "blog", "site": "https://delangerokade.substack.com/", "feed": "https://delangerokade.substack.com/feed"},
+  {"name": "Achterklap", "country": "BE", "type": "blog", "site": "https://achterklap.substack.com/", "feed": "https://achterklap.substack.com/feed"},
+  {"name": "Glen De Schampheleire", "country": "BE", "type": "blog", "site": "https://glends.substack.com/", "feed": "https://glends.substack.com/feed"},
+  {"name": "Schaken in de middenmoot", "country": "BE", "type": "blog", "site": "https://schakenindemiddenmoot.substack.com/", "feed": "https://schakenindemiddenmoot.substack.com/feed"},
+  {"name": "Schaakfabriek", "country": "BE", "type": "nieuws", "site": "https://schaakfabriek.be/", "feed": "https://schaakfabriek.be/feed/"},
+  {"name": "KBSB", "country": "BE", "type": "bond", "site": "https://blog.frbe-kbsb-ksb.be/nl/", "feed": "https://blog.frbe-kbsb-ksb.be/nl/feed/"},
+  {"name": "Vlaamse Schaakfederatie", "country": "BE", "type": "bond", "site": "https://www.vlaamseschaakfederatie.be/", "feed": "https://www.vlaamseschaakfederatie.be/feed/"},
+  {"name": "Schaaksite", "country": "NL", "type": "nieuws", "site": "https://schaaksite.nl/", "feed": "https://schaaksite.nl/feed/"},
+  {"name": "Schaken.nl", "country": "NL", "type": "nieuws", "site": "https://schaken.nl/", "feed": "https://schaken.nl/feed/"},
+  {"name": "Schakers.info", "country": "NL", "type": "nieuws", "site": "https://www.schakers.info/", "feed": "https://www.schakers.info/?feed=rss2"},
+  {"name": "KNSB", "country": "NL", "type": "bond", "site": "https://schaakbond.nl/", "feed": "https://schaakbond.nl/feed/"},
+  {"name": "Max Euwe Centrum", "country": "NL", "type": "bond", "site": "https://maxeuwe.nl/", "feed": "https://maxeuwe.nl/feed/"},
+  {"name": "Schaakblog", "country": "NL", "type": "blog", "site": "https://schaakblog.nl/", "feed": "https://schaakblog.nl/feed/"},
+  {"name": "Chessed", "country": "NL", "type": "blog", "site": "https://www.chessed.nl/", "feed": "https://www.chessed.nl/feed/"},
+  {"name": "Berend Sommer", "country": "NL", "type": "blog", "site": "https://berendsommer.substack.com/", "feed": "https://berendsommer.substack.com/feed"}
+]
