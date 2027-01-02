@@ -4,6 +4,9 @@
 const RSS2JSON = 'https://api.rss2json.com/v1/api.json?rss_url=';
 const PER_SOURCE = 8;
 const EXCERPT_LENGTH = 200;
+const PAGE_SIZE = 30;
+const SEEN_KEY = 'schaaknieuws_seen';
+const shortDate = new Intl.DateTimeFormat('nl-BE', { day: 'numeric', month: 'short' });
 const formatDate = new Intl.DateTimeFormat('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' });
 
 function element(tag, text, className) {
@@ -66,25 +69,120 @@ async function refreshLive(data) {
     }));
 }
 
+const filters = { country: '', type: '' };
+let limit = PAGE_SIZE;
+
+// Links seen on earlier visits; null on a first visit, so nothing is marked then.
+const seenBefore = readSeen();
+
+function readSeen() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(SEEN_KEY));
+        return Array.isArray(saved) ? new Set(saved) : null;
+    } catch {
+        return null;
+    }
+}
+
+function saveSeen(posts) {
+    try {
+        const urls = new Set([...(readSeen() || []), ...posts.map(post => post.url)]);
+        localStorage.setItem(SEEN_KEY, JSON.stringify([...urls].slice(-1000)));
+    } catch (error) {
+        console.warn(error);
+    }
+}
+
+const isNew = post => seenBefore !== null && !seenBefore.has(post.url);
+
+// The newest three from different sources.
+function pickTop(posts) {
+    const top = [];
+    for (const post of posts) {
+        if (top.length < 3 && !top.some(other => other.source === post.source)) top.push(post);
+    }
+    return top;
+}
+
+function period(date) {
+    if (date.toDateString() === new Date().toDateString()) return 'Vandaag';
+    return Date.now() - date < 7 * 24 * 60 * 60 * 1000 ? 'Deze week' : 'Eerder';
+}
+
+function titleWithBadge(tag, post) {
+    const title = element(tag);
+    if (isNew(post)) title.append(element('span', 'Nieuw', 'badge'));
+    title.append(link(post.url, post.title));
+    return title;
+}
+
+function card(post, sources) {
+    const article = element('article', '', 'card');
+    const meta = `${post.source} · ${sources.get(post.source).country} · ${formatDate.format(new Date(post.date))}`;
+    article.append(element('p', meta, 'meta'), titleWithBadge('h2', post), element('p', post.excerpt, 'excerpt'));
+    return article;
+}
+
+function row(post) {
+    const item = element('li');
+    const title = element('span');
+    if (isNew(post)) title.append(element('span', 'Nieuw', 'badge'));
+    title.append(link(post.url, post.title));
+    const anchor = title.lastChild;
+    anchor.title = post.excerpt;
+    const time = element('time', shortDate.format(new Date(post.date)), 'meta');
+    time.dateTime = post.date;
+    item.append(element('span', post.source, 'meta'), title, time);
+    return item;
+}
+
 function render(data) {
-    const country = document.getElementById('filter-country').value;
-    const type = document.getElementById('filter-type').value;
     const sources = new Map(data.sources.map(source => [source.name, source]));
     const posts = data.posts.filter(post => {
         const source = sources.get(post.source);
-        return source && (!country || source.country === country) && (!type || source.type === type);
+        return source && (!filters.country || source.country === filters.country)
+            && (!filters.type || source.type === filters.type);
     });
+    const top = pickTop(posts);
+    const rest = posts.filter(post => !top.includes(post));
+    document.getElementById('top').replaceChildren(...top.map(post => card(post, sources)));
 
-    document.getElementById('posts').replaceChildren(...posts.map(post => {
+    const groups = [];
+    let list;
+    let current;
+    for (const post of rest.slice(0, limit)) {
+        const name = period(new Date(post.date));
+        if (name !== current) {
+            current = name;
+            list = element('ol', '', 'rows card');
+            groups.push(element('h2', name, 'group'), list);
+        }
+        list.append(row(post));
+    }
+    document.getElementById('posts').replaceChildren(...groups);
+    document.getElementById('more').hidden = rest.length <= limit;
+
+    // The sidebar follows the country filter only, so blogs stay in view.
+    const blogs = data.posts.filter(post => {
+        const source = sources.get(post.source);
+        return source && source.type === 'blog' && !top.includes(post)
+            && (!filters.country || source.country === filters.country);
+    }).slice(0, 6);
+    document.getElementById('blogs').replaceChildren(...blogs.map(post => {
         const item = element('li');
-        const title = element('h3');
-        title.append(link(post.url, post.title));
-        const meta = `${post.source} · ${sources.get(post.source).country} · ${formatDate.format(new Date(post.date))}`;
-        item.append(element('p', meta, 'meta'), title, element('p', post.excerpt));
+        item.append(link(post.url, post.title), element('div', post.source, 'meta'));
         return item;
     }));
-    document.getElementById('status').textContent =
-        `${posts.length} berichten · bijgewerkt op ${formatDate.format(new Date(data.updated))}`;
+    document.getElementById('blog-box').hidden = filters.type === 'blog';
+
+    const unread = data.posts.filter(isNew).length;
+    const box = document.getElementById('unread');
+    box.hidden = unread === 0;
+    box.textContent = `${unread} ${unread === 1 ? 'nieuw bericht' : 'nieuwe berichten'} sinds je laatste bezoek`;
+
+    document.getElementById('status').hidden = posts.length > 0;
+    document.getElementById('status').textContent = 'Geen berichten voor deze keuze.';
+    document.getElementById('updated').textContent = `Bijgewerkt op ${formatDate.format(new Date(data.updated))}`;
 }
 
 async function init() {
@@ -97,10 +195,22 @@ async function init() {
             item.append(link(source.site, source.name), ` (${source.country})`);
             return item;
         }));
-        document.querySelectorAll('select').forEach(select => select.addEventListener('change', () => render(data)));
+        document.querySelectorAll('.chips button').forEach(button => button.addEventListener('click', () => {
+            const group = button.parentElement;
+            filters[group.dataset.filter] = button.dataset.value;
+            group.querySelectorAll('button').forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+            limit = PAGE_SIZE;
+            render(data);
+        }));
+        document.getElementById('more').addEventListener('click', () => {
+            limit += PAGE_SIZE;
+            render(data);
+        });
         render(data);
         await refreshLive(data).catch(console.warn);
+        saveSeen(data.posts);
     } catch (error) {
+        document.getElementById('status').hidden = false;
         document.getElementById('status').textContent = 'De berichten konden niet geladen worden.';
         console.error(error);
     }
