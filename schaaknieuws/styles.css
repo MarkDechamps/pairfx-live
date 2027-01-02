@@ -68,3 +68,6 @@ aside p { margin: .2rem 0; }
 .top article { min-width: 0; }
 .top h2 { overflow-wrap: anywhere; hyphens: auto; }
 .top article:not(:first-child) { grid-template-rows: auto 1fr; }
+.lessons { display: flex; align-items: center; gap: .8rem; }
+.lessons .mascot { flex: none; }
+.lessons img { display: block; width: 64px; height: 64px; object-fit: cover; object-position: top; border: 3px solid #3fb6ac; border-radius: 50%; background: #f0fdfa; }
