@@ -116,17 +116,15 @@ entirely and starts a session directly — Branch scope, review-in-order, strict
 `wayfinder/map.md`'s Notes). The **list screen's "Train"/"Train all &lt;color&gt;"** buttons
 open the real settings screen instead.
 
-**Both boards accept drag-and-drop as well as click-to-move** — native HTML5 drag-and-drop
-(`wireDragAndDrop`), not a hand-rolled pointer-tracking drag. It's wired as a second way to
-supply the exact same "from square, to square" the click flow already resolves against
-(`resolveSquareClick` / the legal-move lookup below): a piece's `dragstart` plays the role of
-the first click (selects the source), and the target square's `drop` plays the role of the
-second (calls the same `onclick` closure that square already has). Only a square with an actual
-move out of it is `draggable`, matching what's clickable. One care point: nothing renders
-synchronously inside `dragstart` — the browser is actively dragging that DOM node, and a
-`render()` rebuild (`app.innerHTML = ""`) at that moment would tear it out and abort the
-gesture; the render happens on `drop`/`dragend` instead, same as the click flow only reacts on
-its second click.
+**Both boards accept dragging as well as click-to-move**, with pointer events (`startDrag`), so
+mouse and touch behave the same. A drop resolves exactly like the second click. The board's
+handlers live in `activeBoard` rather than on its squares, because the opponent's move can
+re-render the board in the middle of a drag.
+
+**The opponent's reply is played after a short pause** (`playOpponentMove`, `OPPONENT_DELAY`),
+and that pause is when **premoves** are taken (`renderPremoveBoard`). A premove is checked once
+the reply is on the board: if legal it is graded like any other answer, if not it is dropped. A
+premove made while the session is about to switch to another line is discarded.
 
 **The training screen has its own flip-board button**, separate from the settings screen's
 Board orientation choice (auto/white/black) — that choice is the session's fixed default
@@ -202,21 +200,8 @@ CLAUDE.md for the attribution/license detail; the footer credit line here matche
   (`leastRecentFirst`/`wayfinder/research/0001`), a deterministic ordering, not a shuffle. If a
   future session is tempted to add randomness back in (e.g. "make review-in-order less
   monotonous"), that's new scope, not a restoration of something that was correct before.
-- **Correction to an earlier version of this note — testing drag-and-drop needs a *real* mouse
-  gesture, not dispatched `DragEvent`s.** A first pass at drag support (`draggable="true"` set
-  directly on the piece `<svg>`) was "verified" by dispatching synthetic
-  `dragstart`/`dragenter`/`dragover`/`drop`/`dragend` events via `element.dispatchEvent(new
-  DragEvent(...))` — that passed, because dispatching a `DragEvent` directly only tests that
-  `wireDragAndDrop`'s *listeners* react correctly; it completely bypasses the browser's actual
-  native drag-initiation logic; a real mouse gesture (`mousedown` → `mousemove` → `mouseup`,
-  via Playwright's `page.mouse.*` or a real `page.dragAndDrop()`) never fired `dragstart` at
-  all for that `<svg>`. **`draggable="true"` on an SVG element doesn't reliably start a native
-  drag in Chromium for a real mouse gesture, even though the attribute is accepted without
-  complaint** — this is why `wireDragAndDrop` sets `draggable` on the wrapping square `<div>`
-  instead (an HTML element) and uses `dataTransfer.setDragImage(pieceEl, ...)` to keep the
-  *visual* drag ghost as just the piece. If drag-and-drop is touched again, verify with a real
-  mouse gesture, not a dispatched event — the dispatched-event version will falsely pass even
-  if dragging is completely broken for an actual user.
+- **Test dragging with real mouse and touch input** (Playwright's `page.mouse`, or CDP
+  `Input.dispatchTouchEvent`), not dispatched DOM events, which skip the browser's own handling.
 - **Bug caught only by running the app, not by the test suite**, worth flagging since `app.js`
   is deliberately untested: `gradedThisTurn` was checked before grading a Card but never *set*,
   so a wrong-then-correct turn silently graded twice (once incorrect, once correct). Fixed by

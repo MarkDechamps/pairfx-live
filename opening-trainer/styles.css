@@ -456,21 +456,31 @@ button {
   box-shadow: inset 0 0 0 3px var(--color-warning);
 }
 
-/* A square currently being dragged over (native HTML5 drag-and-drop) — distinct from
-   .move-target so hovering while dragging reads as "this is where it'll land" even before the
-   drop actually resolves against the tracked/legal moves. */
-.board .square.drag-over {
-  background: var(--color-info);
-  opacity: 0.6;
-}
+/* ---------- dragging ---------- */
 
-.board .square .piece[draggable="true"] {
+.board .square.movable {
   cursor: grab;
+  touch-action: none; /* a drag on a piece must not scroll the page */
 }
 
 .board .square .piece {
-  width: 88%;
-  height: 88%;
+  width: 92%;
+  height: 92%;
+  position: relative;
+  z-index: 1;
+}
+
+.board .square .piece.dragging {
+  opacity: 0.3;
+}
+
+.drag-ghost {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
 }
 
 .node-summary {
@@ -721,3 +731,27 @@ footer.credit a {
 
 /* myvcc theme */
 button { border-radius: 999px; }
+
+/* ---------- board look ---------- */
+
+.board-wrap { width: min(94vw, 560px, max(320px, 100vh - 260px)); }
+.board { border: 0; border-radius: 10px; box-shadow: 0 8px 24px rgba(30, 42, 74, 0.18); touch-action: manipulation; }
+.board .square { cursor: default; }
+.board .square.movable { cursor: grab; }
+.board .square.move-target { cursor: pointer; }
+.board .square.light { background: #eef2e4; }
+.board .square.dark { background: #6fa39b; }
+.board .square.light.last-move { background: #f6ec8f; }
+.board .square.dark.last-move { background: #b9c26a; }
+.board .square.selected { box-shadow: inset 0 0 0 4px #1e2a4a; }
+.board .square.hint { box-shadow: inset 0 0 0 5px #f5b301; }
+.board .square.light.premove { background: #f4c3da; }
+.board .square.dark.premove { background: #c98aa9; }
+.board .square[data-rank]::before { content: attr(data-rank); position: absolute; top: 2px; left: 3px; font-size: 0.7rem; font-weight: 700; color: #1e2a4a; pointer-events: none; }
+.file-label { position: absolute; right: 3px; bottom: 1px; font-size: 0.7rem; font-weight: 700; color: #1e2a4a; pointer-events: none; }
+
+.training { max-width: 600px; margin: 0 auto; }
+.training-header { background: #fff; border-radius: 16px; padding: 0.6rem 1rem; box-shadow: 0 1px 4px rgba(30, 42, 74, 0.08); }
+
+/* during training the board needs the room more than the page title does */
+.page:has(.training) > header { display: none; }
