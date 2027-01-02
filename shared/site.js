@@ -8,7 +8,7 @@
         ['chess-classroom/', 'Chess Classroom', 'Voor lesgevers: toon partijen op een projector terwijl je zelf op je eigen scherm de les stuurt.'],
         ['opening-tree/', 'Opening Tree', 'Bereid je voor op een tegenstander: zie welke openingen die speelt, op basis van de partijen op Lichess of Chess.com.'],
         ['opening-trainer/', 'Opening Trainer', 'Leer je eigen openingen uit het hoofd: laad je PGN-bestanden en oefen de zetten tot je ze kent.'],
-        ['pgncleaner/', 'PGN Cleaner', 'Maak een PGN-bestand van Chessable schoon, zodat je het elders kunt gebruiken, bijvoorbeeld in Chess Tempo.'],
+        ['pgncleaner/', 'PGN Cleaner', "Haal schaaksite-specifieke annotaties (pijltjes, diagrammen etc.) uit PGN's en converteer ze van de ene site naar de andere."],
         ['schaaknieuws/', 'Schaaknieuws', 'Lees de nieuwste Nederlandstalige schaakberichten uit België en Nederland op één plek.']
     ];
     const here = location.pathname.replace(/index\.html$/, '');
