@@ -622,3 +622,11 @@ body:not(.projector) {
   --text: #1e2a4a;
   --text-muted: #5d6784;
 }
+
+/* myvcc mascot, bottom right of the projector screen */
+.projector-mascot { position: fixed; right: 1rem; bottom: 1rem; }
+.projector-mascot img {
+  display: block; width: 64px; height: 64px;
+  object-fit: cover; object-position: top;
+  border: 3px solid #3fb6ac; border-radius: 50%; background: #f0fdfa;
+}
