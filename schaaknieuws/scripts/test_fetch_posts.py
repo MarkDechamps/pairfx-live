@@ -28,6 +28,27 @@ class FetchPostsTest(unittest.TestCase):
         self.assertEqual("Mat in 2 & meer", excerpt("<p>Mat in <b>2</b> &amp; meer</p> Het bericht X verscheen eerst op Y."))
         self.assertTrue(excerpt("woord " * 100).endswith("…"))
 
+    def test_takes_picture_from_feed_and_skips_emoji(self):
+        feed = (b'<rss><channel><item><title>A</title><link>https://x.be/a</link>'
+                b'<pubDate>Fri, 01 Jan 2027 20:00:00 GMT</pubDate><description>'
+                b'&lt;img src="https://s.w.org/emoji/1.png"&gt; &lt;img class="x" src="https://x.be/foto.jpg"&gt;'
+                b'</description></item></channel></rss>')
+        self.assertEqual("https://x.be/foto.jpg", parse_feed(feed, SOURCE)[0]["image"])
+
+    def test_looks_up_missing_picture_once(self):
+        asked = []
+
+        def fetch(url):
+            asked.append(url)
+            if url == SOURCE["feed"]:
+                return rss(("A", "https://x.be/a", "Fri, 01 Jan 2027 20:00:00 GMT"))
+            return b'<meta property="og:image" content="https://x.be/og.jpg">'
+
+        first = build([SOURCE], {}, fetch)
+        self.assertEqual("https://x.be/og.jpg", first["posts"][0]["image"])
+        build([SOURCE], first, fetch)
+        self.assertEqual(1, asked.count("https://x.be/a"))
+
     def test_failed_source_keeps_previous_posts(self):
         def fail(url):
             raise OSError("403")

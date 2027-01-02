@@ -5,28 +5,28 @@
    "country": "BE",
    "type": "blog",
    "site": "https://delangerokade.substack.com/",
-   "ok": false
+   "ok": true
   },
   {
    "name": "Achterklap",
    "country": "BE",
    "type": "blog",
    "site": "https://achterklap.substack.com/",
-   "ok": false
+   "ok": true
   },
   {
    "name": "Glen De Schampheleire",
    "country": "BE",
    "type": "blog",
    "site": "https://glends.substack.com/",
-   "ok": false
+   "ok": true
   },
   {
    "name": "Schaken in de middenmoot",
    "country": "BE",
    "type": "blog",
    "site": "https://schakenindemiddenmoot.substack.com/",
-   "ok": false
+   "ok": true
   },
   {
    "name": "Schaakfabriek",
@@ -103,7 +103,7 @@
    "country": "NL",
    "type": "blog",
    "site": "https://berendsommer.substack.com/",
-   "ok": false
+   "ok": true
   }
  ],
  "posts": [
@@ -112,743 +112,849 @@
    "url": "https://delangerokade.substack.com/p/leenhouts-lessen-1",
    "date": "2027-01-01T20:33:03+00:00",
    "source": "De lange rokade",
-   "excerpt": "De drie vragen van Aagaard"
+   "excerpt": "De drie vragen van Aagaard",
+   "image": "https://substackcdn.com/image/fetch/$s_!fSB-!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd7010e51-e818-4153-8ae8-c8502ef53957_445x635.png"
   },
   {
    "title": "Scheidsrechtersopleiding FEFB 2027",
    "url": "https://blog.frbe-kbsb-ksb.be/nl/blog/scheidsrechtersopleiding-fefb-2027/",
    "date": "2027-01-01T19:28:28+00:00",
    "source": "KBSB",
-   "excerpt": "De FEFB biedt dit jaar een volledige Franstalige opleiding tot nationaal scheidsrechter D aan. Dit is het eerste niveau dat…"
+   "excerpt": "De FEFB biedt dit jaar een volledige Franstalige opleiding tot nationaal scheidsrechter D aan. Dit is het eerste niveau dat…",
+   "image": "https://blog.frbe-kbsb-ksb.be/wp-content/uploads/2027/01/formation-arbitre-fefb-2027-banner.jpg"
   },
   {
    "title": "Schaken in de Kerstvakantie",
    "url": "https://schaaksite.nl/2027/01/01/schaken-in-de-kerstvakantie/",
    "date": "2027-01-01T00:36:10+00:00",
    "source": "Schaaksite",
-   "excerpt": "Persoonlijk verslag van schaken in tijdens de Kerstvakantie. Clubgebouw De Stukkenjagers"
+   "excerpt": "Persoonlijk verslag van schaken in tijdens de Kerstvakantie. Clubgebouw De Stukkenjagers",
+   "image": "https://kilometerenveldenvreter.com/wp-content/uploads/2027/01/StKe_cinecitta_150.jpg"
   },
   {
    "title": "Gelukkig Nieuwjaar!",
    "url": "https://maxeuwe.nl/gelukkig-nieuwjaar/",
    "date": "2026-12-31T23:00:00+00:00",
    "source": "Max Euwe Centrum",
-   "excerpt": "Bestuur, management en vrijwilligers van het Max Euwe Centrum wensen alle schaakliefhebbers een gezond en gelukkig 2027. Wij danken in het bijzonder onze gulle donateurs uit 2026. Wij ontvingen…"
+   "excerpt": "Bestuur, management en vrijwilligers van het Max Euwe Centrum wensen alle schaakliefhebbers een gezond en gelukkig 2027. Wij danken in het bijzonder onze gulle donateurs uit 2026. Wij ontvingen…",
+   "image": ""
   },
   {
    "title": "Carlsen wereldkampioen blitz, Pranav wint rapidtitel",
    "url": "https://schaaksite.nl/2026/12/30/carlsen-wereldkampioen-blitz-pranav-wint-rapidtitel/",
    "date": "2026-12-30T18:15:37+00:00",
    "source": "Schaaksite",
-   "excerpt": "Magnus Carlsen is de nieuwe wereldkampioen snelschaken. In Istanboel versloeg hij de verrassende Turk Ediz Gurel (rating slechts 2599) in de finale met 2,5-0,5. Carlsen was natuurlijk ook de…"
+   "excerpt": "Magnus Carlsen is de nieuwe wereldkampioen snelschaken. In Istanboel versloeg hij de verrassende Turk Ediz Gurel (rating slechts 2599) in de finale met 2,5-0,5. Carlsen was natuurlijk ook de…",
+   "image": ""
   },
   {
    "title": "Zhu verslaat 11-jarige Sivanandan in finale WK blitz dames, maar remiseclaim leek incorrect",
    "url": "https://schaaksite.nl/2026/12/30/zhu-verslaat-11-jarige-sivanandan-in-finale-wk-blitz-dames-maar-remiseclaim-leek-incorrect/",
    "date": "2026-12-30T17:46:07+00:00",
    "source": "Schaaksite",
-   "excerpt": "Jiner Zhu is de nieuwe wereldkampioen blitz bij de dames. In de finale versloeg de Chinese de 11-jarige Bodhana Sivanandan uit Engeland met 3-1. Dat lijkt overtuigend, maar het lijkt erop dat ze wel…"
+   "excerpt": "Jiner Zhu is de nieuwe wereldkampioen blitz bij de dames. In de finale versloeg de Chinese de 11-jarige Bodhana Sivanandan uit Engeland met 3-1. Dat lijkt overtuigend, maar het lijkt erop dat ze wel…",
+   "image": ""
   },
   {
    "title": "Een materiële blik",
    "url": "https://schaaksite.nl/2026/12/30/een-materiele-blik/",
    "date": "2026-12-30T15:13:55+00:00",
    "source": "Schaaksite",
-   "excerpt": "Voor wie zich, net als ik, kan verlustigen in prachtige oude schaak (en andere) spelen: een niet-commerciële site van een groep liefhebbers van houtbewerking. Het gaat hier uitsluitend over…"
+   "excerpt": "Voor wie zich, net als ik, kan verlustigen in prachtige oude schaak (en andere) spelen: een niet-commerciële site van een groep liefhebbers van houtbewerking. Het gaat hier uitsluitend over…",
+   "image": ""
   },
   {
    "title": "15 jaar geleden: “Ik speel h7-h5 en h5-h4 en dan…”",
    "url": "https://schaaksite.nl/2026/12/30/15-jaar-geleden-ik-speel-h7-h5-en-h5-h4-en-dan/",
    "date": "2026-12-30T10:43:53+00:00",
    "source": "Schaaksite",
-   "excerpt": "Een bekende anekdote over Bosboom en Ree. Maar zou het echt precies zo gegaan zijn? Ooit werd niet alleen de talentvolle jeugd getraind door de schaakbond,"
+   "excerpt": "Een bekende anekdote over Bosboom en Ree. Maar zou het echt precies zo gegaan zijn? Ooit werd niet alleen de talentvolle jeugd getraind door de schaakbond,",
+   "image": "https://schaaksite.nl/wp-content/uploads/datas/users/3/39foto_ree_3.jpg"
   },
   {
    "title": "Interclubboetes en mogelijkheid om nieuwe spelers aan de spelerslijst toe te voegen",
    "url": "https://blog.frbe-kbsb-ksb.be/nl/blog/interclubboetes-en-mogelijkheid-om-nieuwe-spelers-aan-de-spelerslijst-toe-te-voegen/",
    "date": "2026-12-30T07:03:39+00:00",
    "source": "KBSB",
-   "excerpt": "Het overzicht van de boetes tot en met ronde 5 is toegevoegd aan de toernooipagina van de interclub. Spelers die…"
+   "excerpt": "Het overzicht van de boetes tot en met ronde 5 is toegevoegd aan de toernooipagina van de interclub. Spelers die…",
+   "image": "https://blog.frbe-kbsb-ksb.be/wp-content/uploads/2024/07/RBCF.png"
   },
   {
    "title": "Rapid Chess Groningen live te volgen",
    "url": "https://schaaksite.nl/2026/12/29/rapid-chess-groningen-live-te-volgen/",
    "date": "2026-12-29T15:28:34+00:00",
    "source": "Schaaksite",
-   "excerpt": "De hoogste vier borden van Rapid Chess Groningen zijn live te volgen op: https://swiss64.com/t/groningen-rapid-chess-2026/boards"
+   "excerpt": "De hoogste vier borden van Rapid Chess Groningen zijn live te volgen op: https://swiss64.com/t/groningen-rapid-chess-2026/boards",
+   "image": "https://schaaksite.nl/wp-content/uploads/2026/12/WA_1798557820321-450x338.jpg"
   },
   {
    "title": "26 t/m 28 februari 2027 Jeugd Weekendtoernooi Twente (JWT)",
    "url": "https://schaaksite.nl/2026/12/29/26-t-m-28-februari-2027-jeugd-weekendtoernooi-twente-jwt/",
    "date": "2026-12-29T14:05:00+00:00",
    "source": "Schaaksite",
-   "excerpt": "Het Jeugd Weekendtoernooi Twente wordt gehouden van 26 t/m 28 februari 2027 in Hengelo (Ov). Het is een toernooi met partijen met normaal speeltempo (60 minuten + 30 seconden bijtelling per persoon…"
+   "excerpt": "Het Jeugd Weekendtoernooi Twente wordt gehouden van 26 t/m 28 februari 2027 in Hengelo (Ov). Het is een toernooi met partijen met normaal speeltempo (60 minuten + 30 seconden bijtelling per persoon…",
+   "image": "https://schaaksite.nl/wp-content/uploads/2026/12/JWT-logo_new_transparant-768x768-1-450x450.png"
   },
   {
    "title": "Radiostilte in het Haagse front",
    "url": "https://schaaksite.nl/2026/12/28/radiostilte-in-het-haagse-front/",
    "date": "2026-12-28T21:37:56+00:00",
    "source": "Schaaksite",
-   "excerpt": "Na al ruim vier KNSB-rondes leek het allemaal erg stil te zijn bij DD. Niemand die een verslag schreef en dus geen duidelijk beeld hoe wij er voor staan. Best opvallend zou de lezer kunnen denken,"
+   "excerpt": "Na al ruim vier KNSB-rondes leek het allemaal erg stil te zijn bij DD. Niemand die een verslag schreef en dus geen duidelijk beeld hoe wij er voor staan. Best opvallend zou de lezer kunnen denken,",
+   "image": ""
   },
   {
    "title": "In Memoriam Hans Bouwmeester",
    "url": "https://maxeuwe.nl/in-memoriam-hans-bouwmeester/",
    "date": "2026-12-28T16:32:59+00:00",
    "source": "Max Euwe Centrum",
-   "excerpt": "Op 19 december 2026 overleed Hans Bouwmeester, hij is 97 jaar geworden. Hans was de eerste drager van de Euwering (1983-1991) en heeft zich op vele fronten verdienstelijk gemaakt voor het Nederlandse…"
+   "excerpt": "Op 19 december 2026 overleed Hans Bouwmeester, hij is 97 jaar geworden. Hans was de eerste drager van de Euwering (1983-1991) en heeft zich op vele fronten verdienstelijk gemaakt voor het Nederlandse…",
+   "image": "https://maxeuwe.nl/wp-content/uploads/2024/09/Bouwmeester_95.jpg"
   },
   {
    "title": "Interview met grootmeester Hans Ree",
    "url": "https://schaakblog.nl/2026/12/28/interview-met-grootmeester-hans-ree/",
    "date": "2026-12-28T15:11:00+00:00",
    "source": "Schaakblog",
-   "excerpt": "Uitgebreid interview met GM Hans Ree over zijn successen, achtergrond enog veel meer interessante weetjes"
+   "excerpt": "Uitgebreid interview met GM Hans Ree over zijn successen, achtergrond enog veel meer interessante weetjes",
+   "image": "https://i0.wp.com/schaakblog.nl/wp-content/uploads/2026/12/Hans-Ree-Boekpresentatie-MEC-2.jpg?resize=300%2C450&ssl=1"
   },
   {
    "title": "Make-up your mind!",
    "url": "https://schakenindemiddenmoot.substack.com/p/make-up-your-mind",
    "date": "2026-12-28T12:17:17+00:00",
    "source": "Schaken in de middenmoot",
-   "excerpt": "Schaken in de middenmoot"
+   "excerpt": "Schaken in de middenmoot",
+   "image": "https://substackcdn.com/image/fetch/$s_!UQOs!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F074d4705-a2ca-45b4-9d11-6f347cacdd67_1152x864.jpeg"
   },
   {
    "title": "Derde blok trainingen MEC start op woensdag 3 februari 2027",
    "url": "https://maxeuwe.nl/derde-blok-trainingen-mec-start-op-woensdag-3-februari-2027/",
    "date": "2026-12-28T11:31:07+00:00",
    "source": "Max Euwe Centrum",
-   "excerpt": "Na een succesvol verlopen start van het tweede trainingsseizoen (steeds meer cursisten melden zich aan!), begint na het Tata Steel Schaaktoernooi 2027 blok-3 van de Max Euwe Training. De…"
+   "excerpt": "Na een succesvol verlopen start van het tweede trainingsseizoen (steeds meer cursisten melden zich aan!), begint na het Tata Steel Schaaktoernooi 2027 blok-3 van de Max Euwe Training. De…",
+   "image": ""
   },
   {
    "title": "Mijn eindejaarslijstje: de drie beste interviews met Joris Luyendijk",
    "url": "https://berendsommer.substack.com/p/mijn-eindejaarslijstje-de-drie-beste",
    "date": "2026-12-26T10:55:12+00:00",
    "source": "Berend Sommer",
-   "excerpt": "Was 2026 het jaar van de metamorfose? Voor Joris Luyendijk wel. Dit jaar leverde hij zijn perskaart in. Nu is hij ontketend."
+   "excerpt": "Was 2026 het jaar van de metamorfose? Voor Joris Luyendijk wel. Dit jaar leverde hij zijn perskaart in. Nu is hij ontketend.",
+   "image": "https://substackcdn.com/image/fetch/$s_!aW1q!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F389d414f-e9ec-4edf-80e2-24fe86eaa00b_1206x1477.jpeg"
   },
   {
    "title": "Ronde 5 Nationale Interclubs",
    "url": "https://schakenindemiddenmoot.substack.com/p/ronde-5-nationale-interclubs",
    "date": "2026-12-24T15:33:55+00:00",
    "source": "Schaken in de middenmoot",
-   "excerpt": "Schaken in de middenmoot"
+   "excerpt": "Schaken in de middenmoot",
+   "image": "https://substackcdn.com/image/fetch/$s_!qLx0!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F39b09f92-84f9-4019-a3f9-a251dbaec43c_751x752.png"
   },
   {
    "title": "Data van de Belgische Interclubs van seizoen 2027-2028",
    "url": "https://blog.frbe-kbsb-ksb.be/nl/blog/data-van-de-belgische-interclubs-van-seizoen-2026-2027-2/",
    "date": "2026-12-24T11:45:19+00:00",
    "source": "KBSB",
-   "excerpt": "Dit zijn de data voor de Belgische Interclubs van het seizoen 2027-2028: Ronde Datum Ronde 1 26.09.2027 Ronde 2 17.10.2027…"
+   "excerpt": "Dit zijn de data voor de Belgische Interclubs van het seizoen 2027-2028: Ronde Datum Ronde 1 26.09.2027 Ronde 2 17.10.2027…",
+   "image": "https://blog.frbe-kbsb-ksb.be/wp-content/uploads/2024/07/kbsb-widescreen.png"
   },
   {
    "title": "KBSB verlengt vrijstelling van ratingkosten voor clubs tot eind 2027",
    "url": "https://blog.frbe-kbsb-ksb.be/nl/blog/kbsb-verlengt-vrijstelling-van-ratingkosten-voor-clubs-tot-eind-2027/",
    "date": "2026-12-24T08:45:04+00:00",
    "source": "KBSB",
-   "excerpt": "In het kader van de overstap van ons nationale ELO-systeem naar een systeem met uitsluitend FIDE-ELO, heeft de KBSB ermee…"
+   "excerpt": "In het kader van de overstap van ons nationale ELO-systeem naar een systeem met uitsluitend FIDE-ELO, heeft de KBSB ermee…",
+   "image": "https://blog.frbe-kbsb-ksb.be/wp-content/uploads/2026/12/Gemini_Generated_Image_b230cbcf61ed46d8.jpeg"
   },
   {
    "title": "Oproep tot kandidaatstelling voor de Geschillencommissie",
    "url": "https://blog.frbe-kbsb-ksb.be/nl/blog/oproep-tot-kandidaatstelling-voor-de-geschillencommissie/",
    "date": "2026-12-24T07:28:16+00:00",
    "source": "KBSB",
-   "excerpt": "Update 26-12-2026: ondertussen heeft het bestuur al maar liefst 3 kandidaturen ontvangen. Wij danken iedereen voor de spontane interesse om…"
+   "excerpt": "Update 26-12-2026: ondertussen heeft het bestuur al maar liefst 3 kandidaturen ontvangen. Wij danken iedereen voor de spontane interesse om…",
+   "image": "https://blog.frbe-kbsb-ksb.be/wp-content/uploads/2026/12/Gemini_Generated_Image_c561734a484a8668.jpeg"
   },
   {
    "title": "NIC 2026-2027: Met een goed rapport de kerstvakantie in?",
    "url": "https://schaakfabriek.be/nic-2026-2027-met-een-goed-rapport-de-kerstvakantie-in/",
    "date": "2026-12-22T22:38:17+00:00",
    "source": "Schaakfabriek",
-   "excerpt": "Na 5 ronden in onze nationale competitie gaan we een korte winterstop in. Er zijn nog..."
+   "excerpt": "Na 5 ronden in onze nationale competitie gaan we een korte winterstop in. Er zijn nog...",
+   "image": "https://schaakfabriek.be/wp-content/uploads/2025/07/svbt.jpg"
   },
   {
    "title": "Lid van Verdienste Hans Bouwmeester overleden",
    "url": "https://schaakbond.nl/hans-bouwmeester-overleden/",
    "date": "2026-12-22T18:08:19+00:00",
    "source": "KNSB",
-   "excerpt": "Op zaterdag 19 december is Hans Bouwmeester op 97-jarige leeftijd overleden. Met zijn overlijden verliest de Nederlandse schaakwereld een bijzonder veelzijdige en markante persoonlijkheid.…"
+   "excerpt": "Op zaterdag 19 december is Hans Bouwmeester op 97-jarige leeftijd overleden. Met zijn overlijden verliest de Nederlandse schaakwereld een bijzonder veelzijdige en markante persoonlijkheid.…",
+   "image": "https://schaakbond.nl/wp-content/uploads/2026/12/960px-Nederlands_Schaakkampioenschap_links_Hans_Ree_en_rechts_Hans_Bouwmeester_Bestanddeelnr_920-8277.jpg"
   },
   {
    "title": "Openingstijden MEC tijdens de feestdagen / Opening hours Max Euwe Centrum during X-Mas holidays",
    "url": "https://maxeuwe.nl/openingstijden-mec-tijdens-de-feestdagen-opening-hours-max-euwe-centrum-during-x-mas-holidays/",
    "date": "2026-12-20T12:05:29+00:00",
    "source": "Max Euwe Centrum",
-   "excerpt": "Tijdens de komende feestdagen is het Max Euwe Centrum op de volgende dagen gesloten: vrijdag 25 december, zaterdag 26 december, donderdag 31 december en vrijdag 1 januari. Op alle andere dagen zijn…"
+   "excerpt": "Tijdens de komende feestdagen is het Max Euwe Centrum op de volgende dagen gesloten: vrijdag 25 december, zaterdag 26 december, donderdag 31 december en vrijdag 1 januari. Op alle andere dagen zijn…",
+   "image": ""
   },
   {
    "title": "De slechtste Italiaan van Parijs",
    "url": "https://berendsommer.substack.com/p/de-slechtste-italiaan-van-parijs",
    "date": "2026-12-20T09:38:55+00:00",
    "source": "Berend Sommer",
-   "excerpt": "In Parijs kun je lekker eten, maar ook heel vies. We waren een keer in de Auberge de Venise, een Italiaan op de Rue Delambre, waar de ober ons geen blik waardig gunde."
+   "excerpt": "In Parijs kun je lekker eten, maar ook heel vies. We waren een keer in de Auberge de Venise, een Italiaan op de Rue Delambre, waar de ober ons geen blik waardig gunde.",
+   "image": "https://substackcdn.com/image/fetch/$s_!KxyG!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F410edd77-138f-484b-a595-173fd5a71195_500x333.jpeg"
   },
   {
    "title": "Puzzeltjes uit een interessante partij van Max Euwe",
    "url": "https://schaakblog.nl/2026/12/17/puzzeltjes-uit-een-interessante-partij-van-max-euwe/",
    "date": "2026-12-17T14:56:32+00:00",
    "source": "Schaakblog",
-   "excerpt": "Deze stelling is een opgave uit het boek/Chessable course “The Woodpecker Method” (Opgave 459). De stelling is afkomstig uit de eerste matchpartij (1928) tussen Edgard Colle en Max Euwe. Deze match…"
+   "excerpt": "Deze stelling is een opgave uit het boek/Chessable course “The Woodpecker Method” (Opgave 459). De stelling is afkomstig uit de eerste matchpartij (1928) tussen Edgard Colle en Max Euwe. Deze match…",
+   "image": "https://i0.wp.com/schaakblog.nl/wp-content/uploads/2026/12/Colle-Edgard-Euwe-Max-25.Dg6_.jpg?resize=450%2C450&ssl=1"
   },
   {
    "title": "Schaken.nl nummer 4 2026",
    "url": "https://schaken.nl/schaken-nl-nummer-4-2026/",
    "date": "2026-12-17T12:53:40+00:00",
    "source": "Schaken.nl",
-   "excerpt": "Het laatste en vierde nummer van Schaken.nl Magazine wordt nog net in de laatste week van 2026 bezorgd. Abonnees kunnen het blad in de week van 28 december verwachten. Ruim 80 pagina’s aan…"
+   "excerpt": "Het laatste en vierde nummer van Schaken.nl Magazine wordt nog net in de laatste week van 2026 bezorgd. Abonnees kunnen het blad in de week van 28 december verwachten. Ruim 80 pagina’s aan…",
+   "image": "https://schaken.nl/wp-content/uploads/2026/12/Cover-nummer-4.jpg"
   },
   {
    "title": "SchoolChess4All, finalisten bekend",
    "url": "https://schaakbond.nl/schoolchess4all-finalisten-bekend/",
    "date": "2026-12-16T22:03:20+00:00",
    "source": "KNSB",
-   "excerpt": "Kwalificaties online Vrijdag 11 december was de derde van drie kwalificaties van SchoolChess4All, het schoolschaaktoernooi voor de middelbare scholieren. 373 scholieren hebben aan de 3e kwalificatie…"
+   "excerpt": "Kwalificaties online Vrijdag 11 december was de derde van drie kwalificaties van SchoolChess4All, het schoolschaaktoernooi voor de middelbare scholieren. 373 scholieren hebben aan de 3e kwalificatie…",
+   "image": "https://schaakbond.nl/wp-content/uploads/2026/12/IMG_9601.jpeg"
   },
   {
    "title": "Christmas Cup naar WereldKidz Tweesprong in Maarssen",
    "url": "https://schaken.nl/christmas-cup-naar-wereldkidz-tweesprong-in-maarssen/",
    "date": "2026-12-16T16:45:54+00:00",
    "source": "Schaken.nl",
-   "excerpt": "Finale Woensdagmiddag 16 december is de finale gespeeld van de Schoolschaak Christmas Cup 2026. Maar liefst 305 kinderen speelden mee in deze finale van 12 finale teams. De Schoolschaak Christmas Cup…"
+   "excerpt": "Finale Woensdagmiddag 16 december is de finale gespeeld van de Schoolschaak Christmas Cup 2026. Maar liefst 305 kinderen speelden mee in deze finale van 12 finale teams. De Schoolschaak Christmas Cup…",
+   "image": "https://schaken.nl/wp-content/uploads/2023/01/Christmas-Banner.jpg"
   },
   {
    "title": "KC-A1, VAS-C1 en Magnus Leidsche Rijn-D1 Kampioen",
    "url": "https://schaakbond.nl/kc-a1-vas-c1-en-magnus-leidsche-rijn-d1-kampioen/",
    "date": "2026-12-16T11:39:22+00:00",
    "source": "KNSB",
-   "excerpt": "Locatie VAS-Amsterdam Op zondag 13 december is de slotronde gespeeld van de KNSB-Jeugdclubcompetitie 2026. In Amsterdam bij VAS streden de teams in de Meesterklasse A, Promotieklasse A, Meesterklasse…"
+   "excerpt": "Locatie VAS-Amsterdam Op zondag 13 december is de slotronde gespeeld van de KNSB-Jeugdclubcompetitie 2026. In Amsterdam bij VAS streden de teams in de Meesterklasse A, Promotieklasse A, Meesterklasse…",
+   "image": "https://schaakbond.nl/wp-content/uploads/2026/12/D-Philidor.jpg"
   },
   {
    "title": "Lid van Verdienste Johan Blokhuis overleden",
    "url": "https://schaakbond.nl/lid-van-verdienste-johan-blokhuis-overleden/",
    "date": "2026-12-16T09:40:45+00:00",
    "source": "KNSB",
-   "excerpt": "Johan Blokhuis (29 mei 1937 – 8 december 2026) was een vooraanstaand schaakbestuurder, schrijver en (mede)oprichter van schaakvereniging Park Stokhorst in 1979 in Enschede.Hij was jarenlang…"
+   "excerpt": "Johan Blokhuis (29 mei 1937 – 8 december 2026) was een vooraanstaand schaakbestuurder, schrijver en (mede)oprichter van schaakvereniging Park Stokhorst in 1979 in Enschede.Hij was jarenlang…",
+   "image": "https://schaakbond.nl/wp-content/uploads/2026/12/bord-2stukken.jpg"
   },
   {
    "title": "Bondsbureau gesloten periode 21 tot en met 31 december",
    "url": "https://schaakbond.nl/bondsbureau-gesloten-periode-21-tot-en-met-31-december/",
    "date": "2026-12-16T08:00:00+00:00",
    "source": "KNSB",
-   "excerpt": "Tijdens de Kerstperiode is het Bondsbureau gesloten van 21 tot en met 31 december 2026 en is dan ook telefonisch niet bereikbaar. Ook mails zullen pas weer vanaf 4 januari 2027 beantwoord kunnen…"
+   "excerpt": "Tijdens de Kerstperiode is het Bondsbureau gesloten van 21 tot en met 31 december 2026 en is dan ook telefonisch niet bereikbaar. Ook mails zullen pas weer vanaf 4 januari 2027 beantwoord kunnen…",
+   "image": "https://schaakbond.nl/wp-content/uploads/2026/12/Kerstkaart-2026-voorkant_1654x1654px-1024x1024.png"
   },
   {
    "title": "Mini-Kerstpuzzel 2026",
    "url": "https://www.chessed.nl/mini-kerstpuzzel-2026/?utm_source=rss&utm_medium=rss&utm_campaign=mini-kerstpuzzel-2026",
    "date": "2026-12-14T16:02:31+00:00",
    "source": "Chessed",
-   "excerpt": "In het verleden heb ik vele jaren pittige Kerstpuzzels gemaakt, waarin ludieke en aparte schaakpuzzels zaten. Denk dan aan helpmat, retrogade, zelfmat, bewijspartijen, eindspelstudies en alternatieve…"
+   "excerpt": "In het verleden heb ik vele jaren pittige Kerstpuzzels gemaakt, waarin ludieke en aparte schaakpuzzels zaten. Denk dan aan helpmat, retrogade, zelfmat, bewijspartijen, eindspelstudies en alternatieve…",
+   "image": "https://www.chessed.nl/wp-content/uploads/2026/12/Kerstboom-scaled.jpg"
   },
   {
    "title": "Eddy Van Beers opnieuw Belgisch kampioen oplosschaak",
    "url": "https://schaakfabriek.be/eddy-van-beers-opnieuw-belgisch-kampioen-oplosschaak/",
    "date": "2026-12-13T10:39:59+00:00",
    "source": "Schaakfabriek",
-   "excerpt": "Op zaterdag 5 december vond in Het Wijnhuis in Geel het 31e Open Belgisch Kampioenschap Oplossen..."
+   "excerpt": "Op zaterdag 5 december vond in Het Wijnhuis in Geel het 31e Open Belgisch Kampioenschap Oplossen...",
+   "image": "https://schaakfabriek.be/wp-content/uploads/2026/12/obok2026-podium-a.jpg"
   },
   {
    "title": "Javokhir Sindarov is de nieuwe wereldkampioen",
    "url": "https://schaakfabriek.be/javokhir-sindarov-is-de-nieuwe-wereldkampioen/",
    "date": "2026-12-11T10:16:37+00:00",
    "source": "Schaakfabriek",
-   "excerpt": "Sindarov klopt Gukesh met 7½–5½ en wordt in Genève de 19e wereldkampioen schaken. Terugblik op een match vol wendingen."
+   "excerpt": "Sindarov klopt Gukesh met 7½–5½ en wordt in Genève de 19e wereldkampioen schaken. Terugblik op een match vol wendingen.",
+   "image": "https://schaakfabriek.be/wp-content/uploads/2026/12/wk2026-fide-g13_02.jpg"
   },
   {
    "title": "Eenvoudig pionneneindspelletje?",
    "url": "https://schaakblog.nl/2026/12/10/eenvoudig-pionneneindspelletje/",
    "date": "2026-12-10T13:47:28+00:00",
    "source": "Schaakblog",
-   "excerpt": "Geen idee hoe jij er tegenaan kijkt, maar ik vind pionneneindspelletjes vaak erg lastig. Neem bovenstaande stelling. Het kostte me enige moeite en een paar minuten om de juiste oplossing te vinden.…"
+   "excerpt": "Geen idee hoe jij er tegenaan kijkt, maar ik vind pionneneindspelletjes vaak erg lastig. Neem bovenstaande stelling. Het kostte me enige moeite en een paar minuten om de juiste oplossing te vinden.…",
+   "image": "https://i0.wp.com/schaakblog.nl/wp-content/uploads/2026/12/Studie-Loeventon-1949.jpg?resize=450%2C450&ssl=1"
   },
   {
    "title": "MEC Magazine 115 is uit",
    "url": "https://maxeuwe.nl/mec-magazine-115-is-uit/",
    "date": "2026-12-09T12:09:22+00:00",
    "source": "Max Euwe Centrum",
-   "excerpt": "In het openingsartikel van Minze bij de Weg wordt uitgebreid ingegaan op het 40-jarig bestaan van het Max Euwe Centrum. Verder een interview van Peter Boel met Lennart Ootes, de man die de over…"
+   "excerpt": "In het openingsartikel van Minze bij de Weg wordt uitgebreid ingegaan op het 40-jarig bestaan van het Max Euwe Centrum. Verder een interview van Peter Boel met Lennart Ootes, de man die de over…",
+   "image": "https://maxeuwe.nl/wp-content/uploads/2026/12/Voorkant_MEC_Mag_115.png"
   },
   {
    "title": "Studie-achtige puzzel",
    "url": "https://schaakblog.nl/2026/12/07/studie-achtige-puzzel/",
    "date": "2026-12-07T10:43:40+00:00",
    "source": "Schaakblog",
-   "excerpt": "Dagelijks doe ik minimaal tien tactische puzzels op Lichess.org. Met enige regelmaat kom je dan fraaie voorbeelden tegen. Zoals deze puzzel met een rating van 2379. De stelling is afkomstig uit een…"
+   "excerpt": "Dagelijks doe ik minimaal tien tactische puzzels op Lichess.org. Met enige regelmaat kom je dan fraaie voorbeelden tegen. Zoals deze puzzel met een rating van 2379. De stelling is afkomstig uit een…",
+   "image": "https://i0.wp.com/schaakblog.nl/wp-content/uploads/2026/12/Lichess-puzzle-cpXMa.jpg?resize=450%2C450&ssl=1"
   },
   {
    "title": "Ronde 4 Nationale Interclubs",
    "url": "https://schakenindemiddenmoot.substack.com/p/ronde-4-nationale-interclubs",
    "date": "2026-12-06T13:32:12+00:00",
    "source": "Schaken in de middenmoot",
-   "excerpt": "Schaken in de middenmoot"
+   "excerpt": "Schaken in de middenmoot",
+   "image": "https://substackcdn.com/image/fetch/$s_!DROK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5dd8e9f3-d6ab-4e70-a202-eb336d30e77e_752x751.png"
   },
   {
    "title": "Als een dweil",
    "url": "https://delangerokade.substack.com/p/als-een-dweil",
    "date": "2026-12-04T10:49:48+00:00",
    "source": "De lange rokade",
-   "excerpt": "Disclaimer: dit wordt niet weer een stukje over tegenvallende resultaten en gebroken dromen."
+   "excerpt": "Disclaimer: dit wordt niet weer een stukje over tegenvallende resultaten en gebroken dromen.",
+   "image": "https://substackcdn.com/image/fetch/$s_!5mVK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7c2c5a2d-349d-468a-b3a1-fb9139f96141_582x720.png"
   },
   {
    "title": "Kwalificatie 2 SchoolChess4All",
    "url": "https://schaakbond.nl/kwalificatie-2-schoolchess4all/",
    "date": "2026-12-04T08:19:56+00:00",
    "source": "KNSB",
-   "excerpt": "Kwalificaties op Chess.com Vrijdag 27 november is alweer de tweede kwalificatie gespeeld van SchoolChess4All op Chess.com. SchoolChess4All is de naam van de schaakkampioenschappen voor teams en…"
+   "excerpt": "Kwalificaties op Chess.com Vrijdag 27 november is alweer de tweede kwalificatie gespeeld van SchoolChess4All op Chess.com. SchoolChess4All is de naam van de schaakkampioenschappen voor teams en…",
+   "image": "https://schaakbond.nl/wp-content/uploads/2026/12/IMG_9602.jpeg"
   },
   {
    "title": "Goed of fout?",
    "url": "https://schaakblog.nl/2026/12/03/goed-of-fout-6/",
    "date": "2026-12-03T13:12:19+00:00",
    "source": "Schaakblog",
-   "excerpt": "Sinds kort heb ik Chessalyz ontdekt. Het is een bijzonder leuke/leerzame website met talloze opgaven en zelfs een leerplan. Maar daarover binnenkort meer. Laten we ons vandaag beperken tot de…"
+   "excerpt": "Sinds kort heb ik Chessalyz ontdekt. Het is een bijzonder leuke/leerzame website met talloze opgaven en zelfs een leerplan. Maar daarover binnenkort meer. Laten we ons vandaag beperken tot de…",
+   "image": "https://i0.wp.com/schaakblog.nl/wp-content/uploads/2026/12/Opgave-Chessalyz.jpg?resize=450%2C450&ssl=1"
   },
   {
    "title": "Jeugdteam van Klim-Op pakt NK-titel bij de E",
    "url": "https://schaakbond.nl/jeugdteam-van-klim-op-pakt-nk-titel-bij-de-e/",
    "date": "2026-12-02T13:39:57+00:00",
    "source": "KNSB",
-   "excerpt": "Spektakel in de slotronde in Almere Op zaterdag 28 november werd in Almere de finale gespeeld van het Nederlands Kampioenschap voor de E-teams (4-tallen van clubs met spelers tot en met 10 jaar). 20…"
+   "excerpt": "Spektakel in de slotronde in Almere Op zaterdag 28 november werd in Almere de finale gespeeld van het Nederlands Kampioenschap voor de E-teams (4-tallen van clubs met spelers tot en met 10 jaar). 20…",
+   "image": "https://schaakbond.nl/wp-content/uploads/2026/12/1e-KlimOpE1-foto-AndrevanderGraaf.jpg"
   },
   {
    "title": "Kwalificatie NK ABC in Utrecht",
    "url": "https://schaakbond.nl/kwalificatie-nk-abc-in-utrecht-2/",
    "date": "2026-12-02T12:50:35+00:00",
    "source": "KNSB",
-   "excerpt": "140 deelnemers Het eerste landelijke kwalificatietoernooi voor het NK Jeugd ABC (t/m 14, 16 en 18 jaar) van dit seizoen is gespeeld op 28 en 29 november 2026 te Utrecht in het Leidsche Rijn College.…"
+   "excerpt": "140 deelnemers Het eerste landelijke kwalificatietoernooi voor het NK Jeugd ABC (t/m 14, 16 en 18 jaar) van dit seizoen is gespeeld op 28 en 29 november 2026 te Utrecht in het Leidsche Rijn College.…",
+   "image": "https://schaakbond.nl/wp-content/uploads/2026/12/concentrattie-foto-Henk-van-Lingen.jpg"
   },
   {
    "title": "Kerstpuzzel 2026",
    "url": "https://maxeuwe.nl/kerstpuzzel-2026/",
    "date": "2026-12-02T10:21:24+00:00",
    "source": "Max Euwe Centrum",
-   "excerpt": "Daar is ie weer: de Kerstpuzzel. Heerlijk om de in de decembermaand samen aan te werken. Het MEC-team bedankt de maker van de puzzels Hans van Capelleveen voor zijn creativiteit! Er zijn zes puzzels…"
+   "excerpt": "Daar is ie weer: de Kerstpuzzel. Heerlijk om de in de decembermaand samen aan te werken. Het MEC-team bedankt de maker van de puzzels Hans van Capelleveen voor zijn creativiteit! Er zijn zes puzzels…",
+   "image": "https://maxeuwe.nl/wp-content/uploads/2023/12/pion_Kerstpuzzel-185x300.png"
   },
   {
    "title": "NIC 2026-2027: Ronde 3 & 4",
    "url": "https://schaakfabriek.be/nic-2026-2027-ronde-3-4/",
    "date": "2026-11-30T21:59:17+00:00",
    "source": "Schaakfabriek",
-   "excerpt": "Naast het WK zijn er natuurlijk nog echt belangrijke schaakevents, zoals onze nationale interclub. Daar zijn..."
+   "excerpt": "Naast het WK zijn er natuurlijk nog echt belangrijke schaakevents, zoals onze nationale interclub. Daar zijn...",
+   "image": "https://schaakfabriek.be/wp-content/uploads/2026/11/aab26dc9-89d7-4ca5-95cc-88829247903c.jpg"
   },
   {
    "title": "Geslaagde fund-raising simultaan in Stuyvesantzaal",
    "url": "https://maxeuwe.nl/geslaagde-fund-raising-simultaan-in-stuyvesantzaal/",
    "date": "2026-11-29T07:59:08+00:00",
    "source": "Max Euwe Centrum",
-   "excerpt": "De aangekondigde fund-raising simultaan in de Stuyvesantzaal bij het kantoor van Cor van Zadelhoff op maandag 23 november, is in alle opzichten een geweldig succes geworden! Er waren 19 schakers…"
+   "excerpt": "De aangekondigde fund-raising simultaan in de Stuyvesantzaal bij het kantoor van Cor van Zadelhoff op maandag 23 november, is in alle opzichten een geweldig succes geworden! Er waren 19 schakers…",
+   "image": "https://maxeuwe.nl/wp-content/uploads/2026/11/Simultaan-Erwin-Lami-Bij-Zadelhoff-1.jpg"
   },
   {
    "title": "Verslag Tournoi des Trois Vallées 6-11 nov 2026",
    "url": "https://schakenindemiddenmoot.substack.com/p/verslag-tournoi-des-trois-vallees",
    "date": "2026-11-28T09:14:18+00:00",
    "source": "Schaken in de middenmoot",
-   "excerpt": "Schaken in de middenmoot"
+   "excerpt": "Schaken in de middenmoot",
+   "image": "https://substackcdn.com/image/fetch/$s_!YlJr!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fce832d7f-477e-4a97-8f25-4792f3e24b39_385x381.png"
   },
   {
    "title": "Gukesh stuurt Sindarov de denktank in",
    "url": "https://schaakfabriek.be/gukesh-stuurt-sindarov-de-denktank-in/",
    "date": "2026-11-26T21:14:11+00:00",
    "source": "Schaakfabriek",
-   "excerpt": "Gukesh verraste vandaag als eerste in de Berlijn met het onverwachte 5…Le7. Sindarov leek op snelheid..."
+   "excerpt": "Gukesh verraste vandaag als eerste in de Berlijn met het onverwachte 5…Le7. Sindarov leek op snelheid...",
+   "image": "https://schaakfabriek.be/wp-content/uploads/2026/11/269c5acb-c67c-4df3-bcda-70b96002093a.jpg"
   },
   {
    "title": "Ronde 2 biedt weinig spektakel",
    "url": "https://schaakfabriek.be/ronde-2-biedt-weinig-spektakel/",
    "date": "2026-11-25T16:33:33+00:00",
    "source": "Schaakfabriek",
-   "excerpt": "Uitgelichte foto: FIDE / Michal Walusza Gukesh besloot vandaag in zijn eerste witpartij opnieuw voor een..."
+   "excerpt": "Uitgelichte foto: FIDE / Michal Walusza Gukesh besloot vandaag in zijn eerste witpartij opnieuw voor een...",
+   "image": "https://schaakfabriek.be/wp-content/uploads/2026/11/wk2026-ronde2-gukesh-sindarov.jpg"
   },
   {
    "title": "Spannende Berlijnse start van het WK",
    "url": "https://schaakfabriek.be/spannende-berlijnse-start-van-het-wk/",
    "date": "2026-11-24T18:21:13+00:00",
    "source": "Schaakfabriek",
-   "excerpt": "De wereldkampioen en zijn uitdager zijn hun wereldkampioenschap gestart met een puike partij. Deze ronde gaan..."
+   "excerpt": "De wereldkampioen en zijn uitdager zijn hun wereldkampioenschap gestart met een puike partij. Deze ronde gaan...",
+   "image": "https://schaakfabriek.be/wp-content/uploads/2026/11/image-7-1024x768.png"
   },
   {
    "title": "WK Sindarov vs Gukesh van start in Genève",
    "url": "https://schaakfabriek.be/wk-sindarov-vs-gukesh-van-start-in-geneve/",
    "date": "2026-11-24T13:45:44+00:00",
    "source": "Schaakfabriek",
-   "excerpt": "Uitgelichte foto: FIDE / Michal Walusza Vandaag, 24 november 2026, start de eerste ronde van het..."
+   "excerpt": "Uitgelichte foto: FIDE / Michal Walusza Vandaag, 24 november 2026, start de eerste ronde van het...",
+   "image": "https://schaakfabriek.be/wp-content/uploads/2026/11/wk2026-sindarov-gukesh-handdruk.jpg"
   },
   {
    "title": "In de schijnwerpers: FM Peter Boel",
    "url": "https://schaakblog.nl/2026/11/24/in-de-schijnwerpers-fm-peter-boel/",
    "date": "2026-11-24T09:50:57+00:00",
    "source": "Schaakblog",
-   "excerpt": "U kent Peter vast wel van zijn blogs bij het Hoogeveen Schaaktoernooi en zijn verslagen van het Open NK en natuurlijk het NK. Hij is bovendien een meer dan verdienstelijke schaker. Wellicht minder…"
+   "excerpt": "U kent Peter vast wel van zijn blogs bij het Hoogeveen Schaaktoernooi en zijn verslagen van het Open NK en natuurlijk het NK. Hij is bovendien een meer dan verdienstelijke schaker. Wellicht minder…",
+   "image": "https://i0.wp.com/schaakblog.nl/wp-content/uploads/2026/11/Peter-Boel-Gielen.jpg?resize=533%2C800&ssl=1"
   },
   {
    "title": "Ronde 3 Nationale Interclubs",
    "url": "https://schakenindemiddenmoot.substack.com/p/ronde-3-nationale-interclubs",
    "date": "2026-11-22T10:44:37+00:00",
    "source": "Schaken in de middenmoot",
-   "excerpt": "Schaken in de middenmoot"
+   "excerpt": "Schaken in de middenmoot",
+   "image": "https://substackcdn.com/image/fetch/$s_!k5Jf!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6c4afcef-78f9-487c-90d7-636fb9a34717_753x757.png"
   },
   {
    "title": "Jeugdschaak in het NOS Jeugdjournaal",
    "url": "https://schaken.nl/jeugdschaak-in-het-nos-jeugdjournaal/",
    "date": "2026-11-08T17:52:11+00:00",
    "source": "Schaken.nl",
-   "excerpt": "Het NOS Jeugdjournaal besteedde zaterdag 7 november aandacht aan de groeiende populariteit van schaken onder kinderen. De verslaggever bezocht de Meesterklasse C van de KNSB Jeugdclubcompetitie in…"
+   "excerpt": "Het NOS Jeugdjournaal besteedde zaterdag 7 november aandacht aan de groeiende populariteit van schaken onder kinderen. De verslaggever bezocht de Meesterklasse C van de KNSB Jeugdclubcompetitie in…",
+   "image": "https://schaken.nl/wp-content/uploads/2026/11/MeC-Delft1-1-768x432-1-e1794160309243.jpg"
   },
   {
    "title": "Feestelijke boekenbeurs op zaterdag 7 november op MEC",
    "url": "https://maxeuwe.nl/feestelijke-boekenbeurs-op-zaterdag-7-november-op-mec/",
    "date": "2026-11-04T17:15:37+00:00",
    "source": "Max Euwe Centrum",
-   "excerpt": "Op zondag 8 november aanstaande bestaat het Max Euwe Centrum 40 jaar! Wij staan daar op verschillende momenten bij stil. Onder meer op zaterdag 7 november met een feestelijke boekenbeurs. Iedereen is…"
+   "excerpt": "Op zondag 8 november aanstaande bestaat het Max Euwe Centrum 40 jaar! Wij staan daar op verschillende momenten bij stil. Onder meer op zaterdag 7 november met een feestelijke boekenbeurs. Iedereen is…",
+   "image": ""
   },
   {
    "title": "Rellen",
    "url": "https://delangerokade.substack.com/p/rellen",
    "date": "2026-11-01T19:26:11+00:00",
    "source": "De lange rokade",
-   "excerpt": "Enkele dagen voor de derde ronde in de KNSB-competitie verschenen artikelen in de media dat er op zaterdag rellen verwacht werden in enkele Nederlandse steden, nadat eerder Frankrijk, België en…"
+   "excerpt": "Enkele dagen voor de derde ronde in de KNSB-competitie verschenen artikelen in de media dat er op zaterdag rellen verwacht werden in enkele Nederlandse steden, nadat eerder Frankrijk, België en…",
+   "image": "https://substackcdn.com/image/fetch/$s_!_6s3!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F00458ce4-5d58-4119-b26f-10c65a93a4dd_1760x417.png"
   },
   {
    "title": "Interview met GM Loek van Wely",
    "url": "https://schaakblog.nl/2026/10/30/interview-met-gm-loek-van-wely/",
    "date": "2026-10-30T10:26:45+00:00",
    "source": "Schaakblog",
-   "excerpt": "In het interview blikt grootmeester Loek van Wely terug op zijn lange schaakcarrière, die begon toen hij vier jaar oud was. Hij vertelt over de invloed van zijn eerste trainers, onder wie Herman…"
+   "excerpt": "In het interview blikt grootmeester Loek van Wely terug op zijn lange schaakcarrière, die begon toen hij vier jaar oud was. Hij vertelt over de invloed van zijn eerste trainers, onder wie Herman…",
+   "image": "https://i0.wp.com/schaakblog.nl/wp-content/uploads/2026/10/Loek-van-Wely-5.jpg?resize=533%2C800&ssl=1"
   },
   {
    "title": "Europacup R6: Haute cuisine",
    "url": "https://delangerokade.substack.com/p/europacup-r6-haute-cuisine",
    "date": "2026-10-22T20:28:01+00:00",
    "source": "De lange rokade",
-   "excerpt": "Bij de technical meeting aan de vooravond van het toernooi raadde de organisatie alle deelnemende teams aan om te spelen in teamkleding."
+   "excerpt": "Bij de technical meeting aan de vooravond van het toernooi raadde de organisatie alle deelnemende teams aan om te spelen in teamkleding.",
+   "image": "https://substackcdn.com/image/fetch/$s_!srWw!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe16fe5b5-d4b3-49b5-a373-6f1a8dd40ae1_942x625.png"
   },
   {
    "title": "Europacup R5: Na de regen komt weer zonneschijn",
    "url": "https://delangerokade.substack.com/p/europacup-r5-na-de-regen-komt-weer",
    "date": "2026-10-22T05:01:56+00:00",
    "source": "De lange rokade",
-   "excerpt": "Ik begin het verslag van vandaag even met te vertellen dat met mij alles goed gaat."
+   "excerpt": "Ik begin het verslag van vandaag even met te vertellen dat met mij alles goed gaat.",
+   "image": "https://substackcdn.com/image/fetch/$s_!d4Vr!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffd9c4e1e-b5b9-47af-92fc-9b83065d3df6_1436x645.png"
   },
   {
    "title": "Europacup R4: Fossielen",
    "url": "https://delangerokade.substack.com/p/europacup-r4-fossielen",
    "date": "2026-10-21T05:01:44+00:00",
    "source": "De lange rokade",
-   "excerpt": "Ik kan niet ontkennen dat de nederlaag van gisteren er heeft ingehakt en existentiële vragen spoken door mijn hoofd."
+   "excerpt": "Ik kan niet ontkennen dat de nederlaag van gisteren er heeft ingehakt en existentiële vragen spoken door mijn hoofd.",
+   "image": "https://substackcdn.com/image/fetch/$s_!EEtx!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F384e398a-6e14-41d1-8dc6-e5d9d0a87eda_730x487.png"
   },
   {
    "title": "Europacup R3: ‘Eén koeienstront maakt nog geen modderpoel’",
    "url": "https://delangerokade.substack.com/p/europacup-r3-een-koeienstront-maakt",
    "date": "2026-10-20T05:13:34+00:00",
    "source": "De lange rokade",
-   "excerpt": "Na de 0-6 nederlaag van gisteren zijn we samen met de mannen van Opwijk iets gaan eten buiten het hotel om even te ontsnappen aan het monotone buffetvoedsel."
+   "excerpt": "Na de 0-6 nederlaag van gisteren zijn we samen met de mannen van Opwijk iets gaan eten buiten het hotel om even te ontsnappen aan het monotone buffetvoedsel.",
+   "image": "https://substackcdn.com/image/fetch/$s_!ZmD9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5cd7308c-a8ff-4a1a-ae6e-440050a4ef9a_1437x662.png"
   },
   {
    "title": "Europacup R2: In de schijnwerpers",
    "url": "https://delangerokade.substack.com/p/europacup-r2-in-de-schijnwerpers",
    "date": "2026-10-18T19:26:50+00:00",
    "source": "De lange rokade",
-   "excerpt": "De dag van onze ontmoeting met Superchess, op het allerhoogste podium, begint met kopzorgen."
+   "excerpt": "De dag van onze ontmoeting met Superchess, op het allerhoogste podium, begint met kopzorgen.",
+   "image": "https://substackcdn.com/image/fetch/$s_!g2JR!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F29364c94-996b-4f80-97ff-a144c9ed1ea0_1305x730.png"
   },
   {
    "title": "Ronde 2 Nationale Interclubs",
    "url": "https://schakenindemiddenmoot.substack.com/p/ronde-2-nationale-interclubs",
    "date": "2026-10-17T10:32:36+00:00",
    "source": "Schaken in de middenmoot",
-   "excerpt": "Schaken in de middenmoot"
+   "excerpt": "Schaken in de middenmoot",
+   "image": "https://substackcdn.com/image/fetch/$s_!7_4O!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff2436076-f62c-4ad9-83e4-02cff292e006_1920x1920.jpeg"
   },
   {
    "title": "Amsterdam Chess Open van 23 tot en met 25 oktober",
    "url": "https://schaken.nl/amsterdam-chess-open-2026/",
    "date": "2026-10-15T08:30:04+00:00",
    "source": "Schaken.nl",
-   "excerpt": "Van 23 tot en met 25 oktober staat de Apollohal in Amsterdam in het teken van het Amsterdam Chess Open. De organisatie verwacht meer dan 650 deelnemers, van recreatieve schakers tot ervaren…"
+   "excerpt": "Van 23 tot en met 25 oktober staat de Apollohal in Amsterdam in het teken van het Amsterdam Chess Open. De organisatie verwacht meer dan 650 deelnemers, van recreatieve schakers tot ervaren…",
+   "image": "https://schaken.nl/wp-content/uploads/2026/10/amsterdam-chess-open-speelzaal.jpg"
   },
   {
    "title": "Marathon",
    "url": "https://achterklap.substack.com/p/marathon",
    "date": "2026-10-09T15:15:57+00:00",
    "source": "Achterklap",
-   "excerpt": "Het bewogen einde van de Olympiade"
+   "excerpt": "Het bewogen einde van de Olympiade",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/6f1a811d-3e10-48da-88ec-7e8decbbda5a_612x415.jpeg"
   },
   {
    "title": "Toptraining voor Lelystad",
    "url": "https://www.chessed.nl/toptraining-voor-lelystad/?utm_source=rss&utm_medium=rss&utm_campaign=toptraining-voor-lelystad",
    "date": "2026-10-09T14:13:42+00:00",
    "source": "Chessed",
-   "excerpt": "Na mijn afscheid bij het Max Euwe Centrum (zomer 2022) besloot ik het rustiger aan te gaan doen. Schaakles op twee scholen, kadercursussen voor de KNSB en enkele pupillen trainen. Toen vorig jaar Pim…"
+   "excerpt": "Na mijn afscheid bij het Max Euwe Centrum (zomer 2022) besloot ik het rustiger aan te gaan doen. Schaakles op twee scholen, kadercursussen voor de KNSB en enkele pupillen trainen. Toen vorig jaar Pim…",
+   "image": "https://www.chessed.nl/wp-content/uploads/2021/04/Mappen-Eddy-844x1024.jpg"
   },
   {
    "title": "Georgische Opstapjes",
    "url": "https://www.chessed.nl/georgische-opstapjes/?utm_source=rss&utm_medium=rss&utm_campaign=georgische-opstapjes",
    "date": "2026-10-09T13:57:48+00:00",
    "source": "Chessed",
-   "excerpt": "De Opstapjes van Cor van Wijgerden en mij zijn in 2003 op de markt gekomen. Daarna zijn er diverse vertalingen gekomen. Zo bestaan Vorstufe (Duits), Stepping Stones (Engels) en Petit pats (Frans) al…"
+   "excerpt": "De Opstapjes van Cor van Wijgerden en mij zijn in 2003 op de markt gekomen. Daarna zijn er diverse vertalingen gekomen. Zo bestaan Vorstufe (Duits), Stepping Stones (Engels) en Petit pats (Frans) al…",
+   "image": "https://www.chessed.nl/wp-content/uploads/2026/10/Opstapje-1-704x1024.jpg"
   },
   {
    "title": "Recensie: A Killer Guide to Attacking Chess",
    "url": "https://schaakblog.nl/2026/10/09/recensie-a-killer-guide-to-attacking-chess/",
    "date": "2026-10-09T08:45:13+00:00",
    "source": "Schaakblog",
-   "excerpt": "Jacob Aagaard is bepaald geen onbekende in het schrijverschap. Hij schreef al zo’n slordige 25 tot 30 schaakboeken. Daarin passeerden talloze onderwerpen de revue. Maar daarbij bleef dit boeiende…"
+   "excerpt": "Jacob Aagaard is bepaald geen onbekende in het schrijverschap. Hij schreef al zo’n slordige 25 tot 30 schaakboeken. Daarin passeerden talloze onderwerpen de revue. Maar daarbij bleef dit boeiende…",
+   "image": "https://i0.wp.com/schaakblog.nl/wp-content/uploads/2026/10/Afbeelding-boek-kleiner-2.jpg?resize=300%2C463&ssl=1"
   },
   {
    "title": "Ronde 1 Nationale Interclubs",
    "url": "https://schakenindemiddenmoot.substack.com/p/ronde-1-nationale-interclubs",
    "date": "2026-09-28T19:01:41+00:00",
    "source": "Schaken in de middenmoot",
-   "excerpt": "Schaken in de middenmoot"
+   "excerpt": "Schaken in de middenmoot",
+   "image": "https://substackcdn.com/image/fetch/$s_!kALd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F67c1108e-685e-4386-b939-02e9726d55c9_819x820.png"
   },
   {
    "title": "Laatste ronde: nederlagen troef, wel zilver voor Jorden!",
    "url": "https://schaken.nl/laatste-ronde-nederlagen-treof-wel-zilver-voor-jorden-schaken-knsb/",
    "date": "2026-09-27T16:06:18+00:00",
    "source": "Schaken.nl",
-   "excerpt": "door Jerry van Rekom Het zit erop. Het zit erop. Een enerverende Schaakolympiade bracht het thuisland in extase, want Oezbekistan maakte zijn favorietenrol meer dan waar in de Open klasse, terwijl…"
+   "excerpt": "door Jerry van Rekom Het zit erop. Het zit erop. Een enerverende Schaakolympiade bracht het thuisland in extase, want Oezbekistan maakte zijn favorietenrol meer dan waar in de Open klasse, terwijl…",
+   "image": "https://schaken.nl/wp-content/uploads/2026/09/Winnaars.jpg"
   },
   {
    "title": "Ik (b)en de groep",
    "url": "https://achterklap.substack.com/p/ik-ben-de-groep",
    "date": "2026-09-27T06:01:41+00:00",
    "source": "Achterklap",
-   "excerpt": "Het derde kwart van de Olympiade"
+   "excerpt": "Het derde kwart van de Olympiade",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/c5302062-6a6d-4a46-af88-36fde8fa4b9e_1200x630.jpeg"
   },
   {
    "title": "10e ronde: Mannen winnen van Roemenië, Dames niet",
    "url": "https://schaken.nl/tiende-ronde-mannen-winnen-van-roemenie-dames-niet-knsb/",
    "date": "2026-09-26T16:59:49+00:00",
    "source": "Schaken.nl",
-   "excerpt": "Roemenië voor beide teams de tegenstander Zowel het mannen team als het dames team van TeamNL nemen het in de tiende ronde van de Schaak Olympiade op tegen de teams van Roemenië. Die zijn beiden 23e…"
+   "excerpt": "Roemenië voor beide teams de tegenstander Zowel het mannen team als het dames team van TeamNL nemen het in de tiende ronde van de Schaak Olympiade op tegen de teams van Roemenië. Die zijn beiden 23e…",
+   "image": "https://schaken.nl/wp-content/uploads/2026/09/55551885168_60ce23808f_c.jpg"
   },
   {
    "title": "Negende ronde: Mannen overlopen, Dames winnen",
    "url": "https://schaken.nl/negende-ronde-mannen-overlopen-dames-winnen-knsb/",
    "date": "2026-09-25T16:53:35+00:00",
    "source": "Schaken.nl",
-   "excerpt": "Mannen hard onderuit tegen 2e team van Oezbekistan In de negende ronde van de 46e Schaakolympiade was het voor het Mannen team de kans om een topklassering te gaan halen. Na het gelijke spel van…"
+   "excerpt": "Mannen hard onderuit tegen 2e team van Oezbekistan In de negende ronde van de 46e Schaakolympiade was het voor het Mannen team de kans om een topklassering te gaan halen. Na het gelijke spel van…",
+   "image": "https://schaken.nl/wp-content/uploads/2026/09/55550012236_d7b9da0a05_k.jpg"
   },
   {
    "title": "Achtste ronde: Erop of eronder",
    "url": "https://schaken.nl/achtste-ronde-erop-of-eronder-knsb/",
    "date": "2026-09-24T16:15:59+00:00",
    "source": "Schaken.nl",
-   "excerpt": "door Jerry van Rekom Voor beide Nederlandse teams erop of eronder In de achtste ronde van de 46e Schaakolympiade was het voor beide Nederlandse teams erop of eronder. Aan het eerste bord traden de…"
+   "excerpt": "door Jerry van Rekom Voor beide Nederlandse teams erop of eronder In de achtste ronde van de 46e Schaakolympiade was het voor beide Nederlandse teams erop of eronder. Aan het eerste bord traden de…",
+   "image": "https://schaken.nl/wp-content/uploads/2026/09/Anish-Jorden.jpg"
   },
   {
    "title": "Zwarte magie",
    "url": "https://achterklap.substack.com/p/zwarte-magie",
    "date": "2026-09-20T14:06:54+00:00",
    "source": "Achterklap",
-   "excerpt": "De Olympiade op volle toeren"
+   "excerpt": "De Olympiade op volle toeren",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/b535e100-a407-4489-b54b-0bafb1d6968c_1586x832.jpeg"
   },
   {
    "title": "Olympia",
    "url": "https://achterklap.substack.com/p/olympia",
    "date": "2026-09-17T07:04:35+00:00",
    "source": "Achterklap",
-   "excerpt": "Het startschot van de 46ste Olympiade in Oezbekistan"
+   "excerpt": "Het startschot van de 46ste Olympiade in Oezbekistan",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/66195754-3d64-4cef-8e3e-cabb0d16f25a_4000x3000.jpeg"
   },
   {
    "title": "Oproep kandidaat organisatoren VSF tornooien",
    "url": "https://www.vlaamseschaakfederatie.be/2026/09/14/oproep-kandidaat-organisatoren-vsf-tornooien/",
    "date": "2026-09-14T19:05:43+00:00",
    "source": "Vlaamse Schaakfederatie",
-   "excerpt": "voor het seizoen 2026 – 2027 uiterste datum indiening kandidatuur 15 november 2026 Vlaams Kampioenschap Schoolschaak..."
+   "excerpt": "voor het seizoen 2026 – 2027 uiterste datum indiening kandidatuur 15 november 2026 Vlaams Kampioenschap Schoolschaak...",
+   "image": ""
   },
   {
    "title": "VSF Rapid 2026",
    "url": "https://www.vlaamseschaakfederatie.be/2026/09/08/vsf-rapid-2026/",
    "date": "2026-09-08T12:09:19+00:00",
    "source": "Vlaamse Schaakfederatie",
-   "excerpt": "Op 13 september organiseert SK Borgerhout het Rapid VSF-kampioenschap, en direct na een korte pauze zal..."
+   "excerpt": "Op 13 september organiseert SK Borgerhout het Rapid VSF-kampioenschap, en direct na een korte pauze zal...",
+   "image": ""
   },
   {
    "title": "Judit Polgár versus de middenmoot",
    "url": "https://schakenindemiddenmoot.substack.com/p/judit-polgar-versus-de-middenmoot",
    "date": "2026-09-06T12:37:25+00:00",
    "source": "Schaken in de middenmoot",
-   "excerpt": "Verslag Chess&Mates festival 5 september 2026"
+   "excerpt": "Verslag Chess&Mates festival 5 september 2026",
+   "image": "https://substackcdn.com/image/fetch/$s_!_aPM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0599c29f-e75a-4601-9283-05065755b2d2_447x447.jpeg"
   },
   {
    "title": "Instapschakers",
    "url": "https://www.vlaamseschaakfederatie.be/2026/08/31/instapschakers/",
    "date": "2026-08-31T16:36:55+00:00",
    "source": "Vlaamse Schaakfederatie",
-   "excerpt": "Vanaf heden kan de verzekering van de instapschakers via de link in het menu geregeld worden."
+   "excerpt": "Vanaf heden kan de verzekering van de instapschakers via de link in het menu geregeld worden.",
+   "image": ""
   },
   {
    "title": "Schaken is aanvallen: mijn interview met Garri Kasparov",
    "url": "https://berendsommer.substack.com/p/schaken-is-aanvallen-mijn-interview",
    "date": "2026-08-22T09:18:59+00:00",
    "source": "Berend Sommer",
-   "excerpt": "Twee jaar lang probeerde ik de schaaklegende te spreken te krijgen, en nu is het eindelijk gelukt. Met een grimmig genoegen sprak Kasparov over de staat van Europa (het gaat niet goed)."
+   "excerpt": "Twee jaar lang probeerde ik de schaaklegende te spreken te krijgen, en nu is het eindelijk gelukt. Met een grimmig genoegen sprak Kasparov over de staat van Europa (het gaat niet goed).",
+   "image": "https://substackcdn.com/image/fetch/$s_!2aum!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff32def87-b697-457e-a63f-46ad3d7ea175_4032x3024.jpeg"
   },
   {
    "title": "Cursus wedstrijdleider (Hybride)",
    "url": "https://www.vlaamseschaakfederatie.be/2026/08/21/cursus-wedstrijdleider-hybride/",
    "date": "2026-08-21T09:08:48+00:00",
    "source": "Vlaamse Schaakfederatie",
-   "excerpt": "Op 3, 10, 17 en 24 oktober organiseert VSF een hybride cursus voor arbiters. De eerste..."
+   "excerpt": "Op 3, 10, 17 en 24 oktober organiseert VSF een hybride cursus voor arbiters. De eerste...",
+   "image": ""
   },
   {
    "title": "Karnemelk",
    "url": "https://achterklap.substack.com/p/karnemelk",
    "date": "2026-08-14T08:19:05+00:00",
    "source": "Achterklap",
-   "excerpt": "Het monolithische toernooiverslag van het Open van Geraardsbergen"
+   "excerpt": "Het monolithische toernooiverslag van het Open van Geraardsbergen",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/5ae29017-905e-4b5c-a923-31125146f66c_1200x630.jpeg"
   },
   {
    "title": "De laatste keer dat ik een Rembrandt ontdekte was afgelopen weekend",
    "url": "https://berendsommer.substack.com/p/de-laatste-keer-dat-ik-een-rembrandt",
    "date": "2026-08-11T07:02:08+00:00",
    "source": "Berend Sommer",
-   "excerpt": "Tijdens mijn verblijf in een kuuroord deed ik een ontdekking en leerde een belangrijke les over de kunstwereld."
+   "excerpt": "Tijdens mijn verblijf in een kuuroord deed ik een ontdekking en leerde een belangrijke les over de kunstwereld.",
+   "image": "https://substackcdn.com/image/fetch/$s_!i23z!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F610bc3a3-5493-4b8f-907a-a35334c725a0_4032x3024.jpeg"
   },
   {
    "title": "Hoe de toren van Collioure mij beklom",
    "url": "https://berendsommer.substack.com/p/hoe-de-toren-van-collioure-mij-beklom",
    "date": "2026-07-14T10:10:21+00:00",
    "source": "Berend Sommer",
-   "excerpt": "De oude vuurtoren van het Franse vissersdorpje Collioure werd gebouwd in de middeleeuwen. Echt een goede toren om te beklimmen, dacht ik."
+   "excerpt": "De oude vuurtoren van het Franse vissersdorpje Collioure werd gebouwd in de middeleeuwen. Echt een goede toren om te beklimmen, dacht ik.",
+   "image": "https://substackcdn.com/image/fetch/$s_!LX54!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F88c2e20e-5b7a-4182-a52e-8deed29e269f_3002x2031.heic"
   },
   {
    "title": "Code rood",
    "url": "https://achterklap.substack.com/p/code-rood",
    "date": "2026-07-08T10:03:52+00:00",
    "source": "Achterklap",
-   "excerpt": "De kroniek van het zonovergoten HWP InHolland Weekendtoernooi"
+   "excerpt": "De kroniek van het zonovergoten HWP InHolland Weekendtoernooi",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/c11595e7-944f-4e7e-af60-1a709dbf9b7f_1408x768.png"
   },
   {
    "title": "vakantieperiode",
    "url": "https://www.vlaamseschaakfederatie.be/2026/06/30/vakantieperiode/",
    "date": "2026-06-30T09:57:24+00:00",
    "source": "Vlaamse Schaakfederatie",
-   "excerpt": "juli en augustus staan voor de deur! Het reguliere schaakseizoen is achter de rug en de..."
+   "excerpt": "juli en augustus staan voor de deur! Het reguliere schaakseizoen is achter de rug en de...",
+   "image": ""
   },
   {
    "title": "Titelkoorts",
    "url": "https://achterklap.substack.com/p/titelkoorts",
    "date": "2026-06-30T07:03:18+00:00",
    "source": "Achterklap",
-   "excerpt": "Van Oekraïense varkens tot Wetterse feestvarkens"
+   "excerpt": "Van Oekraïense varkens tot Wetterse feestvarkens",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/8dd8d316-6daf-4947-9277-2163ccf576c7_1408x768.png"
   },
   {
    "title": "Het degradatiespook",
    "url": "https://achterklap.substack.com/p/het-degradatiespook",
    "date": "2026-06-07T08:00:43+00:00",
    "source": "Achterklap",
-   "excerpt": "De apotheose van de Nederlandse competitie"
+   "excerpt": "De apotheose van de Nederlandse competitie",
+   "image": "https://substack-post-media.s3.amazonaws.com/public/images/c8b55310-4bf3-416b-aecf-6215c810ab33_1408x768.png"
   },
   {
    "title": "Vlaams Kampioenschap 2026",
    "url": "https://www.vlaamseschaakfederatie.be/2026/05/11/vlaams-kamioenschap-2026/",
    "date": "2026-05-11T19:22:40+00:00",
    "source": "Vlaamse Schaakfederatie",
-   "excerpt": "Alle info is terug te vinden op de website van KGSRL!"
+   "excerpt": "Alle info is terug te vinden op de website van KGSRL!",
+   "image": ""
   },
   {
    "title": "Kevin van Vliet slaat terug: 'Hoog tijd voor vadermoord'",
    "url": "https://berendsommer.substack.com/p/het-grote-interview-met-kevin-van",
    "date": "2026-05-10T07:43:00+00:00",
    "source": "Berend Sommer",
-   "excerpt": "Zijn reisverslag Jong en Eenzaam werd bejubeld en verguisd. Na maanden aandringen geeft Kevin van Vliet dan toch een interview: 'Hoog tijd dat ik vadermoord pleeg.'"
+   "excerpt": "Zijn reisverslag Jong en Eenzaam werd bejubeld en verguisd. Na maanden aandringen geeft Kevin van Vliet dan toch een interview: 'Hoog tijd dat ik vadermoord pleeg.'",
+   "image": "https://substackcdn.com/image/fetch/$s_!Pnlf!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbec5a781-2d0f-4f1e-bb30-ec26d8f7f016_960x1280.heic"
   },
   {
    "title": "NJSK 2026 in Helmond",
    "url": "https://www.schakers.info/?p=26957",
    "date": "2026-05-09T09:45:32+00:00",
    "source": "Schakers.info",
-   "excerpt": "Ook dit jaar vondt het NJSk plaats in Helmond. de eerste vijf dagen werd gespeeld in de Geseldonk waarna het toernooi zich verplaatste naar het Carolus Borremeus College. Website toernooi:…"
+   "excerpt": "Ook dit jaar vondt het NJSk plaats in Helmond. de eerste vijf dagen werd gespeeld in de Geseldonk waarna het toernooi zich verplaatste naar het Carolus Borremeus College. Website toernooi:…",
+   "image": "https://www.schakers.info/wp-content/uploads/2026/05/NJSK.jpg"
   },
   {
    "title": "WLC Weekendtoernooi 2026: Thomas Beerdsen Wint",
    "url": "https://www.schakers.info/?p=26954",
    "date": "2026-05-09T09:36:47+00:00",
    "source": "Schakers.info",
-   "excerpt": "Van 8 mei t/m 10 mei 2026, organiseert SV WLC het 16e WLC weekendtoernooi tevens Persoonlijk Kampioenschap van de NBSB 2026 Toernooiwebsite: Info – Woensel Lichttoren Combinatie Partijen live te…"
+   "excerpt": "Van 8 mei t/m 10 mei 2026, organiseert SV WLC het 16e WLC weekendtoernooi tevens Persoonlijk Kampioenschap van de NBSB 2026 Toernooiwebsite: Info – Woensel Lichttoren Combinatie Partijen live te…",
+   "image": "https://www.schakers.info/wp-content/uploads/2026/05/WLC-Weekend.jpg"
   },
   {
    "title": "KNSB Competitie 2025/2026, Ronde 9: HMC en",
    "url": "https://www.schakers.info/?p=26876",
    "date": "2026-04-28T05:51:34+00:00",
    "source": "Schakers.info",
-   "excerpt": "Eindstand na ronde 9 Team MP BP 1 2 3 4 5 6 7 8 9 10 1. Apeldoorn 17 59 ☓ 5½ 5½ 5 7½ 7½ 7 8½ 7 5½ 2. Zuid Limburg..."
+   "excerpt": "Eindstand na ronde 9 Team MP BP 1 2 3 4 5 6 7 8 9 10 1. Apeldoorn 17 59 ☓ 5½ 5½ 5 7½ 7½ 7 8½ 7 5½ 2. Zuid Limburg...",
+   "image": "https://www.schakers.info/wp-content/uploads/2021/10/Meester-2122-coverb.jpg"
   },
   {
    "title": "Vlaams Blitzkampioenschap 2026",
    "url": "https://www.vlaamseschaakfederatie.be/2026/03/14/vlaams-blitzkamioenschap/",
    "date": "2026-03-14T15:26:04+00:00",
    "source": "Vlaamse Schaakfederatie",
-   "excerpt": "Op 03 mei organiseert KBSK het Vlaams Blitzkampioenschap 2026. Alle info en inschrijven op de website..."
+   "excerpt": "Op 03 mei organiseert KBSK het Vlaams Blitzkampioenschap 2026. Alle info en inschrijven op de website...",
+   "image": "https://www-static.vlaamseschaakfederatie.be/wp-content/uploads/2026/03/VSF-Blitz-kampioenschap-2026-p1-724x1024.png"
   },
   {
    "title": "Vlaams Jeugdkampioenschap 2026",
    "url": "https://www.vlaamseschaakfederatie.be/2026/03/08/vlaams-jeugdkampioenschap-2016/",
    "date": "2026-03-08T15:21:31+00:00",
    "source": "Vlaamse Schaakfederatie",
-   "excerpt": "Het VJK gaat door op 10,11 en 12 april in Mechelen. Alle info op : TSM..."
+   "excerpt": "Het VJK gaat door op 10,11 en 12 april in Mechelen. Alle info op : TSM...",
+   "image": ""
   },
   {
    "title": "Hoe ik ontsnapte aan een voedselvergiftiging",
    "url": "https://berendsommer.substack.com/p/alles-over-de-reichenbachs-deel-ii",
    "date": "2026-03-05T07:50:54+00:00",
    "source": "Berend Sommer",
-   "excerpt": "Al weken wilde ik verslag doen van de dagen volgend op de publicatie van De Reichenbachs."
+   "excerpt": "Al weken wilde ik verslag doen van de dagen volgend op de publicatie van De Reichenbachs.",
+   "image": "https://substackcdn.com/image/fetch/$s_!NJTK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F51ee1bef-a5ee-4c0d-ae35-9187e7b04bb6_1600x1200.heic"
   },
   {
    "title": "NK Rapid Schaken (open en jeugd) 2 en 3 mei 2026 in Helmond",
    "url": "https://www.schakers.info/?p=26938",
    "date": "2026-02-26T23:40:50+00:00",
    "source": "Schakers.info",
-   "excerpt": "Open NK Rapid in eerste weekend van mei weer in Helmond In het eerste weekend van mei vinden de Nederlandse Kampioenschappen Rapid weer plaats in Helmond. Speellocatie net als de voorbije jaren:…"
+   "excerpt": "Open NK Rapid in eerste weekend van mei weer in Helmond In het eerste weekend van mei vinden de Nederlandse Kampioenschappen Rapid weer plaats in Helmond. Speellocatie net als de voorbije jaren:…",
+   "image": "https://www.schakers.info/wp-content/uploads/2026/02/NK-open-rapid.jpg"
   },
   {
    "title": "Alles over mijn nieuwe roman: De Reichenbachs",
    "url": "https://berendsommer.substack.com/p/alles-over-mijn-nieuwe-roman-de-reichenbachs",
    "date": "2026-01-26T08:15:28+00:00",
    "source": "Berend Sommer",
-   "excerpt": "Vanmorgen leverde ik de drukproeven in voor mijn nieuwe roman, De Reichenbachs. Mijn nieuwe roman verschijnt 19 februari. Tevreden zijn is gevaarlijk, zeker als je schrijft."
+   "excerpt": "Vanmorgen leverde ik de drukproeven in voor mijn nieuwe roman, De Reichenbachs. Mijn nieuwe roman verschijnt 19 februari. Tevreden zijn is gevaarlijk, zeker als je schrijft.",
+   "image": "https://substackcdn.com/image/fetch/$s_!I95a!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F30e2ee46-c781-4d3a-b346-f74497f7f836_1544x1510.png"
   },
   {
    "title": "Jongste deelnemersveld ooit op Tata Steel Chess Tournament 2026",
    "url": "https://www.schakers.info/?p=26923",
    "date": "2025-10-28T23:10:24+00:00",
    "source": "Schakers.info",
-   "excerpt": "Wijk aan Zee – Van 16 januari tot en met 1 februari 2026 verandert Wijk aan Zee opnieuw in het wereldtoneel van de schaaksport. Tijdens de 88e editie van het Tata Steel Chess..."
+   "excerpt": "Wijk aan Zee – Van 16 januari tot en met 1 februari 2026 verandert Wijk aan Zee opnieuw in het wereldtoneel van de schaaksport. Tijdens de 88e editie van het Tata Steel Chess...",
+   "image": "https://www.schakers.info/wp-content/uploads/2025/10/cover-2026.jpg"
   },
   {
    "title": "Speel volgens de ‘MORA’",
    "url": "https://www.chessed.nl/speel-volgens-de-mora/?utm_source=rss&utm_medium=rss&utm_campaign=speel-volgens-de-mora",
    "date": "2025-03-04T20:31:15+00:00",
    "source": "Chessed",
-   "excerpt": "Meer dan dertig jaar breng ik mijn pupillen bij dat ze het beste volgens de MORA kunnen openen. Ondanks instructie, tips, kaartjes (zie de bestanden op deze website) blijft een groot deel van de…"
+   "excerpt": "Meer dan dertig jaar breng ik mijn pupillen bij dat ze het beste volgens de MORA kunnen openen. Ondanks instructie, tips, kaartjes (zie de bestanden op deze website) blijft een groot deel van de…",
+   "image": "https://www.chessed.nl/wp-content/uploads/2025/03/MORA-zonder-titel.jpg"
   },
   {
    "title": "Cursus Schaaktrainer 1",
    "url": "https://www.chessed.nl/cursus-schaaktrainer-1/?utm_source=rss&utm_medium=rss&utm_campaign=cursus-schaaktrainer-1",
    "date": "2025-03-02T11:07:36+00:00",
    "source": "Chessed",
-   "excerpt": "Sinds 1997 geef ik voor de KNSB cursussen voor schaaktrainers. De cursus Schaaktrainer 1 gaat over het het geven van schaaklessen in het algemeen, maar met name voor beginners: Stap 1 en de…"
+   "excerpt": "Sinds 1997 geef ik voor de KNSB cursussen voor schaaktrainers. De cursus Schaaktrainer 1 gaat over het het geven van schaaklessen in het algemeen, maar met name voor beginners: Stap 1 en de…",
+   "image": "https://www.chessed.nl/wp-content/uploads/2025/03/Kadergroep-2024-2025-scaled.jpg"
   },
   {
    "title": "Student Tracking systems",
    "url": "https://www.chessed.nl/student-tracking-systems/?utm_source=rss&utm_medium=rss&utm_campaign=student-tracking-systems",
    "date": "2025-02-12T17:02:03+00:00",
    "source": "Chessed",
-   "excerpt": "I have placed Student Tracking systems of four workbooks (Stepping Stones 1 and 2, Step 1 and Step 2) on my website. It includes also remarks how to use it. You can find them in ‘kennisbank’ and than…"
+   "excerpt": "I have placed Student Tracking systems of four workbooks (Stepping Stones 1 and 2, Step 1 and Step 2) on my website. It includes also remarks how to use it. You can find them in ‘kennisbank’ and than…",
+   "image": "https://www.chessed.nl/wp-content/uploads/2025/02/LLV-Engels-719x1024.jpg"
   },
   {
    "title": "From Rome to home (met de trein)",
    "url": "https://www.chessed.nl/from-rome-to-home-met-de-trein/?utm_source=rss&utm_medium=rss&utm_campaign=from-rome-to-home-met-de-trein",
    "date": "2024-07-06T12:28:35+00:00",
    "source": "Chessed",
-   "excerpt": "We waren van plan om in etappes met de fiets in de trein terug te keren van Rome naar Bussum. Uiteraard hadden we al een en ander uitgezocht en wisten dat het een uitdaging zou worden. We hadden…"
+   "excerpt": "We waren van plan om in etappes met de fiets in de trein terug te keren van Rome naar Bussum. Uiteraard hadden we al een en ander uitgezocht en wisten dat het een uitdaging zou worden. We hadden…",
+   "image": "https://www.chessed.nl/wp-content/uploads/2024/07/Rome-1-1024x768.jpg"
   },
   {
    "title": "Van Pantani naar de Paus",
    "url": "https://www.chessed.nl/van-pantani-naar-de-paus/?utm_source=rss&utm_medium=rss&utm_campaign=van-pantani-naar-de-paus",
    "date": "2024-07-06T09:14:59+00:00",
    "source": "Chessed",
-   "excerpt": "Hoewel we al ruim een week thuis zijn, heb ik nog niets geschreven over de laatste etappes naar Rome. De terugreis met fiets en trein is helemaal een verhaal apart en daar zal ik ook een apart…"
+   "excerpt": "Hoewel we al ruim een week thuis zijn, heb ik nog niets geschreven over de laatste etappes naar Rome. De terugreis met fiets en trein is helemaal een verhaal apart en daar zal ik ook een apart…",
+   "image": "https://www.chessed.nl/wp-content/uploads/2024/07/Fraai-dorp-1024x768.jpg"
   }
  ],
- "updated": "2027-01-02T11:05:21+00:00"
+ "updated": "2027-01-02T11:40:57+00:00"
 }

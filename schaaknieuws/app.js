@@ -33,6 +33,34 @@ function excerpt(markup) {
     return `${cut.slice(0, cut.lastIndexOf(' '))}…`;
 }
 
+function liveImage(item) {
+    const inText = new DOMParser().parseFromString(item.content || '', 'text/html').querySelector('img');
+    const url = [item.enclosure?.link, item.thumbnail, inText?.getAttribute('src')]
+        .find(candidate => candidate?.startsWith('https://')) || '';
+    return url.startsWith('https://substackcdn.com/') ? url.replace('w_1456,', 'w_640,') : url;
+}
+
+// The picture of a post, or a chess piece when there is none or it fails to load.
+function picture(post) {
+    const link_ = link(post.url, '');
+    link_.className = 'picture';
+    link_.tabIndex = -1;
+    link_.setAttribute('aria-hidden', 'true');
+    const placeholder = () => element('span', '♞', 'placeholder');
+    if (!post.image) {
+        link_.append(placeholder());
+        return link_;
+    }
+    const image = element('img');
+    image.alt = '';
+    image.loading = 'lazy';
+    image.referrerPolicy = 'no-referrer';
+    image.addEventListener('error', () => image.replaceWith(placeholder()));
+    image.src = post.image;
+    link_.append(image);
+    return link_;
+}
+
 async function fetchLive(source) {
     const response = await fetch(RSS2JSON + encodeURIComponent(source.feed));
     if (!response.ok) throw new Error(`${source.name}: ${response.status}`);
@@ -47,7 +75,8 @@ async function fetchLive(source) {
             // rss2json gives UTC as "YYYY-MM-DD HH:MM:SS".
             date: `${item.pubDate.replace(' ', 'T')}Z`,
             source: source.name,
-            excerpt: excerpt(item.description)
+            excerpt: excerpt(item.description),
+            image: liveImage(item)
         }));
 }
 
@@ -119,7 +148,7 @@ function titleWithBadge(tag, post) {
 function card(post, sources) {
     const article = element('article', '', 'card');
     const meta = `${post.source} · ${sources.get(post.source).country} · ${formatDate.format(new Date(post.date))}`;
-    article.append(element('p', meta, 'meta'), titleWithBadge('h2', post), element('p', post.excerpt, 'excerpt'));
+    article.append(picture(post), element('p', meta, 'meta'), titleWithBadge('h2', post), element('p', post.excerpt, 'excerpt'));
     return article;
 }
 
@@ -132,7 +161,7 @@ function row(post) {
     anchor.title = post.excerpt;
     const time = element('time', shortDate.format(new Date(post.date)), 'meta');
     time.dateTime = post.date;
-    item.append(element('span', post.source, 'meta'), title, time);
+    item.append(picture(post), element('span', post.source, 'meta'), title, time);
     return item;
 }
 

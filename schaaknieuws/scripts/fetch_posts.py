@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parent.parent
 PER_SOURCE = 8
 EXCERPT_LENGTH = 200
 ATOM = "{http://www.w3.org/2005/Atom}"
+MEDIA = "{http://search.yahoo.com/mrss/}"
+CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
+# Emoji, avatars and tracking pixels are <img> tags too.
+NOT_A_PICTURE = ("s.w.org/", "gravatar.com/", "/emoji/", "feedburner.com/", "stats.wp.com/",
+                 "/wp-content/plugins/")  # e.g. the pieces of an embedded chess diagram
 
 
 def excerpt(markup):
@@ -24,6 +29,52 @@ def excerpt(markup):
     if len(text) <= EXCERPT_LENGTH:
         return text
     return text[:EXCERPT_LENGTH].rsplit(" ", 1)[0] + "…"
+
+
+def usable_image(url):
+    """The url if it looks like a real picture that an https page can show, else ""."""
+    url = html.unescape(url or "").strip()
+    if not url.startswith("https://") or any(part in url for part in NOT_A_PICTURE):
+        return ""
+    # Substack links to a 1456px wide version; the page never shows it that large.
+    return url.replace("w_1456,", "w_640,") if url.startswith("https://substackcdn.com/") else url
+
+
+def feed_image(item):
+    enclosure = item.find("enclosure")
+    if enclosure is not None and enclosure.get("type", "").startswith("image"):
+        candidates = [enclosure.get("url")]
+    else:
+        candidates = []
+    candidates += [e.get("url") for tag in ("thumbnail", "content") for e in item.findall(MEDIA + tag)]
+    markup = (item.findtext(CONTENT) or "") + (item.findtext("description") or "")
+    candidates += re.findall(r"""<img[^>]+?\ssrc=["']([^"']+)""", markup)
+    return next(filter(None, map(usable_image, candidates)), "")
+
+
+def page_image(url, fetch):
+    """The article's own link-preview picture (og:image), for feeds that carry none."""
+    page = fetch(url).decode("utf-8", "replace")
+    for tag in re.findall(r"<meta\s[^>]*>", page):
+        if re.search(r"""property=["']og:image["']""", tag):
+            content = re.search(r"""content=["']([^"']+)""", tag)
+            return usable_image(content.group(1)) if content else ""
+    return ""
+
+
+def add_missing_images(posts, previous, fetch):
+    """Looks each article up once; "image": "" records that there is none."""
+    known = {p["url"]: p["image"] for p in previous.get("posts", []) if "image" in p}
+    for post in posts:
+        if post.get("image"):
+            continue
+        if post["url"] in known:
+            post["image"] = known[post["url"]]
+            continue
+        try:
+            post["image"] = page_image(post["url"], fetch)
+        except Exception as error:  # try again on the next run
+            print(f"WARNING image for {post['url']}: {error}", file=sys.stderr)
 
 
 def parse_date(value):
@@ -62,6 +113,9 @@ def parse_feed(data, source):
             "source": source["name"],
             "excerpt": excerpt(item.findtext("description") or item.findtext(ATOM + "summary")),
         })
+        image = feed_image(item)
+        if image:
+            posts[-1]["image"] = image
     posts.sort(key=lambda post: post["date"], reverse=True)
     return posts[:PER_SOURCE]
 
@@ -82,6 +136,8 @@ def build(sources, previous, fetch=download):
             print(f"WARNING {source['name']}: {error}", file=sys.stderr)
             found = [p for p in previous.get("posts", []) if p["source"] == source["name"]]
             ok = False
+        if ok:
+            add_missing_images(found, previous, fetch)
         posts.extend(found)
         statuses.append({key: source[key] for key in ("name", "country", "type", "site")} | {"ok": ok})
     posts.sort(key=lambda post: post["date"], reverse=True)
